@@ -1,0 +1,113 @@
+Local verification on 2026-11-28
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+
+The first warning comes from the pinned upstream statement of the open existence problem. The conditional results below are audited individually.
+
+FormalConjectures/Wikipedia/Conway99Graph.lean:67:8: warning: declaration uses `sorry`
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking PrismSpectral
+replaying PrismSpectral
+Checking PrismArc
+replaying PrismArc
+Checking PrismCover
+replaying PrismCover
+Checking PrismTriangle
+replaying PrismTriangle
+Checking ConwayBridge
+replaying ConwayBridge
+Checking PrismBCounts
+replaying PrismBCounts
+Checking PrismBData
+replaying PrismBData
+Checking PrismBModel
+replaying PrismBModel
+Checking PrismBSelection
+replaying PrismBSelection
+Checking PrismBGeometry
+replaying PrismBGeometry
+Checking PrismBReplay
+replaying PrismBReplay
+Checking PrismBObstruction
+replaying PrismBObstruction
+Checking PrismBMatching
+replaying PrismBMatching
+Checking PrismBForced
+replaying PrismBForced
+Checking PrismBGraph
+replaying PrismBGraph
+Checking PrismBWeight
+replaying PrismBWeight
+Checking PrismBWeightGraph
+replaying PrismBWeightGraph
+Checking PrismBImages
+replaying PrismBImages
+Checking PrismBFixed44
+replaying PrismBFixed44
+Checking PrismBFixedOverlap
+replaying PrismBFixedOverlap
+'ConwayPrism.original_far_hits_every_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayPrism.eleven_column_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayPrism.eleven_column_minimum_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayPrism.BCover.no_invariant_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwayPrism.BCover.all_blocked._native.native_decide.ax_1,
+ ConwayPrism.BCover.classified._native.native_decide.ax_1,
+ ConwayPrism.BCover.groups_checked._native.native_decide.ax_1,
+ ConwayPrism.BCover.no_invariant_matching._native.native_decide.ax_1,
+ ConwayPrism.BCover.rows_checked._native.native_decide.ax_1,
+ ConwayPrism.BCover.bounds_checked._native.native_decide.ax_1✝,
+ ConwayPrism.BCover.digits_checked._native.native_decide.ax_1✝,
+ ConwayPrism.BCover.entry_eligible._native.native_decide.ax_1✝]
+'ConwayPrism.BCover.forced_projection_contradiction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwayPrism.BCover.only2._native.native_decide.ax_1✝,
+ ConwayPrism.BCover.only23._native.native_decide.ax_1✝,
+ ConwayPrism.BCover.same2._native.native_decide.ax_1✝,
+ ConwayPrism.BCover.same23._native.native_decide.ax_1✝]
+'ConwayPrism.BCover.original_far_pair_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayPrism.BCover.Weight.twenty_four_excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwayPrism.BCover.Weight.all_negative._native.native_decide.ax_1,
+ ConwayPrism.BCover.Weight.geometry._native.native_decide.ax_1✝,
+ ConwayPrism.BCover.Weight.image_bits._native.native_decide.ax_1✝,
+ ConwayPrism.BCover.Weight.pair_entry._native.native_decide.ax_1✝]
+'ConwayPrism.BCover.Weight.twenty_four_distinct' depends on axioms: [propext,
+ Quot.sound,
+ ConwayPrism.BCover.Weight.twenty_four_distinct._native.native_decide.ax_1]
+'ConwayPrism.BCover.Fixed44.no_forty_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayPrism.BCover.Fixed44.fixed_packing_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayPrism.BCover.Fixed44.at_most_twenty_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwayPrism.BCover.Fixed44.every_row_checked._native.native_decide.ax_1]
+
+Python certificate replay
+
+$ python prism_search.py
+color representatives [('001122', '122001'), ('001221', '221001'), ('012012', '012012')]
+A {'local': 69264, 'seven_column_cover': 55062, 'matrix_bound': 28728, 'largest_surviving_gap': 6}
+B {'local': 63360, 'seven_column_cover': 51984, 'matrix_bound': 28416, 'largest_surviving_gap': 6}
+minimum on an eleven-column strip (3329890, (0, 3, 10, 18, 24, 28))
+$ python b_neighborhoods.py --packing b-six-packing.json --partial b-partial-layout.json --partial b-partial-334.json --forced-projection b-forced-projection.json
+source-pair orbits 12 admissible orbits of four-point sets 272
+complete two-color projections 12 extendible at near vertex 2 0
+signed certificate: seed score 2, remaining demand -4, 4283 negative-score rows ruled out, 24 labeled seed images
+partial packing 44 pair checks {(False, True): 414, (False,): 532}
+packing contained in one of the twelve invariant layouts: False
+joint partial layout {5: 30, 6: 30} near-to-far edges 330 rotation/reflection invariant projection True
+joint partial layout {4: 2, 5: 22, 6: 36} near-to-far edges 334 rotation/reflection invariant projection True
+all 12 third-color columns are individually unique forced common rows of 2 and 23 [16, 39, 44, 48]
+packing contained in the forced-overlap layout: False
+$ python b_fixed_extension.py
+partial packing 44 pair checks {(False, True): 414, (False,): 532}
+original packing: residual cliques of sizes 0 through 6: [1, 36, 219, 311, 118, 11, 0]
+pair (19, 33): required 2, already used 1; common residual neighbors: []
+overlap: checked 287496 balanced six-sets; minimum scores (other, original): [0, 500]
+total score 14419 ; maximum possible original rows 28 ; minimum original rows to replace 16
+partial packing 45 pair checks {(False, True): 403, (False,): 584, (True,): 3}
+signed certificate: seed score 2, remaining demand -4, 4283 negative-score rows ruled out, 24 labeled seed images
+45-row exchange: removed original row numbers [5, 6, 11, 26, 43] (1-based), added 6 rows; residual six-cliques: 0
