@@ -1,0 +1,1757 @@
+{
+  "instance": {
+    "N": 117,
+    "k": 5,
+    "target": 69,
+    "pins": [
+      1,
+      2,
+      116,
+      117
+    ],
+    "old_overlap_limit_requested": 64
+  },
+  "old": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    9,
+    11,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    23,
+    26,
+    27,
+    28,
+    31,
+    32,
+    36,
+    37,
+    38,
+    39,
+    41,
+    42,
+    43,
+    44,
+    48,
+    49,
+    51,
+    52,
+    54,
+    57,
+    62,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    71,
+    73,
+    74,
+    77,
+    78,
+    79,
+    81,
+    82,
+    86,
+    87,
+    92,
+    98,
+    99,
+    100,
+    101,
+    103,
+    104,
+    105,
+    106,
+    108,
+    109,
+    111,
+    113,
+    114,
+    115,
+    116
+  ],
+  "witness68": {
+    "points": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      27,
+      28,
+      29,
+      31,
+      32,
+      33,
+      34,
+      36,
+      37,
+      38,
+      39,
+      41,
+      42,
+      43,
+      44,
+      51,
+      52,
+      54,
+      63,
+      64,
+      65,
+      66,
+      68,
+      69,
+      70,
+      71,
+      77,
+      78,
+      79,
+      81,
+      82,
+      83,
+      84,
+      86,
+      92,
+      94,
+      95,
+      97,
+      98,
+      101,
+      103,
+      105,
+      106,
+      107,
+      108,
+      110,
+      111,
+      112,
+      113,
+      115,
+      116,
+      117
+    ],
+    "size": 68,
+    "old_overlap": 53,
+    "counts_mod_5": [
+      6,
+      16,
+      16,
+      16,
+      14
+    ],
+    "progressions": []
+  },
+  "near69": {
+    "points": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      13,
+      15,
+      17,
+      18,
+      21,
+      22,
+      23,
+      25,
+      26,
+      27,
+      30,
+      32,
+      33,
+      35,
+      36,
+      38,
+      40,
+      41,
+      42,
+      43,
+      46,
+      47,
+      48,
+      50,
+      52,
+      55,
+      57,
+      58,
+      63,
+      65,
+      66,
+      67,
+      68,
+      71,
+      72,
+      73,
+      75,
+      76,
+      77,
+      81,
+      83,
+      85,
+      88,
+      91,
+      93,
+      96,
+      97,
+      98,
+      100,
+      104,
+      105,
+      106,
+      107,
+      109,
+      110,
+      111,
+      112,
+      114,
+      115,
+      116,
+      117
+    ],
+    "size": 69,
+    "old_overlap": 38,
+    "counts_mod_5": [
+      16,
+      17,
+      17,
+      16,
+      3
+    ],
+    "progressions": [
+      [
+        25,
+        46,
+        67,
+        88,
+        109
+      ]
+    ]
+  },
+  "balanced_near69": {
+    "points": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      26,
+      27,
+      28,
+      29,
+      31,
+      32,
+      33,
+      34,
+      36,
+      37,
+      38,
+      39,
+      41,
+      42,
+      43,
+      44,
+      51,
+      52,
+      54,
+      63,
+      64,
+      65,
+      66,
+      68,
+      69,
+      70,
+      71,
+      77,
+      78,
+      79,
+      81,
+      82,
+      83,
+      84,
+      86,
+      92,
+      94,
+      95,
+      97,
+      98,
+      101,
+      103,
+      105,
+      106,
+      107,
+      108,
+      110,
+      111,
+      112,
+      113,
+      115,
+      116,
+      117
+    ],
+    "size": 69,
+    "old_overlap": 54,
+    "counts_mod_5": [
+      6,
+      17,
+      16,
+      16,
+      14
+    ],
+    "progressions": [
+      [
+        13,
+        26,
+        39,
+        52,
+        65
+      ],
+      [
+        26,
+        39,
+        52,
+        65,
+        78
+      ]
+    ]
+  },
+  "lean": {
+    "version": "4.33.1",
+    "old_overlap_at_most": 57,
+    "source": "FiveAP117Overlap.lean",
+    "native_lrat": true,
+    "kernel_only_witness": true,
+    "replayed_modules": [
+      "FiveAP117",
+      "FiveAP117Overlap",
+      "FiveAP117Bounds",
+      "FiveAP117Fibres",
+      "FiveAP117Sparse"
+    ],
+    "old_overlap_at_most_given_six_multiples_of_five": 55,
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "unverified_extension": {
+      "deletions": 13,
+      "target_overlap": 54,
+      "status": "SAT solver timed out in Lean",
+      "configured_timeout_seconds": 420
+    }
+  },
+  "global_runs": {
+    "global": {
+      "status": "UNKNOWN",
+      "seconds": 900.02,
+      "workers": 3,
+      "affine_bounds": 2468,
+      "stats": "CpSolverResponse summary:\nstatus: UNKNOWN\nobjective: 0\nbest_bound: 0\nintegers: 422\nbooleans: 113\nconflicts: 504626\nbranches: 6094026\npropagations: 3613535\ninteger_propagations: 154478772\nrestarts: 1368491\nlp_iterations: 12187402\nwalltime: 900.008\nusertime: 900.008\ndeterministic_time: 2031.33\ngap_integral: 0\n"
+    },
+    "global-sat": {
+      "status": "UNKNOWN",
+      "seconds": 390.03,
+      "exit": null
+    },
+    "remaining": {
+      "status": "UNKNOWN",
+      "seconds": 300.03,
+      "workers": 4,
+      "affine_bounds": 2468,
+      "stats": "CpSolverResponse summary:\nstatus: UNKNOWN\nobjective: 0\nbest_bound: 0\nintegers: 431\nbooleans: 114\nconflicts: 181708\nbranches: 1849667\npropagations: 1275310\ninteger_propagations: 50776158\nrestarts: 403039\nlp_iterations: 4620443\nwalltime: 300.024\nusertime: 300.024\ndeterministic_time: 1066.87\ngap_integral: 0\n"
+    },
+    "refined": {
+      "status": "UNKNOWN",
+      "seconds": 210.09,
+      "workers": 8,
+      "affine_bounds": 2468,
+      "stats": "CpSolverResponse summary:\nstatus: UNKNOWN\nobjective: 0\nbest_bound: 0\nintegers: 423\nbooleans: 113\nconflicts: 105162\nbranches: 1194583\npropagations: 733525\ninteger_propagations: 31577271\nrestarts: 265556\nlp_iterations: 2889759\nwalltime: 210.092\nusertime: 210.092\ndeterministic_time: 1123.55\ngap_integral: 0\n",
+      "old_overlap_and_reflected": 54,
+      "balanced_seed_overlap_and_reflected": 60,
+      "balanced_seed_files": 4
+    }
+  },
+  "complete_fibre_runs": [
+    {
+      "small": 3,
+      "selected": -1,
+      "profiles": [
+        {
+          "s": 2,
+          "sizes": [
+            17,
+            17,
+            3,
+            16,
+            16
+          ],
+          "triples": 990400,
+          "matching": 769805,
+          "max_available": 2,
+          "found": 0
+        },
+        {
+          "s": 3,
+          "sizes": [
+            17,
+            17,
+            16,
+            3,
+            16
+          ],
+          "triples": 990400,
+          "matching": 615977,
+          "max_available": 2,
+          "found": 0
+        }
+      ]
+    },
+    {
+      "small": 4,
+      "selected": -1,
+      "profiles": [
+        {
+          "s": 0,
+          "sizes": [
+            4,
+            17,
+            16,
+            16,
+            16
+          ],
+          "triples": 15326440,
+          "matching": 250,
+          "max_available": 2,
+          "found": 0
+        },
+        {
+          "s": 2,
+          "sizes": [
+            16,
+            17,
+            4,
+            16,
+            16
+          ],
+          "triples": 15326440,
+          "matching": 109586613,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 2,
+          "sizes": [
+            17,
+            16,
+            4,
+            16,
+            16
+          ],
+          "triples": 15326440,
+          "matching": 104774136,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 2,
+          "sizes": [
+            17,
+            17,
+            4,
+            15,
+            16
+          ],
+          "triples": 990400,
+          "matching": 24154959,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 2,
+          "sizes": [
+            17,
+            17,
+            4,
+            16,
+            15
+          ],
+          "triples": 990400,
+          "matching": 25598186,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 3,
+          "sizes": [
+            16,
+            17,
+            16,
+            4,
+            16
+          ],
+          "triples": 15326440,
+          "matching": 89844731,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 3,
+          "sizes": [
+            17,
+            17,
+            15,
+            4,
+            16
+          ],
+          "triples": 990400,
+          "matching": 19705300,
+          "max_available": 3,
+          "found": 0
+        }
+      ]
+    },
+    {
+      "small": 5,
+      "selected": 0,
+      "profiles": [
+        {
+          "s": 0,
+          "sizes": [
+            5,
+            16,
+            16,
+            16,
+            16
+          ],
+          "triples": 237176659,
+          "matching": 67566,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            5,
+            17,
+            15,
+            16,
+            16
+          ],
+          "triples": 15326440,
+          "matching": 22028,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            5,
+            17,
+            16,
+            15,
+            16
+          ],
+          "triples": 15326440,
+          "matching": 16170,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            5,
+            17,
+            16,
+            16,
+            15
+          ],
+          "triples": 15326440,
+          "matching": 21595,
+          "max_available": 3,
+          "found": 0
+        }
+      ]
+    },
+    {
+      "small": 5,
+      "selected": 2,
+      "profiles": [
+        {
+          "s": 2,
+          "sizes": [
+            15,
+            17,
+            5,
+            16,
+            16
+          ],
+          "triples": 15326440,
+          "matching": 1951661565,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 2,
+          "sizes": [
+            16,
+            16,
+            5,
+            16,
+            16
+          ],
+          "triples": 1105419485,
+          "matching": 13255573131,
+          "max_available": 4,
+          "found": 0
+        },
+        {
+          "s": 2,
+          "sizes": [
+            16,
+            17,
+            5,
+            15,
+            16
+          ],
+          "triples": 71432600,
+          "matching": 3229069328,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 2,
+          "sizes": [
+            16,
+            17,
+            5,
+            16,
+            15
+          ],
+          "triples": 71432600,
+          "matching": 3348125158,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 2,
+          "sizes": [
+            17,
+            15,
+            5,
+            16,
+            16
+          ],
+          "triples": 15326440,
+          "matching": 1822326822,
+          "max_available": 4,
+          "found": 0
+        },
+        {
+          "s": 2,
+          "sizes": [
+            17,
+            16,
+            5,
+            15,
+            16
+          ],
+          "triples": 71432600,
+          "matching": 3097011233,
+          "max_available": 4,
+          "found": 0
+        },
+        {
+          "s": 2,
+          "sizes": [
+            17,
+            16,
+            5,
+            16,
+            15
+          ],
+          "triples": 71432600,
+          "matching": 3231781578,
+          "max_available": 4,
+          "found": 0
+        },
+        {
+          "s": 2,
+          "sizes": [
+            17,
+            17,
+            5,
+            14,
+            16
+          ],
+          "triples": 990400,
+          "matching": 319994149,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 2,
+          "sizes": [
+            17,
+            17,
+            5,
+            15,
+            15
+          ],
+          "triples": 16251200,
+          "matching": 753242208,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 2,
+          "sizes": [
+            17,
+            17,
+            5,
+            16,
+            14
+          ],
+          "triples": 990400,
+          "matching": 358104797,
+          "max_available": 4,
+          "found": 0
+        }
+      ]
+    },
+    {
+      "small": 5,
+      "selected": 3,
+      "profiles": [
+        {
+          "s": 3,
+          "sizes": [
+            15,
+            17,
+            16,
+            5,
+            16
+          ],
+          "triples": 15326440,
+          "matching": 1677011880,
+          "max_available": 4,
+          "found": 0
+        },
+        {
+          "s": 3,
+          "sizes": [
+            16,
+            16,
+            16,
+            5,
+            16
+          ],
+          "triples": 1105419485,
+          "matching": 11580977683,
+          "max_available": 4,
+          "found": 0
+        },
+        {
+          "s": 3,
+          "sizes": [
+            16,
+            17,
+            15,
+            5,
+            16
+          ],
+          "triples": 71432600,
+          "matching": 2675321093,
+          "max_available": 4,
+          "found": 0
+        },
+        {
+          "s": 3,
+          "sizes": [
+            16,
+            17,
+            16,
+            5,
+            15
+          ],
+          "triples": 71432600,
+          "matching": 2706610343,
+          "max_available": 4,
+          "found": 0
+        },
+        {
+          "s": 3,
+          "sizes": [
+            17,
+            17,
+            14,
+            5,
+            16
+          ],
+          "triples": 990400,
+          "matching": 277852463,
+          "max_available": 4,
+          "found": 0
+        },
+        {
+          "s": 3,
+          "sizes": [
+            17,
+            17,
+            15,
+            5,
+            15
+          ],
+          "triples": 16251200,
+          "matching": 602496202,
+          "max_available": 4,
+          "found": 0
+        }
+      ]
+    },
+    {
+      "small": 6,
+      "selected": 0,
+      "profiles": [
+        {
+          "s": 0,
+          "sizes": [
+            6,
+            15,
+            16,
+            16,
+            16
+          ],
+          "triples": 237176659,
+          "matching": 2917628,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            6,
+            16,
+            15,
+            16,
+            16
+          ],
+          "triples": 1105419485,
+          "matching": 4939222,
+          "max_available": 4,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            6,
+            16,
+            16,
+            15,
+            16
+          ],
+          "triples": 1105419485,
+          "matching": 4337814,
+          "max_available": 4,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            6,
+            16,
+            16,
+            16,
+            15
+          ],
+          "triples": 1105419485,
+          "matching": 4623413,
+          "max_available": 4,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            6,
+            17,
+            14,
+            16,
+            16
+          ],
+          "triples": 15326440,
+          "matching": 660061,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            6,
+            17,
+            15,
+            15,
+            16
+          ],
+          "triples": 251487320,
+          "matching": 1172410,
+          "max_available": 4,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            6,
+            17,
+            15,
+            16,
+            15
+          ],
+          "triples": 251487320,
+          "matching": 1349982,
+          "max_available": 4,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            6,
+            17,
+            16,
+            14,
+            16
+          ],
+          "triples": 15326440,
+          "matching": 454520,
+          "max_available": 3,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            6,
+            17,
+            16,
+            15,
+            15
+          ],
+          "triples": 251487320,
+          "matching": 1069520,
+          "max_available": 4,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            6,
+            17,
+            16,
+            16,
+            14
+          ],
+          "triples": 15326440,
+          "matching": 596012,
+          "max_available": 4,
+          "found": 0
+        }
+      ]
+    }
+  ],
+  "partial_fibre_runs": [
+    {
+      "small": 7,
+      "selected": 0,
+      "expected_profiles": 20,
+      "time_limit_s": 500,
+      "completed": [
+        {
+          "s": 0,
+          "sizes": [
+            7,
+            14,
+            16,
+            16,
+            16
+          ],
+          "triples": 237176659,
+          "matching": 45872687,
+          "max_available": 5,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            7,
+            15,
+            15,
+            16,
+            16
+          ],
+          "triples": 3891766277,
+          "matching": 167016137,
+          "max_available": 5,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            7,
+            15,
+            16,
+            15,
+            16
+          ],
+          "triples": 3891766277,
+          "matching": 154978887,
+          "max_available": 5,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            7,
+            15,
+            16,
+            16,
+            15
+          ],
+          "triples": 3891766277,
+          "matching": 159612475,
+          "max_available": 5,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            7,
+            16,
+            14,
+            16,
+            16
+          ],
+          "triples": 1105419485,
+          "matching": 137216394,
+          "max_available": 5,
+          "found": 0
+        },
+        {
+          "s": 0,
+          "sizes": [
+            7,
+            16,
+            15,
+            15,
+            16
+          ],
+          "triples": 18138522955,
+          "matching": 261352973,
+          "max_available": 4,
+          "found": 0
+        }
+      ]
+    }
+  ],
+  "tabu": [
+    {
+      "moves": 133729536,
+      "restarts": 21411,
+      "best_conflicts": 2
+    },
+    {
+      "moves": 224578304,
+      "restarts": 35971,
+      "best_conflicts": 1
+    },
+    {
+      "moves": 133265664,
+      "restarts": 21318,
+      "best_conflicts": 2
+    },
+    {
+      "moves": 225784320,
+      "restarts": 36199,
+      "best_conflicts": 1
+    }
+  ],
+  "two_fibre_search": "fiber repairs 323840 examined masks 186189387697 different 68-element repairs 547 best minimum residue size 6",
+  "local_sat_repair": [
+    {
+      "seed": 3049,
+      "seconds": 480.5,
+      "cases": 1467,
+      "outcomes": {
+        "False": 1467
+      }
+    },
+    {
+      "seed": 7054,
+      "seconds": 480.0,
+      "cases": 10604,
+      "outcomes": {
+        "False": 8969,
+        "None": 1635
+      }
+    }
+  ],
+  "balanced_neighborhoods": [
+    {
+      "seed": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        44,
+        51,
+        52,
+        54,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        71,
+        77,
+        78,
+        79,
+        81,
+        82,
+        83,
+        84,
+        86,
+        92,
+        94,
+        95,
+        97,
+        98,
+        101,
+        103,
+        105,
+        106,
+        107,
+        108,
+        110,
+        111,
+        112,
+        113,
+        115,
+        116,
+        117
+      ],
+      "runs": [
+        [
+          0,
+          false,
+          0.0
+        ],
+        [
+          1,
+          false,
+          0.0
+        ],
+        [
+          2,
+          false,
+          0.016
+        ],
+        [
+          3,
+          false,
+          0.015
+        ],
+        [
+          4,
+          false,
+          0.094
+        ],
+        [
+          5,
+          false,
+          0.641
+        ],
+        [
+          6,
+          false,
+          1.672
+        ],
+        [
+          7,
+          false,
+          6.828
+        ],
+        [
+          8,
+          null,
+          23.062
+        ]
+      ]
+    },
+    {
+      "seed": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        44,
+        51,
+        54,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        71,
+        77,
+        78,
+        79,
+        81,
+        82,
+        83,
+        84,
+        86,
+        92,
+        94,
+        95,
+        97,
+        98,
+        101,
+        103,
+        105,
+        106,
+        107,
+        108,
+        110,
+        111,
+        112,
+        113,
+        115,
+        116,
+        117
+      ],
+      "runs": [
+        [
+          0,
+          false,
+          0.0
+        ],
+        [
+          1,
+          false,
+          0.0
+        ],
+        [
+          2,
+          false,
+          0.0
+        ],
+        [
+          3,
+          false,
+          0.031
+        ],
+        [
+          4,
+          false,
+          0.14
+        ],
+        [
+          5,
+          false,
+          0.438
+        ],
+        [
+          6,
+          false,
+          1.766
+        ],
+        [
+          7,
+          false,
+          7.703
+        ],
+        [
+          8,
+          null,
+          23.172
+        ]
+      ]
+    },
+    {
+      "seed": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        41,
+        42,
+        43,
+        44,
+        51,
+        52,
+        54,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        71,
+        77,
+        78,
+        79,
+        81,
+        82,
+        83,
+        84,
+        86,
+        92,
+        94,
+        95,
+        97,
+        98,
+        101,
+        103,
+        105,
+        106,
+        107,
+        108,
+        110,
+        111,
+        112,
+        113,
+        115,
+        116,
+        117
+      ],
+      "runs": [
+        [
+          0,
+          false,
+          0.0
+        ],
+        [
+          1,
+          false,
+          0.0
+        ],
+        [
+          2,
+          false,
+          0.016
+        ],
+        [
+          3,
+          false,
+          0.016
+        ],
+        [
+          4,
+          false,
+          0.109
+        ],
+        [
+          5,
+          false,
+          0.437
+        ],
+        [
+          6,
+          false,
+          1.203
+        ],
+        [
+          7,
+          false,
+          6.047
+        ],
+        [
+          8,
+          null,
+          23.016
+        ]
+      ]
+    },
+    {
+      "seed": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        19,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        33,
+        34,
+        36,
+        37,
+        38,
+        41,
+        42,
+        43,
+        44,
+        51,
+        52,
+        54,
+        63,
+        64,
+        65,
+        66,
+        68,
+        69,
+        70,
+        71,
+        77,
+        78,
+        79,
+        81,
+        82,
+        83,
+        84,
+        86,
+        92,
+        94,
+        95,
+        97,
+        98,
+        99,
+        101,
+        105,
+        106,
+        107,
+        108,
+        110,
+        111,
+        112,
+        113,
+        115,
+        116,
+        117
+      ],
+      "runs": [
+        [
+          0,
+          false,
+          0.0
+        ],
+        [
+          1,
+          false,
+          0.0
+        ],
+        [
+          2,
+          false,
+          0.0
+        ],
+        [
+          3,
+          false,
+          0.031
+        ],
+        [
+          4,
+          false,
+          0.11
+        ],
+        [
+          5,
+          false,
+          0.422
+        ],
+        [
+          6,
+          false,
+          1.391
+        ],
+        [
+          7,
+          false,
+          5.359
+        ],
+        [
+          8,
+          null,
+          23.234
+        ]
+      ]
+    }
+  ],
+  "fresh_exchanges": {
+    "mac-unconditional": [
+      "radius 10 extend 46362113 cover 86383166 witnesses 0"
+    ],
+    "mac-sparse": [
+      "radius 10 extend 61069 cover 643343 witnesses 0",
+      "radius 11 extend 979817 cover 5426519 witnesses 0",
+      "radius 12 extend 12510084 cover 44447650 witnesses 0"
+    ],
+    "mac-confirm-12": [
+      "radius 12, removal masks visited 157836422, witness occurrences 0"
+    ],
+    "mac-confirm-13": []
+  },
+  "exchange_shards": [
+    {
+      "shard": 0,
+      "shards": 6,
+      "assigned_anchors": 190,
+      "total_anchors": 1140,
+      "radius": 12,
+      "extend": 1320836,
+      "cover": 5630436,
+      "witnesses": 0
+    },
+    {
+      "shard": 0,
+      "shards": 6,
+      "assigned_anchors": 190,
+      "total_anchors": 1140,
+      "radius": 13,
+      "extend": 15557538,
+      "cover": 45080335,
+      "witnesses": 0
+    },
+    {
+      "shard": 1,
+      "shards": 6,
+      "assigned_anchors": 190,
+      "total_anchors": 1140,
+      "radius": 12,
+      "extend": 2399893,
+      "cover": 8311112,
+      "witnesses": 0
+    },
+    {
+      "shard": 1,
+      "shards": 6,
+      "assigned_anchors": 190,
+      "total_anchors": 1140,
+      "radius": 13,
+      "extend": 24532996,
+      "cover": 63446647,
+      "witnesses": 0
+    },
+    {
+      "shard": 2,
+      "shards": 6,
+      "assigned_anchors": 190,
+      "total_anchors": 1140,
+      "radius": 12,
+      "extend": 1982102,
+      "cover": 7397662,
+      "witnesses": 0
+    },
+    {
+      "shard": 2,
+      "shards": 6,
+      "assigned_anchors": 190,
+      "total_anchors": 1140,
+      "radius": 13,
+      "extend": 20273758,
+      "cover": 55189085,
+      "witnesses": 0
+    },
+    {
+      "shard": 3,
+      "shards": 6,
+      "assigned_anchors": 190,
+      "total_anchors": 1140,
+      "radius": 12,
+      "extend": 2662738,
+      "cover": 8598307,
+      "witnesses": 0
+    },
+    {
+      "shard": 3,
+      "shards": 6,
+      "assigned_anchors": 190,
+      "total_anchors": 1140,
+      "radius": 13,
+      "extend": 24671603,
+      "cover": 63828430,
+      "witnesses": 0
+    },
+    {
+      "shard": 4,
+      "shards": 6,
+      "assigned_anchors": 190,
+      "total_anchors": 1140,
+      "radius": 12,
+      "extend": 1940283,
+      "cover": 7010459,
+      "witnesses": 0
+    },
+    {
+      "shard": 4,
+      "shards": 6,
+      "assigned_anchors": 190,
+      "total_anchors": 1140,
+      "radius": 13,
+      "extend": 20792481,
+      "cover": 54400471,
+      "witnesses": 0
+    },
+    {
+      "shard": 5,
+      "shards": 6,
+      "assigned_anchors": 190,
+      "total_anchors": 1140,
+      "radius": 12,
+      "extend": 2204232,
+      "cover": 7499674,
+      "witnesses": 0
+    },
+    {
+      "shard": 5,
+      "shards": 6,
+      "assigned_anchors": 190,
+      "total_anchors": 1140,
+      "radius": 13,
+      "extend": 21784799,
+      "cover": 56261099,
+      "witnesses": 0
+    }
+  ],
+  "computational_bounds": {
+    "conditional_on_pins": {
+      "old_overlap_at_most": 54,
+      "max_completed_deletion_count": 13,
+      "minimum_by_residue_0_to_4": [
+        6,
+        7,
+        7,
+        6,
+        6
+      ]
+    },
+    "explanation": "Old overlap 54 combines the complete exchange search with at least six selected multiples of five. These residue bounds are certified by the complete fibre runs."
+  }
+}

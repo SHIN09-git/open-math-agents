@@ -1,0 +1,71 @@
+--- a/five_fibres.cpp
++++ b/five_fibres.cpp
+@@ -112,6 +112,27 @@
+                 const auto& l=group[0][c&255];
+                 const auto& m=group[1][(c>>8)&255];
+                 const auto& h=group[2][c>>16];
++                if(pin && sparse<2) {
++                    int end=width[sparse]-1;
++                    Bits needed = l[0] | m[0] | h[0] | l[end] | m[end] | h[end];
++                    auto candidates = lookup.find(needed);
++                    if(candidates==lookup.end()) continue;
++                    for(unsigned j : candidates->second) {
++                        Bits ok=0;
++                        for(int z=0;z<width[sparse];z++)
++                            if(((l[z]|m[z]|h[z]) & choices[j])==0) ok |= 1u<<z;
++                        ++matching_pairs;
++                        most=std::max(most,std::popcount(ok));
++                        if(std::popcount(ok)<size[sparse]) continue;
++                        for(Bits sub=ok;sub;sub=(sub-1)&ok) {
++                            if(!(sub&1) || !(sub&(1u<<end)) || std::popcount(sub)!=size[sparse]) continue;
++                            if(!local_free(sub,width[sparse])) continue;
++                            saved[f]=a;saved[g]=b;saved[u]=c;saved[v]=choices[j];saved[sparse]=sub;
++                            return true;
++                        }
++                    }
++                    continue;
++                }
+                 touched.clear();
+                 for(int z=0;z<width[sparse];++z) {
+                     auto it=lookup.find(l[z]|m[z]|h[z]);
+@@ -144,7 +165,7 @@
+ int main(int argc,char**argv) {
+     int small=argc>1?std::stoi(argv[1]):3;
+     bool pin=argc>2 && std::stoi(argv[2])!=0;
+-    if(small<3 || small>5) return 2;
++    if(small<3 || small>7) return 2;
+     int selected=argc>3?std::stoi(argv[3]):-1;
+     auto patterns=enumerate();
+     for (int n : {23,24}) {
+@@ -162,19 +183,19 @@
+         int dense=0;
+         for(int j=0;j<5;++j) if(j!=s) dense+=caps[j];
+         int deficits=dense+small-69;
+-        if(deficits<0) continue;
++        if(deficits<0) continue; if(deficits>3) return 6;
+         std::set<std::array<int,5>> profiles;
+-        for(int z=0;z<5;++z) for(int q=0;q<5;++q) {
+-            if(z==s || q==s) continue;
+-            auto sz=caps; sz[s]=small;
+-            if(deficits>=1) --sz[z];
+-            if(deficits>=2) --sz[q];
+-            if(s==3) {
+-                auto mirror=std::array<int,5>{sz[1],sz[0],sz[4],sz[3],sz[2]};
+-                sz=std::min(sz,mirror);
+-            }
+-            profiles.insert(sz);
+-        }
++        for(int i=0;i<=deficits;i++) for(int j=0;j<=deficits-i;j++)
++            for(int k=0;k<=deficits-i-j;k++) {
++                int t[4]={i,j,k,deficits-i-j-k};
++                auto sz=caps; sz[s]=small;
++                for(int r=0, pos=0;r<5;r++) if(r!=s) sz[r]-=t[pos++];
++                if(s==3) {
++                    auto mirror=std::array<int,5>{sz[1],sz[0],sz[4],sz[3],sz[2]};
++                    sz=std::min(sz,mirror);
++                }
++                profiles.insert(sz);
++            }
+         for(auto sz:profiles) {
+             Search job(patterns,edges,s,sz,pin);
+             bool found=job.run();
