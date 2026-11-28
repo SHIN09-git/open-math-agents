@@ -12,6 +12,7 @@ B = [
     "PrismBGeometry", "PrismBReplay", "PrismBObstruction", "PrismBMatching",
     "PrismBForced", "PrismBGraph", "PrismBWeight", "PrismBWeightGraph",
     "PrismBImages", "PrismBFixed44", "PrismBFixedOverlap",
+    "PrismBFresh51", "PrismBProjectionPairs",
 ]
 
 
@@ -41,11 +42,14 @@ def main():
         theorems = ["original_far_hits_every_seven", "eleven_column_lower_bound",
                     "eleven_column_minimum_attained"]
         if args.with_b:
-            imports.extend(["PrismBMatching", "PrismBForced", "PrismBImages", "PrismBFixedOverlap"])
+            imports.extend(["PrismBMatching", "PrismBForced", "PrismBImages", "PrismBFixedOverlap",
+                            "PrismBFresh51", "PrismBProjectionPairs"])
             theorems.extend(["BCover.no_invariant_matching", "BCover.forced_projection_contradiction",
                              "BCover.original_far_pair_quota", "BCover.Weight.twenty_four_excluded",
                              "BCover.Weight.twenty_four_distinct", "BCover.Fixed44.no_forty_fifth",
-                             "BCover.Fixed44.fixed_packing_excluded", "BCover.Fixed44.at_most_twenty_eight"])
+                             "BCover.Fixed44.fixed_packing_excluded", "BCover.Fixed44.at_most_twenty_eight",
+                             "BCover.Fresh51.overlap_bound", "BCover.ProjectionPairs.incompatible",
+                             "BCover.ProjectionPairs.example_conflict", "BCover.ProjectionPairs.example_partial"])
         audit = build / "Audit.lean"
         audit.write_text("\n".join(["import " + m for m in imports]
                                   + ["/-! Print the assumptions of the results in the note. -/"]
