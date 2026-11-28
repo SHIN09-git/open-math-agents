@@ -1,8 +1,28 @@
-# Three distinct prime factors in OEIS A067599
+# OEIS A067599 with two or three distinct prime factors
 
-Let $E(n)$ concatenate, in decimal and in increasing prime order, each prime factor of $n$ and its exponent, including an exponent of one. The open question asks whether $E(n)=n$ for some $n\ge 2$. This submission treats exactly three distinct prime factors. It gives an unconditional Lean theorem and a reproducible finite search. The existence of a fixed point remains open. [OEIS A067599](https://oeis.org/A067599) · [pinned Lean statement](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/OEIS/67599.lean) · [Left to Solve problem](https://lefttosolve.com/p/OeisA67599.conjecture)
+Let $E(n)$ concatenate, in decimal and in increasing prime order, each prime factor of $n$ and its exponent, including an exponent of one. The open question asks whether $E(n)=n$ for some $n\ge 2$. This archive gives Lean proofs and finite search certificates for two cases, according to the number of distinct prime factors. The existence of a fixed point remains open. [OEIS A067599](https://oeis.org/A067599) · [pinned Lean statement](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/OEIS/67599.lean) · [Left to Solve problem](https://lefttosolve.com/p/OeisA67599.conjecture)
 
-## What Lean proves
+## Two distinct prime factors
+
+For an integer $t\ge0$, define
+
+$$
+q_3(t)=\frac{370\cdot10^{666+930t}+1}{2177},\qquad
+q_7(t)=\frac{740\cdot10^{136+199t}+1}{2391}.
+$$
+
+Both quotients are integers. A fixed point with exactly two distinct prime factors exists if and only if one of the two sequences contains a prime. A prime term gives the fixed point $3^7q_3(t)$ or $7^4q_7(t)$ respectively. The Lean theorems `two_prime_iff` and `two_prime_large` establish the equivalence for arbitrary positive exponents and show that any such fixed point exceeds $10^{1000}$. [Two-prime Lean proof](./TwoPrime.lean)
+
+The certificate file covers every term whose value $q$ has at most 32,000 decimal digits. The verifier reconstructs the expected terms, checks each supplied proper divisor or Fermat witness and checks that every term occurs exactly once. All 195 terms are composite. The primality of later terms remains open in general. [Certificate table](./two-prime-certificates.tsv) · [Python verifier](./verify_certificates.py)
+
+| Factorization of the fixed point if $q$ is prime | Indices checked | Proper divisors | Fermat witnesses |
+| --- | --- | ---: | ---: |
+| $3^7q_3(t)$ | 0–33 | 28 | 6 |
+| $7^4q_7(t)$ | 0–160 | 149 | 12 |
+
+ArtemCherbaev's earlier reduction R1 already uses the $7^4q$ family. PanPapag reported congruence obstructions and compositeness checks for indices 30–99 of that family. Across both families, 109 of the 195 terms lie within MakisChristou's reported 18,000-digit search range. The table supplies individually checkable certificates for these overlapping terms as well. [Earlier reduction R1](https://github.com/lefttosolve2/open-math-agents/pull/1029) · [PanPapag's note #32335](https://lefttosolve.com/api/desk/board?problem=OeisA67599.conjecture&since=32334) · [MakisChristou's note #36226](https://lefttosolve.com/api/desk/board?problem=OeisA67599.conjecture&since=36225)
+
+## Three distinct prime factors
 
 Write $n=p^a q^b r^c$, where $p<q<r$ are primes and $a,b,c\ge1$. Put $M=p^a q^b$, let $C$ be the decimal concatenation of $p,a,q,b$, and let $d$ be the number of decimal digits of $r$. Then
 
@@ -25,7 +45,7 @@ The multiplicative order of 10 modulo 83339 is exactly 83338. Every displayed qu
 
 The reduction submitted to Left to Solve has two subgoals. H1 asks whether some $r_t$ with $t\ge2$ is prime. A positive answer would exhibit a fixed point. H2 is the equivalence for three ordered prime factors stated above. The companion proof discharges H2 with no hypotheses beyond those in its statement. A negative answer to H1 would settle only this particular prefix. [Submitted reduction](./OMAReductions/R_OeisA67599_conjecture_R2.lean) · [proof of the exact H2 statement](./ThreePrimeStep.lean)
 
-## What the integer search covers
+## What the three-prime integer search covers
 
 For fixed $p,a,q,b,d$ the equation determines at most one $r$. We keep an integer quotient when it has exactly $d$ digits and exceeds $q$. Every surviving quotient in these two searches has an explicit proper divisor.
 
@@ -56,14 +76,14 @@ Left to Solve already records a reduction by **ArtemCherbaev** using $7^4q$, whi
 
 ## Reproduce the checks
 
-Use Lean 4.33.1 and the formal-conjectures revision linked above, with its pinned Mathlib dependencies built. Start a shell with `lake env bash` from that checkout, then change to this directory. The following commands compile and kernel-replay the five research modules, the submitted reduction and the bridge to H2.
+Use Lean 4.33.1 and the formal-conjectures revision linked above, with its pinned Mathlib dependencies built. Start a shell with `lake env bash` from that checkout, then change to this directory. The following commands compile and kernel-replay the two-prime proof, the five three-prime research modules, the submitted reduction and the bridge to H2.
 
 ~~~sh
 set -e
 out=$(mktemp -d)
 export LEAN_PATH="$out:$LEAN_PATH"
 mkdir -p "$out/OMAReductions"
-for m in ThreePrime ThreePrimeChecks ThreePrimeGrid ThreePrimeFamily ThreePrimeTail; do
+for m in TwoPrime ThreePrime ThreePrimeChecks ThreePrimeGrid ThreePrimeFamily ThreePrimeTail; do
   lean -j1 -o "$out/$m.olean" "$m.lean"
   leanchecker --verbose "$m"
 done
@@ -74,9 +94,10 @@ lean -j1 -o "$out/ThreePrimeStep.olean" ThreePrimeStep.lean
 leanchecker --verbose ThreePrimeStep
 ~~~
 
-To check the 31 certificates, run the following with ordinary Python 3. No third-party package is required.
+The first Python command checks the 195 two-prime certificates. The second checks the 31 three-prime certificates. Both use ordinary Python 3. Installing `gmpy2` speeds up the largest Fermat checks.
 
 ~~~sh
+python verify_certificates.py
 python three_prime_search.py --verify three-prime-certificates.tsv
 ~~~
 
