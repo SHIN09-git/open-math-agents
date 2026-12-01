@@ -1,0 +1,22 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+replaying PrismBFixed44
+replaying PrismBFixedOverlap
+
+'ConwayPrism.BCover.Fixed44.table_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayPrism.BCover.Fixed44.pair_19_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayPrism.BCover.Fixed44.clique_census' depends on axioms: [propext]
+'ConwayPrism.BCover.Fixed44.no_forty_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayPrism.BCover.Fixed44.fixed_packing_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayPrism.BCover.Fixed44.at_most_twenty_eight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwayPrism.BCover.Fixed44.every_row_checked._native.native_decide.ax_1]
+
+partial packing 44 pair checks {(False, True): 414, (False,): 532}
+original packing: residual cliques of sizes 0 through 6: [1, 36, 219, 311, 118, 11, 0]
+pair (19, 33): required 2, already used 1; common residual neighbors: []
+overlap: checked 287496 balanced six-sets; minimum scores (other, original): [0, 500]
+total score 14419 ; maximum possible original rows 28 ; minimum original rows to replace 16
+partial packing 45 pair checks {(False, True): 403, (False,): 584, (True,): 3}
+signed certificate: seed score 2, remaining demand -4, 4283 negative-score rows ruled out, 24 labeled seed images
+45-row exchange: removed original row numbers [5, 6, 11, 26, 43] (1-based), added 6 rows; residual six-cliques: 0

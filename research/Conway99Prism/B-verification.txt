@@ -1,0 +1,65 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+replaying PrismSpectral
+replaying PrismArc
+replaying PrismCover
+replaying PrismTriangle
+replaying ConwayBridge
+replaying PrismBCounts
+replaying PrismBData
+replaying PrismBModel
+replaying PrismBSelection
+replaying PrismBGeometry
+replaying PrismBReplay
+replaying PrismBObstruction
+replaying PrismBMatching
+replaying PrismBForced
+replaying PrismBGraph
+replaying PrismBWeight
+replaying PrismBWeightGraph
+replaying PrismBImages
+
+'ConwayPrism.BCover.Weight.seed_excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwayPrism.BCover.Weight.all_negative._native.native_decide.ax_1,
+ ConwayPrism.BCover.Weight.pair_entry._native.native_decide.ax_1✝]
+'ConwayPrism.BCover.Weight.twenty_four_excluded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwayPrism.BCover.Weight.all_negative._native.native_decide.ax_1,
+ ConwayPrism.BCover.Weight.geometry._native.native_decide.ax_1✝,
+ ConwayPrism.BCover.Weight.image_bits._native.native_decide.ax_1✝,
+ ConwayPrism.BCover.Weight.pair_entry._native.native_decide.ax_1✝]
+'ConwayPrism.BCover.Weight.twenty_four_distinct' depends on axioms: [propext,
+ Quot.sound,
+ ConwayPrism.BCover.Weight.twenty_four_distinct._native.native_decide.ax_1]
+'ConwayPrism.BCover.no_invariant_matching' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwayPrism.BCover.all_blocked._native.native_decide.ax_1,
+ ConwayPrism.BCover.classified._native.native_decide.ax_1,
+ ConwayPrism.BCover.groups_checked._native.native_decide.ax_1,
+ ConwayPrism.BCover.no_invariant_matching._native.native_decide.ax_1,
+ ConwayPrism.BCover.rows_checked._native.native_decide.ax_1,
+ ConwayPrism.BCover.bounds_checked._native.native_decide.ax_1✝,
+ ConwayPrism.BCover.digits_checked._native.native_decide.ax_1✝,
+ ConwayPrism.BCover.entry_eligible._native.native_decide.ax_1✝]
+'ConwayPrism.BCover.forced_projection_contradiction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ ConwayPrism.BCover.only2._native.native_decide.ax_1✝,
+ ConwayPrism.BCover.only23._native.native_decide.ax_1✝,
+ ConwayPrism.BCover.same2._native.native_decide.ax_1✝,
+ ConwayPrism.BCover.same23._native.native_decide.ax_1✝]
+'ConwayPrism.BCover.original_far_pair_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConwayPrism.BCover.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+source-pair orbits 12 admissible orbits of four-point sets 272
+complete two-color projections 12 extendible at near vertex 2 0
+signed certificate: seed score 2, remaining demand -4, 4283 negative-score rows ruled out, 24 labeled seed images
+partial packing 44 pair checks {(False, True): 414, (False,): 532}
+packing contained in one of the twelve invariant layouts: False
+joint partial layout {5: 30, 6: 30} near-to-far edges 330 rotation/reflection invariant projection True
+joint partial layout {4: 2, 5: 22, 6: 36} near-to-far edges 334 rotation/reflection invariant projection True
+all 12 third-color columns are individually unique forced common rows of 2 and 23 [16, 39, 44, 48]
+packing contained in the forced-overlap layout: False
