@@ -1,6 +1,32 @@
-# OEIS A067599 with two or three distinct prime factors
+# Fixed points of OEIS A067599
 
-Let $E(n)$ concatenate, in decimal and in increasing prime order, each prime factor of $n$ and its exponent, including an exponent of one. The open question asks whether $E(n)=n$ for some $n\ge 2$. This archive gives Lean proofs and finite search certificates for two cases, according to the number of distinct prime factors. The existence of a fixed point remains open. [OEIS A067599](https://oeis.org/A067599) · [pinned Lean statement](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/OEIS/67599.lean) · [Left to Solve problem](https://lefttosolve.com/p/OeisA67599.conjecture)
+Let $E(n)$ concatenate, in decimal and in increasing prime order, each prime factor of $n$ and its exponent, including an exponent of one. The open question asks whether $E(n)=n$ for some $n\ge 2$. This archive includes an exhaustive search through 18 decimal digits, together with Lean proofs and compositeness certificates for factorizations with two or three distinct primes. The existence of a fixed point remains open. [OEIS A067599](https://oeis.org/A067599) · [pinned Lean statement](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/OEIS/67599.lean) · [Left to Solve problem](https://lefttosolve.com/p/OeisA67599.conjecture)
+
+## All integers below $10^{18}$
+
+Across all choices of distinct prime factors and positive exponents, the search found no fixed point with $2\le n<10^{18}$. It visited 1,190,112,154 ordered prime-power prefixes, including the empty prefix. Any fixed point therefore has at least 19 decimal digits. This bound comes from a C++ enumeration. The separate $10^{24}$ bound below applies to exactly three distinct prime factors. [C++ search](bounded_search.cpp) · [Run outputs and source checksums](bounded-search-replay.json) · [Chinese notes on the bounded search](README.zh.md) · [Three-prime notes in Chinese](THREE_PRIMES.md)
+
+Write $n=mq^e$, where $q$ is the largest prime and $C$ encodes the prime powers already chosen in $m$. The empty prefix has $m=1$ and $C=0$. For $d$ digits in $q$ and $t$ digits in $e$, a fixed point satisfies
+
+$$
+m q^e=10^t q + C\,10^{d+t}+e.
+$$
+
+For $e=1$ the program tests exact divisibility. For $e>1$ it divides both sides by $q$. The left side then increases strictly with $q$ and the right side decreases strictly, so integer bisection needs to check at most one root. The final check requires the exact equality and the primality of $q$.
+
+The program appends smaller prime powers in increasing order and reserves room for a larger final prime. If at least two primes remain and all their exponents are one, appending a prime $p$ gives $10(C10^{\mathrm{digits}(p)}+p)+1>10(C+1)p$. After two or more such blocks the encoding exceeds $100(C+1)$ times the product of the remaining primes. Thus when $m\le100(C+1)$, a fixed point with at least two primes remaining must repeat one of them. If the smallest remaining prime is $p$, their product with multiplicity is at least $p^3$. This justifies the tighter product bound used for those prefixes.
+
+From this directory, run the following with GCC or Clang supporting 128-bit integers and standard Python 3. The separate 12-digit C++ check enumerates factorizations with largest prime below $10^4$ directly and solves linear or quadratic equations for larger final primes. The Python implementation uses exact integer roots and a different set of prefix filters. [12-digit cross-check](crosscheck.cpp) · [Python search](search.py)
+
+~~~sh
+g++ -O3 -std=c++17 bounded_search.cpp -o bounded_search
+./bounded_search 18
+g++ -O2 -std=c++17 crosscheck.cpp -o crosscheck
+./crosscheck
+python3 search.py 17
+~~~
+
+In 2013 M. F. Hasler reported the unrestricted exclusion below $3\cdot10^6$ in OEIS. On Left to Solve, anmolspace used the final-prime equation and bisection over bounded prefix products, exponents and prime widths. MakisChristou extended several searches with final exponent one. Those searches can reach far beyond 18 digits within their specified families. The bound here covers every factorization of an integer below $10^{18}$. [OEIS record](https://oeis.org/A067599) · [anmolspace, #25500](https://lefttosolve.com/api/desk/board?problem=OeisA67599.conjecture&since=25499) · [MakisChristou, #36226](https://lefttosolve.com/api/desk/board?problem=OeisA67599.conjecture&since=36225)
 
 ## Two distinct prime factors
 

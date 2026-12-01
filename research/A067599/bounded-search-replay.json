@@ -1,0 +1,41 @@
+{
+  "sequence": "OEIS A067599",
+  "run_date": "2026-12-01",
+  "range": "2 <= n < 10**18",
+  "distinct_prime_factors": "unrestricted",
+  "runs": [
+    {
+      "source": "bounded_search.cpp",
+      "sha256": "253e42ee252a80a5cddadc4f2f6fa7fb7440a10d888cac7f03cb78a80aee86d2",
+      "compiler": "g++ 13.3.0",
+      "compile_flags": [
+        "-O3",
+        "-std=c++17"
+      ],
+      "arguments": [
+        "18"
+      ],
+      "stdout": "Digits: 18, prefixes: 1190112154, fixed points: 0"
+    },
+    {
+      "source": "crosscheck.cpp",
+      "sha256": "561ee979f4a4f45f09f1d26c5375bc1ff7c5039741f2f4177118f5eae624c5f6",
+      "compiler": "g++ 13.3.0",
+      "compile_flags": [
+        "-O2",
+        "-std=c++17"
+      ],
+      "arguments": [],
+      "stdout": "Small-prime factorizations tested: 114206896\nLarge-prime prefix parses tested: 24694\nFixed points below 10^12: 0"
+    },
+    {
+      "source": "search.py",
+      "sha256": "2be522960d386166990afedffb9bf20077174f43ce5fb26282fafb291d06912f",
+      "python": "3.12.10",
+      "arguments": [
+        "17"
+      ],
+      "stdout": "2 <= n < 10^17: []"
+    }
+  ]
+}
