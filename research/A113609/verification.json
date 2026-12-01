@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-02",
+  "problem": "OeisA113609.conjecture",
+  "branch": "p^a+2=r^b, p and r prime, a and b odd and at least 3",
+  "bound_on": "D=p*r",
+  "inclusive_limit": 100000000,
+  "modular_scan": {
+    "first": 1,
+    "last": 100000000,
+    "tested": 7212574,
+    "not_divisible": 7212573,
+    "even_multiple": 1,
+    "even_cases": [
+      209991
+    ],
+    "survivors": []
+  },
+  "exact_integer_audit": {
+    "last": 100000000,
+    "tested": 7212574,
+    "through_10000000": 777656,
+    "not_divisible": 7212573,
+    "even_cases": [
+      209991
+    ],
+    "odd_cases": []
+  },
+  "additional_products_above_10000000": 6434918,
+  "exception": {
+    "D": 209991,
+    "primes": [
+      3,
+      69997
+    ],
+    "lower_base_3": {
+      "modulus": 3,
+      "left_residue": 2,
+      "right_residue": 1
+    },
+    "lower_base_69997": {
+      "modulus": 8,
+      "left_residue": 7,
+      "right_residue": 3
+    }
+  },
+  "lean": {
+    "version": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "kernel_replayed_modules": [
+      "GapTwo",
+      "OddPowerGap"
+    ],
+    "checked_declarations": [
+      "A113609.fundamental_of_neighbors",
+      "A113609.product_dvd_pell_y",
+      "A113609.product_mod_four",
+      "A113609.near_square_exclusion",
+      "A113609.two_from_square",
+      "A113609.twin_prime_bases",
+      "A113609.exceptional_pair",
+      "A113609.example_above_bound"
+    ],
+    "axioms_for_each": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "finite_enumeration": "C++ modular scan and independent exhaustive integer-square verification with GMP"
+  },
+  "sha256": {
+    "GapTwo.lean": "4355454fc06219720761ca8ed92a8084360d209a685a00506116cd3875b89a87",
+    "OddPowerGap.lean": "98ccaf6470367b04710ccd34af5ac5e2551fcb48b5d8f6ab43b9bc401b5050c7",
+    "pell_scan.cpp": "2b752acebaa9bbb372adb71adf6d2f3a557926def84fd68141c83b956ebeacc5",
+    "pell_audit.cpp": "c9857c1da1e9b544023deb58e3fa85f4b32b43c8004f36c9f5389319d819ce5c"
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "date": "2026-12-02",
+  "problem": "OeisA113609.conjecture",
+  "target": "D=p*r for distinct odd primes, positive fundamental (x,y), y odd and D divides y",
+  "literature": {
+    "reported_squarefree_scan_inclusive_upper": 230000000000000,
+    "scope": "author-reported search; only the finite published list is screened here",
+    "sources": [
+      "https://arxiv.org/html/2402.09827v2#S3",
+      "https://arxiv.org/html/2410.21864v3#S3"
+    ]
+  },
+  "independent_intervals": [
+    {
+      "independent_prime_pair_count": 6901511,
+      "half_period": {
+        "mode": "half",
+        "first": 100000001,
+        "last": 200000000,
+        "semiprimes": 6901511,
+        "odd_y": 4457068,
+        "odd_one_factor": 366849,
+        "fingerprint": "7833104094202297817",
+        "divisible": [],
+        "short_odd_partial": {
+          "D": 100861871,
+          "gcd": 11,
+          "y_mod_2D": 913,
+          "period": 2
+        }
+      },
+      "full_period": {
+        "mode": "full",
+        "first": 100000001,
+        "last": 200000000,
+        "semiprimes": 6901511,
+        "odd_y": 4457068,
+        "odd_one_factor": 366849,
+        "fingerprint": "7833104094202297817",
+        "divisible": [],
+        "short_odd_partial": {
+          "D": 100861871,
+          "gcd": 11,
+          "y_mod_2D": 913,
+          "period": 2
+        }
+      }
+    },
+    {
+      "independent_prime_pair_count": 48528,
+      "half_period": {
+        "mode": "half",
+        "first": 230000000000001,
+        "last": 230000001000000,
+        "semiprimes": 48528,
+        "odd_y": 31594,
+        "odd_one_factor": 1971,
+        "fingerprint": "278202865075043156",
+        "divisible": [],
+        "short_odd_partial": {
+          "D": 230000000565467,
+          "gcd": 11,
+          "y_mod_2D": 316554885080203,
+          "period": 3216
+        }
+      },
+      "full_period": {
+        "mode": "full",
+        "first": 230000000000001,
+        "last": 230000001000000,
+        "semiprimes": 48528,
+        "odd_y": 31594,
+        "odd_one_factor": 1971,
+        "fingerprint": "278202865075043156",
+        "divisible": [],
+        "short_odd_partial": {
+          "D": 230000000565467,
+          "gcd": 11,
+          "y_mod_2D": 316554885080203,
+          "period": 3216
+        }
+      }
+    }
+  ],
+  "published_control_residues": {
+    "listed": 22,
+    "rows": [
+      {
+        "D": 117477414815,
+        "factors": [
+          5,
+          73,
+          739,
+          435529
+        ],
+        "period": 22346,
+        "y_mod_2D": 0,
+        "x_minus_1_divisors": [
+          2,
+          739
+        ],
+        "x_plus_1_divisors": [
+          2,
+          5,
+          73,
+          79,
+          435529
+        ]
+      },
+      {
+        "D": 20256129307923,
+        "factors": [
+          3,
+          569,
+          2659,
+          4462771
+        ],
+        "period": 192220,
+        "y_mod_2D": 20256129307923,
+        "x_minus_1_divisors": [
+          2659,
+          4462771
+        ],
+        "x_plus_1_divisors": [
+          3,
+          569
+        ]
+      },
+      {
+        "D": 39028039587479,
+        "factors": [
+          39028039587479
+        ],
+        "period": 3650856,
+        "y_mod_2D": 39028039587479,
+        "x_minus_1_divisors": [
+          39028039587479
+        ],
+        "x_plus_1_divisors": []
+      }
+    ]
+  },
+  "exact_integer_points": [
+    {
+      "D": 100861871,
+      "factors": [
+        11,
+        9169261
+      ],
+      "period": 2,
+      "x_decimal_digits": 7,
+      "y_decimal_digits": 3,
+      "exact_norm": 1,
+      "odd_y": true,
+      "gcd_y_D": 11,
+      "y_mod_2D": 913,
+      "x_minus_1": {
+        "prime_power": false,
+        "divisors": [
+          11,
+          83
+        ],
+        "valuation_at_first": 3,
+        "remainder_greater_than_one": true
+      },
+      "x_plus_1": {
+        "prime_power": true,
+        "base": 9169261,
+        "exponent": 1
+      },
+      "x": 9169260,
+      "y": 913
+    },
+    {
+      "D": 117477414815,
+      "factors": [
+        5,
+        73,
+        739,
+        435529
+      ],
+      "period": 22346,
+      "x_decimal_digits": 11621,
+      "y_decimal_digits": 11615,
+      "exact_norm": 1,
+      "odd_y": false,
+      "gcd_y_D": 117477414815,
+      "y_mod_2D": 0,
+      "x_minus_1": {
+        "prime_power": false,
+        "divisors": [
+          2,
+          739
+        ],
+        "valuation_at_first": 3,
+        "remainder_greater_than_one": true
+      },
+      "x_plus_1": {
+        "prime_power": false,
+        "divisors": [
+          2,
+          5,
+          73,
+          79,
+          257,
+          435529
+        ],
+        "valuation_at_first": 1,
+        "remainder_greater_than_one": true
+      }
+    },
+    {
+      "D": 20256129307923,
+      "factors": [
+        3,
+        569,
+        2659,
+        4462771
+      ],
+      "period": 192220,
+      "x_decimal_digits": 99134,
+      "y_decimal_digits": 99127,
+      "exact_norm": 1,
+      "odd_y": true,
+      "gcd_y_D": 20256129307923,
+      "y_mod_2D": 20256129307923,
+      "x_minus_1": {
+        "prime_power": false,
+        "divisors": [
+          2659,
+          116191,
+          4462771
+        ],
+        "valuation_at_first": 3,
+        "remainder_greater_than_one": true
+      },
+      "x_plus_1": {
+        "prime_power": false,
+        "divisors": [
+          3,
+          569
+        ],
+        "valuation_at_first": 5,
+        "remainder_greater_than_one": true
+      }
+    },
+    {
+      "D": 39028039587479,
+      "factors": [
+        39028039587479
+      ],
+      "period": 3650856,
+      "x_decimal_digits": 1880030,
+      "y_decimal_digits": 1880023,
+      "exact_norm": 1,
+      "odd_y": true,
+      "gcd_y_D": 39028039587479,
+      "y_mod_2D": 39028039587479,
+      "x_minus_1": {
+        "prime_power": false,
+        "divisors": [
+          137,
+          257,
+          39028039587479
+        ],
+        "valuation_at_first": 2,
+        "remainder_greater_than_one": true
+      },
+      "x_plus_1": {
+        "prime_power": false,
+        "divisors": [
+          487,
+          733
+        ],
+        "valuation_at_first": 2,
+        "remainder_greater_than_one": true
+      }
+    },
+    {
+      "D": 230000000565467,
+      "factors": [
+        11,
+        20909090960497
+      ],
+      "period": 3216,
+      "x_decimal_digits": 1631,
+      "y_decimal_digits": 1624,
+      "exact_norm": 1,
+      "odd_y": true,
+      "gcd_y_D": 11,
+      "y_mod_2D": 316554885080203,
+      "x_minus_1": {
+        "prime_power": false,
+        "divisors": [
+          23333,
+          20909090960497
+        ],
+        "valuation_at_first": 2,
+        "remainder_greater_than_one": true
+      },
+      "x_plus_1": {
+        "prime_power": false,
+        "divisors": [
+          3,
+          7,
+          11,
+          21937,
+          817757
+        ],
+        "valuation_at_first": 2,
+        "remainder_greater_than_one": true
+      }
+    }
+  ],
+  "lean": {
+    "version": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "kernel_replayed_modules": [
+      "PellCandidates",
+      "UnitCertificate",
+      "Frontier"
+    ],
+    "declaration_axioms": {
+      "A113609.Followup.fundamental_y_dvd": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "A113609.Followup.neighbors_iff_y_support": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "A113609.Followup.no_cube_quotient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "A113609.Followup.short_example": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "A113609.Followup.published_mod_four": [
+        "propext"
+      ],
+      "A113609.Followup.no_published_pair": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "A113609.Followup.fundamental_by_power_tests": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "A113609.Followup.frontier_bases": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "A113609.Followup.frontier_result": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "explicit_fundamental_certificate": {
+      "D": 230000000565467,
+      "exponent_exclusive_upper": 233,
+      "prime_exponents_blocked": 50,
+      "largest_test_modulus": 14771
+    },
+    "interval_counts": "external C++ runs and independent Python prime-pair counts"
+  },
+  "sha256": {
+    "PellCandidates.lean": "70a56e69f569f557c3e0809b1295f3a409fd98eeb03339eedb04a51c6bec1a53",
+    "UnitCertificate.lean": "47ce3aad1a0a0813f3eb7bc56a8aeb385328973d34f42dadae11d48968cad703",
+    "Frontier.lean": "7a22e49b5ac4bec762a33995bcde30c1c8f7abb43bc1113f1588ad7fc2fa8aac",
+    "scan.cpp": "0026e05fcde3273c05939f9a7654cd962fb79e789a7e8e1773d2386cc86e19c3",
+    "count_pairs.py": "f01940333b096a47692ecf937ff8f1acca464d5965744ca982615e727f3e7766",
+    "check_table.py": "659fde60cff657d8e55e739f5cfd75a655faf002fc854b1b9bf5ffcea637d539",
+    "exact_point.py": "ccec8ee05f16fdcde80d04461ac55d5c2c4e5da893de032961fae76699a9536a"
+  }
+}
