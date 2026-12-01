@@ -4,6 +4,8 @@ Does any decimal integer other than 1 and 32 equal its number of digits raised t
 
 [Full research note in Chinese](末尾零与公因数研究笔记.md) · [Download the note, Lean sources and search certificate](A113010-decimal-cores.zip)
 
+The follow-up on the $2\cdot10^{411}$-digit candidate computes a 28,672-column carry sum and a weighted contribution from every middle column. Its full carry residue remains open. [All A113010 research notes and reproduction instructions](../README.md) · [Latest note in Chinese](中段进位与五进制余数.md)
+
 ## A bound for every fixed point
 
 Write $d=D(n)$ for the number of decimal digits, $s=S(n)$ for their sum, and $d=u10^k$ after removing all trailing zeros from $d$. A fixed point satisfies $n=d^s$. Put $m=\gcd(d,s)$ and $h=s/m$, the denominator of $d/s$ in lowest terms. Then
