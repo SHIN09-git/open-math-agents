@@ -1,0 +1,9 @@
+Independent CRT audit for the three low exponent pairs
+either prime <= 997: tests=11178 hits=0
+e=5 f=3 signed_bound=10000000000000000 CRT_pairs=504498816 control_minus_one=1 other_survivors=0 hits=0
+e=7 f=3 signed_bound=268269579527 CRT_pairs=1654027 control_minus_one=1 other_survivors=0 hits=0
+e=7 f=5 signed_bound=268269579527 CRT_pairs=337087 control_minus_one=1 other_survivors=0 hits=0
+
+Independent PARI/GP audit for prime exponents >= 11. Columns: bases, tests, hits.
+[10117391, 20234780, 0]
+COMPLETE

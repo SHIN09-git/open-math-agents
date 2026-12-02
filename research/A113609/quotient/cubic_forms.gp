@@ -1,0 +1,21 @@
+\\ Independent PARI/GP check of the two upper bases at the same discriminant.
+K=11896816755526119775342820652038326727542920;
+r=741*K+1; p=r^3-2; q=(r^2+r+1)/3;
+if(!isprime(r)||!isprime(p)||!isprime(q),error("primality"));
+if(p+1!=(r-1)*3*q||q<=25*10^36,error("quotient"));
+if(Mod(r,p+1)==1||Mod(r,p+1)^3!=1||Mod(r,q)==1||Mod(r,q)^3!=1,error("order"));
+f=Qfb(r,4,2*r^2);
+if(qfbpow(f,2)!=Qfb(2*r,-4,r^2),error("square of form"));
+if(qfbpow(f,3)!=Qfb(2,0,p),error("cube of form"));
+if(qfbpow(f,6)!=Qfb(1,0,2*p),error("sixth power of form"));
+print("Primes r, p, q verified; t=3q; both multiplicative orders equal 3.");
+print("Form [r,4,2r^2] has exact order 6 at discriminant -8p.");
+r2=9*K+1; d=(q-1)/1064; B=sqrtint(8*p\3);
+if(!isprime(r2)||p+1!=(r2-1)*247*q||d%2!=1,error("second base"));
+F=factor(d); if(factorback(F)!=d,error("factorization"));
+for(i=1,matsize(F)[1],if(!isprime(F[i,1]),error("order factor")));
+mods=[q,p+1];
+for(i=1,#mods,x=Mod(r2,mods[i]);if(x^d!=1,error("full power"));for(j=1,matsize(F)[1],if(x^(d/F[j,1])==1,error("short power"))));
+if(logint(B,2)+1!=230||230*B>=2*d,error("class cap"));
+print("Second upper prime verified; both orders equal (q-1)/1064; 230B < 2d.");
+print("Cubic certificate verified.");

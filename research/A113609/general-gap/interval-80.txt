@@ -1,0 +1,9 @@
+smaller member in [10^6, 10^80]
+e=5 f=3 delta=-2 max_base=10000000000000000 wheel=9952535502 classes=1883700 exact=0 hits=0
+e=7 f=3 delta=-2 max_base=268269579527 wheel=9952535502 classes=2762760 exact=0 hits=0
+e=7 f=5 delta=-2 max_base=268269579527 wheel=3027585550 classes=137592 exact=0 hits=0
+e=5 f=3 delta=2 max_base=10000000000000000 wheel=9952535502 classes=1883700 exact=0 hits=0
+e=7 f=3 delta=2 max_base=268269579527 wheel=9952535502 classes=2762760 exact=0 hits=0
+e=7 f=5 delta=2 max_base=268269579527 wheel=3027585550 classes=137592 exact=0 hits=0
+prime exponents >=11: odd_bases=10117391 exact=20234780 hits=0
+total hits=0

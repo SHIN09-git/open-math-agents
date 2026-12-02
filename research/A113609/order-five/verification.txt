@@ -1,0 +1,21 @@
+A113609，模 p+1 的乘法阶为 5，2026-12-03（上海）
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+compile CubicLift exit 0
+compile QuinticSize exit 0
+compile FifthOrder exit 0
+leanchecker CubicLift exit 0
+leanchecker QuinticSize exit 0
+leanchecker FifthOrder exit 0
+'A113609.OrderFive.second_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderFive.fourth_power_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderFive.no_b_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderFive.quintic_quotient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderFive.class_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderFive.no_order_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderFive.seven_le_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderFive.mirror_fifth_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+8 public theorems audited.
+VERIFIED

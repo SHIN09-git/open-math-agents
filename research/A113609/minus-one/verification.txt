@@ -1,0 +1,77 @@
+A113609 模 8(2^64−1) 余 −1 的较小质底数 · 2026-12-02
+
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+以下是四个研究模块的编译退出码、leanchecker 重放结果及对 24 个定理执行 #print axioms 的输出。无穷排除定理 unbounded_five 以 QuadraticEstimates 和 CubicEstimates 为显式假设，对应论文定理 2.3 和 2.1 的两次应用。fixed_excluded 以类数结论给出的指数范围为显式假设。公理依赖清单与这些定理参数是两件事。
+
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+compile MinusOneCover exit 0
+replaying MinusOneCover
+leanchecker MinusOneCover exit 0
+compile FiveModuli exit 0
+replaying FiveModuli
+leanchecker FiveModuli exit 0
+compile AdaptivePell exit 0
+replaying AdaptivePell
+leanchecker AdaptivePell exit 0
+compile FixedMinusOne exit 0
+replaying FixedMinusOne
+leanchecker FixedMinusOne exit 0
+'A113609.MinusOne.upper_mod17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.no_even_upper' depends on axioms: [propext, Quot.sound]
+'A113609.MinusOne.pell_mod19' depends on axioms: [propext]
+'A113609.MinusOne.seed_data' depends on axioms: [propext]
+'A113609.MinusOne.progression_data' depends on axioms: [propext]
+'A113609.MinusOne.odd_cube_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.cube_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.unbounded_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.no_gap_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.unbounded_excluded_of_cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.le_cutoff_of_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.cubic_bound_of_published_inequalities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.unbounded_excluded_of_published_inequalities' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'A113609.MinusOne.five_data' depends on axioms: [propext]
+'A113609.MinusOne.even_upper_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.no_gap_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.unbounded_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.prime_square_of_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.pell_first_near_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.binPow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.residue_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.fixed_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.fixed_pell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.MinusOne.fixed_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+axiom audit exit 0
+
+Python 标准库复核
+python -B check_forms.py
+python -B find_moduli.py
+P = 4230142081893538212272225801613145754999; (P+1)/(8M) = 28664557719445804625
+ideal (11, 4), I^54126734555396878100 = (1, 0)
+I^(ORDER/2) = (2, 0)
+I^(ORDER/5) = (60084849236273588926, -22057462185218802708)
+I^(ORDER/11) = (28999138133647516702, 11975505781574977380)
+I^(ORDER/17) = (51551086481229610078, -19322945744225425302)
+I^(ORDER/157) = (83424248131567963234, -13537466133900325510)
+I^(ORDER/1289) = (53072020844902990418, -13818027171789169496)
+I^(ORDER/10501) = (19495488089708198561, -7587772719387993871)
+I^(ORDER/123821) = (19694758226740916623, 341666799846607944)
+B = 106209128068398317082; bit length = 67; h <= 7116011580582687244494; h/ORDER <= 131
+possible prime divisors of b (36) = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 157, 1289, 10501, 123821]
+Pell eliminates 2; square-modulus test eliminates [3, 7, 17, 73]; 31 remain
+Reconstructed all 48 Lean rows for 31 prime divisors of b, using k <= 36.
+
+PARI 独立复核理想类元素阶。Qfb 的第二项为 Python 输出的 2u。
+取 f=Qfb(11,8,(16+2*P)/11)，分别计算 qfbpow(f,D) 与每个质因子 ell 对应的 qfbpow(f,D/ell)。
+PARI qfbpow: I^D = Qfb(1, 0, 8460284163787076424544451603226291509998)
+2 Qfb(2, 0, 4230142081893538212272225801613145754999)
+5 Qfb(60084849236273588926, -44114924370437605416, 148903024898299765537)
+11 Qfb(28999138133647516702, 23951011563149954760, 296688020963243628049)
+17 Qfb(51551086481229610078, -38645891488450850604, 171357404838359734759)
+157 Qfb(83424248131567963234, -27074932267800651020, 103609530163003444697)
+1289 Qfb(53072020844902990418, -27636054343578338992, 163009094075946405823)
+10501 Qfb(19495488089708198561, -15175545438775987742, 436914347536895001199)
+123821 Qfb(19694758226740916623, 683333599693215888, 429576276214547811058)

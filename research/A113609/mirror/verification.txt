@@ -1,0 +1,79 @@
+A113609 同时余负一和正一的底数对
+本地核验日期  2026-12-03（上海）
+
+Mathlib 依赖版本  0df444a360eaa60ab8c11dca51a86af692955474
+formal-conjectures 依赖版本  9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Python 3.12.10
+PARI/GP 2.19.1
+
+本次六个模块在全新的对象目录中重建，再逐一用 leanchecker 重放。下列 27 个公开定理通过公理依赖检查。10^257 的较小质数幂下界及新模数排除引理只使用已有 Lean 库和前稿已证明的定理。较强的底数及余因子界接收论文的两对数下界。密度定理接收笔记中由等差数列素数定理得到的有限计数界。最小底数的奇指数定理接收由理想分解、二次型的阶和约化型上界得到的类数输入，偶指数定理无此输入。
+
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+compile MirrorArithmetic exit 0
+compile MirrorRange exit 0
+compile TwoLogs exit 0
+compile MirrorBases exit 0
+compile FirstPrime exit 0
+compile MirrorOrders exit 0
+leanchecker MirrorArithmetic exit 0
+leanchecker MirrorRange exit 0
+leanchecker TwoLogs exit 0
+leanchecker MirrorBases exit 0
+leanchecker MirrorOrders exit 0
+leanchecker FirstPrime exit 0
+'A113609.Mirror.square_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.gap_logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.log_base_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.unequal_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.adaptive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.modulus_value' depends on axioms: [propext]
+'A113609.Mirror.class_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.adaptive_sixth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.lower_power_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.simultaneous_local_survivors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.exponent_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.gcd_size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.bases_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.reduced_cofactors_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.upper_neighbor_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.lower_neighbor_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.excluded_by_nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.order_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.square_unit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.sieve_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.survivor_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.first_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.first_residue' depends on axioms: [propext]
+'A113609.Mirror.first_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.first_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.first_no_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Mirror.first_all_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+axiom audit exit 0
+27 public theorems audited.
+The two period-three moduli exclude squares for every lower exponent.
+K = 11896816755526119775342820652038326727542920. Checked the three numerical bounds.
+P = 107071350799735077978085385868344940547886279. Checked primality and all eight smaller multipliers.
+Checked 15 Lucas certificates. B = 16897443656737751484166, class index <= 180.
+42 possible prime divisors; 2 excluded by parity, 10 by lifting.
+Checked 55 modular rows for 31 prime divisors.
+The two rows for 3539460203284026227 have 14 and 34 disjoint residues.
+Python certificate exit 0
+I^H = Qfb(1, 0, 214142701599470155956170771736689881095772558)
+I^(H/2) = Qfb(2, 0, 107071350799735077978085385868344940547886279)
+I^(H/3) = Qfb(15844689323715434882, 625557652239395588, 13515108900039085334603017)
+I^(H/163) = Qfb(10957292829083468478946, -9260047457780236566340, 21499819800769253880473)
+I^(H/3539460203284026227) = Qfb(14224735553324940139273, -3424820719719665464786, 15260392717057263360359)
+B = 16897443656737751484166, dyadic intervals = 74, index <= 180
+Exact form certificate passed.
+PARI form certificate exit 0
+VERIFIED
+
+用于重放和整数证书的源文件 SHA-256
+d1989ce6dca4d8b8b7dddd1c562f41d04b10d868feb6201df5adcff3e4797002  check_certificate.py
+666770f913b50216af8d3955a15878fd9a25ff3e6881dc7728444c96803c3df5  first_forms.gp
+e8dc202484dd7239004721afbaca500af4fad83ee05b44d1789aeb21e28453e4  FirstPrime.lean
+a7ad492f51d83df2f4689d2c8235dba6c61ed17cae689a860ea1fa23b6a33573  MirrorArithmetic.lean
+7920e69797a67ee5ccff021e0d7156fd525b0e1529ef8f52d655456d95ccd755  MirrorBases.lean
+500b962a744498de9b1aca1c0369d881eebeda92a3e63cfcf058fa94da9c1135  MirrorOrders.lean
+4924cc5f9abf6266d82bdf1b2445339939a6ebbd8637948887d459dd2980531d  MirrorRange.lean
+acd02385d451f3ef086e6818e72054a4ad0874689503f9f634ac7725a31d5b2b  TwoLogs.lean

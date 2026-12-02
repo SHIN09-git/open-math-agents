@@ -1,0 +1,51 @@
+A113609 质底数排除复核 · 2026-12-02
+
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+三个研究模块分别由 lean 编译，退出码均为 0。下列是对各模块重新执行 leanchecker --verbose 的输出与退出码。
+replaying PrimeCover
+leanchecker PrimeCover exit 0
+replaying ClassPellTest
+leanchecker ClassPellTest exit 0
+replaying ExceptionalPrime
+leanchecker ExceptionalPrime exit 0
+
+对 17 个定理执行 #print axioms 所得的公理依赖行
+'A113609.ClassPell.reduce_exponent' depends on axioms: [propext]
+'A113609.ClassPell.odd_power_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.ClassPell.large_gap_odd_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.ClassPell.no_gap_in_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.ClassPell.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.ClassPell.distinct_classes' depends on axioms: [propext]
+'A113609.ClassPell.unbounded_in_each_mod24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.ClassPell.unbounded_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.ClassPell.two_power_pell_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.ClassPell.two_group_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.ClassPell.reduced_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.ClassPell.leading_330623' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.ClassPell.count_330623' depends on axioms: [propext]
+'A113609.ClassPell.pell_point_330623' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.ClassPell.excluded_330623' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.ClassPell.exceptional_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.ClassPell.excluded_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Python 3.12.10 执行 check_congruences.py
+32 distinct classes, 32 odd exponent residues, four lifts mod 24: OK
+ell=2, q=3187, period=2, odd classes before gcd test=[]
+ell=7, q=421, period=2, odd classes before gcd test=[]
+ell=17, q=137, period=34, odd classes before gcd test=[17]
+ell=67, q=4021, period=2, odd classes before gcd test=[]
+ell=103, q=122777, period=1192, odd classes before gcd test=[]
+Fixed-prime congruences and the small Pell point: OK
+
+C++17 执行 reduced_forms.cpp
+p=330623 h(-8p)=512
+p=39028039587479 h(-8p)=3284876
+
+用 ../pell-followup/check_table.py 的 first_pell_mod 复核基本解，模数取 2*p*137*257
+p=39028039587479
+period 3650856 y mod 2p 39028039587479 x mod 137 1 x mod 257 1
+
+两个固定底数的 Lean 排除定理将具体的类数整除式列为输入。判别式的类数由书面的高斯约化对应与约化型计数确定。对 p=330623，Lean 内核也计算了该计数。32 个余数类及其无穷性的 Lean 定理独立于这两项类数计算。

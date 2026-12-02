@@ -1,0 +1,31 @@
+A113609，模 p+1 的乘法阶为 7，2026-12-03（上海）
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+完整分支定理的显式文献前提为 A113609.Mirror.PaperTwoLogs。
+
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+compile SepticTaylor exit 0
+compile SepticLog exit 0
+compile SepticDivisibility exit 0
+compile SepticBounds exit 0
+compile SeventhOrder exit 0
+leanchecker SepticTaylor exit 0
+leanchecker SepticDivisibility exit 0
+leanchecker SepticBounds exit 0
+leanchecker SepticLog exit 0
+leanchecker SeventhOrder exit 0
+'A113609.OrderSeven.cubic_congruence' depends on axioms: [propext, Quot.sound]
+'A113609.OrderSeven.quartic_congruence' depends on axioms: [propext, Quot.sound]
+'A113609.OrderSeven.cubic_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderSeven.coefficient_divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderSeven.cubic_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderSeven.fourth_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderSeven.sixth_power_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderSeven.no_b_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderSeven.septic_quotient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderSeven.no_b_seven_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderSeven.no_order_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderSeven.nine_le_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OrderSeven.mirror_seventh_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+13 public theorems audited.
+VERIFIED

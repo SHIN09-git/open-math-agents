@@ -1,0 +1,61 @@
+A113609 大商与乘法阶，2026-12-03（上海）
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+compile QuotientLocal exit 0
+leanchecker QuotientLocal exit 0
+compile QuotientSize exit 0
+leanchecker QuotientSize exit 0
+compile WitnessPrimes exit 0
+leanchecker WitnessPrimes exit 0
+compile OrderLift exit 0
+leanchecker OrderLift exit 0
+compile PrimeQuotients exit 0
+leanchecker PrimeQuotients exit 0
+compile ClassWitness exit 0
+leanchecker ClassWitness exit 0
+compile CubicQuotients exit 0
+leanchecker CubicQuotients exit 0
+compile CubicOrder exit 0
+leanchecker CubicOrder exit 0
+'A113609.Quotient.order_and_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.shared_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.order_factor_forces_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.large_prime_valuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.quotient_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.threshold_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.exponent_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.witness_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.other_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.other_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.square_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.unique_small_pair' depends on axioms: [propext, Quot.sound]
+'A113609.Quotient.local_class_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.large_prime_order_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.safe_prime_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.safe_prime_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.one_lifted_candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.witness_radicand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.witness_class_torsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.witness_order_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.witness_class_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.cubic_factor_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.witness_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.witness_passes_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.witness_no_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.other_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.other_class_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.other_no_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.unbounded_cubic_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.excluded_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.no_order_three_of_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.no_order_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.Quotient.five_le_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+33 public theorems audited.
+Primes r, p, q verified; t=3q; both multiplicative orders equal 3.
+Form [r,4,2r^2] has exact order 6 at discriminant -8p.
+Second upper prime verified; both orders equal (q-1)/1064; 230B < 2d.
+Cubic certificate verified.
+?
+VERIFIED

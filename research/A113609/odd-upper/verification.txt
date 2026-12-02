@@ -1,0 +1,61 @@
+A113609 奇数上指数的本地核验记录
+
+环境沿用上一份笔记的依赖版本
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+
+五个模块均重新编译，并各自通过 leanchecker 的内核重放。随后对下列 24 个定理执行 #print axioms。文献的指数界和高度界是相关定理的显式参数。每个旧余数类中的整条子数列排除只用指数界。底数对排除、任意有限上限的同余筛和具体质数的证书均无需文献估计。
+
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+compile OddCover exit 0
+compile PrimeSquareProgression exit 0
+compile OddExclusion exit 0
+compile UpperSide exit 0
+compile ConcretePrime exit 0
+replaying OddCover
+leanchecker OddCover exit 0
+replaying PrimeSquareProgression
+leanchecker PrimeSquareProgression exit 0
+replaying OddExclusion
+leanchecker OddExclusion exit 0
+replaying UpperSide
+leanchecker UpperSide exit 0
+replaying ConcretePrime
+leanchecker ConcretePrime exit 0
+'A113609.OddUpper.independent_cover' depends on axioms: [propext]
+'A113609.OddUpper.cover_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.three_or_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.upper_base_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.upper_base_or_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.bounded_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.seven_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.refine_by_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.not_upper_of_square_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.marker_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.marker_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.candidate_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.sieve_each_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.excluded_each_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.unbounded_each_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.unbounded_old_tuple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.old_tuple_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.upper_three_or_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.excluded_upper_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.hard_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.unbounded_hard_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.example_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A113609.OddUpper.example_old_residue' depends on axioms: [propext]
+'A113609.OddUpper.example_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+axiom audit exit 0
+
+独立复算命令   python -B check_certificate.py
+退出码   0
+
+Covered all 16 units modulo 60. CRT seed 5917965076835 modulo 56308742593741.
+Verified the reflected cover and both progressions for the pair exclusion.
+Old admissible tuples = 1114767360; phi(W) = 36835926514681774080.
+marker = 151684413632958027135620963313488665776172231; verified Lucas primality and 21 obstructions.
+Exponent limit 250^200 * 2^55 has 497 decimal digits.
+Fresh primes for E=100: [19, 23, 29, 37, 43, 47, 53, 59, 67, 71, 73, 79, 83, 89]
+Verified primality of the 225-digit example in the all-minus-one old class.
+p = 110373262772572401171654706615836152834101341751962450172096038722769110543065007156209979613067587910331971560752204048567841724516171437350840428873951907005187589023387484155510728817575446865696092412992096343771277830439
