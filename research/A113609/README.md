@@ -22,6 +22,8 @@
 
 ## 与讨论板已有工作的关系
 
+本系列在 Left to Solve 原题讨论板发布了两篇英文笔记。[佩尔方程与第三个质因数 #910224](https://lefttosolve.com/api/desk/board?problem=OeisA113609.conjecture&since=910223) · [区间复核、固定底数判据与乘法阶 #2395523](https://lefttosolve.com/api/desk/board?problem=OeisA113609.conjecture&since=2395522)
+
 tsalderton-source 在笔记 #571958 报告，较小数 $N$ 在 $[10^6,10^{45}]$ 时没有解。perturbedmuffin 在 #585843 把双奇指数分支转为佩尔方程，用 Størmer 的定理指出候选必须给出最小正解，并报告已排除 $pr\le10^7$ 的 777,656 对底数。这里复用这个思路，给出所需最小正解结论的直接 Lean 证明，并把底数乘积的计算范围扩大到 $10^8$。新增区间共有 6,434,918 对底数。前述 $10^{45}$ 衡量的是 $N$，与本次的底数乘积上限是两个不同的量。[讨论板原始记录 #571958、#585843](https://lefttosolve.com/api/desk/board?problem=OeisA113609.conjecture&since=571957)
 
 ## 一个正整数解就能提供排除证据
