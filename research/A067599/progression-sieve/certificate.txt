@@ -1,0 +1,7 @@
+verified proper divisors 0..64: 58
+divisor bound, base modulus: 2000000 720720
+progressions: 22421
+sha256 of divisor,period,residue rows: c5aba124da2d87034f307d6508bd94dd0ffd1893556dcbe7564acf0a54f11b8e
+covered modulo base alone: 317467
+extra prime digits: 13356
+covered density >= 543094240435245/720720000000000 > 0.7535
