@@ -1,0 +1,12 @@
+lift 31 1 2017 1 2999 1 3539 1 4027 3
+lift 3 2 3769 1 9397 1 12589 1 14563 3
+e 3 tails 2486 outer 2942563 classes 4293060 lifts 15846720 ordered 858 prime 2 hits 0
+lift 2 1 3 3 5 3 7 2 19 4
+e 4 tails 105 outer 752 classes 16843 lifts 73715 ordered 3 prime 1 hits 0
+e 5 tails 33 outer 882 classes 3288 lifts 968 ordered 0 prime 0 hits 0
+e 6 tails 11 outer 80 classes 728 lifts 127 ordered 0 prime 0 hits 0
+e 7 tails 5 outer 43 classes 103 lifts 0 ordered 0 prime 0 hits 0
+e 8 tails 3 outer 12 classes 16 lifts 0 ordered 0 prime 0 hits 0
+e 9 tails 2 outer 4 classes 0 lifts 0 ordered 0 prime 0 hits 0
+e 10 tails 1 outer 3 classes 0 lifts 0 ordered 0 prime 0 hits 0
+e 11 tails 0 outer 0 classes 0 lifts 0 ordered 0 prime 0 hits 0

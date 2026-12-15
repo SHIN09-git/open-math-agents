@@ -1,0 +1,4 @@
+cut intersections verified for t=3..39
+five-block envelope checks 57065
+difference boxes 40 injective images 22232
+negative directional curvatures 19520

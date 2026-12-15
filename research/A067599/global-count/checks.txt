@@ -1,0 +1,4 @@
+single-block checks 92141
+width envelopes checked for t=2..19
+three-block envelope checks 57025
+synthetic equations/directions 2084 translates 12620

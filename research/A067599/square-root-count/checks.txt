@@ -1,0 +1,11 @@
+approximation_samples 141504
+direct_cells 327
+equal_scale_cells 45
+equality_at_error_bound 3186
+negative_error_hits 2466
+nonempty_prefix_hits 12721
+positive_error_hits 10247
+prefix_width_cells 3459
+relaxed_triples 12721
+single_v_hits 1
+synthetic_empty_prefix 1
