@@ -1,0 +1,76 @@
+{
+  "rows": [
+    {
+      "d": 2,
+      "last_primes": 9324696,
+      "lifts": 25280064,
+      "product_checks": 1004,
+      "fixed_points": 0
+    },
+    {
+      "d": 3,
+      "last_primes": 78935,
+      "lifts": 4237,
+      "product_checks": 1,
+      "fixed_points": 0
+    },
+    {
+      "d": 4,
+      "last_primes": 1383,
+      "lifts": 84,
+      "product_checks": 0,
+      "fixed_points": 0
+    },
+    {
+      "d": 5,
+      "last_primes": 285,
+      "lifts": 0,
+      "product_checks": 0,
+      "fixed_points": 0
+    },
+    {
+      "d": 6,
+      "last_primes": 56,
+      "lifts": 0,
+      "product_checks": 0,
+      "fixed_points": 0
+    },
+    {
+      "d": 7,
+      "last_primes": 5,
+      "lifts": 0,
+      "product_checks": 0,
+      "fixed_points": 0
+    },
+    {
+      "d": 8,
+      "last_primes": 0,
+      "lifts": 0,
+      "product_checks": 0,
+      "fixed_points": 0
+    },
+    {
+      "d": 9,
+      "last_primes": 0,
+      "lifts": 0,
+      "product_checks": 0,
+      "fixed_points": 0
+    },
+    {
+      "d": 10,
+      "last_primes": 0,
+      "lifts": 0,
+      "product_checks": 0,
+      "fixed_points": 0
+    },
+    {
+      "d": 11,
+      "last_primes": 0,
+      "lifts": 0,
+      "product_checks": 0,
+      "fixed_points": 0
+    }
+  ],
+  "common_count": 856,
+  "common_sha256": "1780f2b6bf409836b3447bff7374f5aa4ee8fda755163cca6cfe4e9d7fe21403"
+}

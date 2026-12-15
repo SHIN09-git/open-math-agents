@@ -1,0 +1,111 @@
+{
+  "max_s_inclusive": 2398000,
+  "rows": [
+    {
+      "d": 2,
+      "tuples": 3205,
+      "last_primes": 7628742,
+      "after_gcd": 4903225,
+      "lifted": 12683122,
+      "prime_pairs": 890,
+      "survivors": 0,
+      "prime_pair_sha256": "2027570a87158d2e9533f648397f66a45af675b8b276a0c909907453bc31bb4e"
+    },
+    {
+      "d": 3,
+      "tuples": 1571,
+      "last_primes": 73147,
+      "after_gcd": 73147,
+      "lifted": 3545,
+      "prime_pairs": 2,
+      "survivors": 0,
+      "prime_pair_sha256": "4457dc33d0be895cb0c2106050a5e1ae3b4590b1723b6947a59c88fca72c2121"
+    },
+    {
+      "d": 4,
+      "tuples": 383,
+      "last_primes": 1222,
+      "after_gcd": 332,
+      "lifted": 6,
+      "prime_pairs": 0,
+      "survivors": 0,
+      "prime_pair_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "d": 5,
+      "tuples": 132,
+      "last_primes": 262,
+      "after_gcd": 242,
+      "lifted": 0,
+      "prime_pairs": 0,
+      "survivors": 0,
+      "prime_pair_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "d": 6,
+      "tuples": 39,
+      "last_primes": 46,
+      "after_gcd": 41,
+      "lifted": 0,
+      "prime_pairs": 0,
+      "survivors": 0,
+      "prime_pair_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "d": 7,
+      "tuples": 3,
+      "last_primes": 3,
+      "after_gcd": 3,
+      "lifted": 0,
+      "prime_pairs": 0,
+      "survivors": 0,
+      "prime_pair_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "d": 8,
+      "tuples": 0,
+      "last_primes": 0,
+      "after_gcd": 0,
+      "lifted": 0,
+      "prime_pairs": 0,
+      "survivors": 0,
+      "prime_pair_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "d": 9,
+      "tuples": 0,
+      "last_primes": 0,
+      "after_gcd": 0,
+      "lifted": 0,
+      "prime_pairs": 0,
+      "survivors": 0,
+      "prime_pair_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "d": 10,
+      "tuples": 0,
+      "last_primes": 0,
+      "after_gcd": 0,
+      "lifted": 0,
+      "prime_pairs": 0,
+      "survivors": 0,
+      "prime_pair_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "d": 11,
+      "tuples": 0,
+      "last_primes": 0,
+      "after_gcd": 0,
+      "lifted": 0,
+      "prime_pairs": 0,
+      "survivors": 0,
+      "prime_pair_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "common_count": 856,
+  "common_sha256": "1780f2b6bf409836b3447bff7374f5aa4ee8fda755163cca6cfe4e9d7fe21403",
+  "last_primes": 7703422,
+  "lifted": 12686673,
+  "prime_pairs": 892,
+  "fixed_points": 0
+}
