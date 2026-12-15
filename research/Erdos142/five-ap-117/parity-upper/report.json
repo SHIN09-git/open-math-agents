@@ -1,0 +1,77 @@
+{
+  "by_parity": [
+    {
+      "A_histogram": {
+        "35": 978136278,
+        "36": 96049879,
+        "37": 7574806,
+        "38": 431597,
+        "39": 15420,
+        "40": 256
+      },
+      "A_length": 59,
+      "all_A": 1082208236,
+      "canonical_sum_mod_2_64": 11409694444589718169,
+      "p": 0,
+      "palindromic_A": 5902,
+      "primary_A_iterations": 46287726801,
+      "primary_B_iterations": 15565521551,
+      "reference_B_iterations": 5828447833,
+      "reference_C_counts": [
+        1066738,
+        252002
+      ],
+      "reference_D_iterations": [
+        2030686601,
+        1527377461
+      ],
+      "tested_A": 541107069
+    },
+    {
+      "A_histogram": {
+        "35": 198341108,
+        "36": 16666652,
+        "37": 1038040,
+        "38": 41203,
+        "39": 768
+      },
+      "A_length": 58,
+      "all_A": 216087771,
+      "canonical_sum_mod_2_64": 15361606811560623519,
+      "p": 1,
+      "palindromic_A": 745,
+      "primary_A_iterations": 15486558594,
+      "primary_B_iterations": 5583764381,
+      "reference_B_iterations": 1911026855,
+      "reference_C_counts": [
+        252002,
+        252002
+      ],
+      "reference_D_iterations": [
+        365288662,
+        356009968
+      ],
+      "tested_A": 108044258
+    }
+  ],
+  "groups": 1024,
+  "ledger_sha256": "f231aaa6ba36e013b568797a5f2e9fb7c2e27267daae6ac76262b844074de9bf",
+  "legal_prefixes": 163391,
+  "lower": [
+    {
+      "mask": "0x7b1e2f5254473d6d2b9ab79dcd5bce",
+      "progressions118": 1682,
+      "size117": 68,
+      "size118": 69
+    },
+    {
+      "mask": "0x79de87bceb43de57a1ef3940f02bde",
+      "progressions118": 1682,
+      "size117": 68,
+      "size118": 69
+    }
+  ],
+  "parts": 128,
+  "parts_sha256": "48d592e48544b2f9f7f0db138febcbd3adb78d28e684ce3725985dc93db18f59",
+  "tested_A_total": 649151327
+}

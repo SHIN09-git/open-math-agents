@@ -1,0 +1,1 @@
+capacity entries 524288; mixed instances 1600; B updates 93600; B completion cases 4800

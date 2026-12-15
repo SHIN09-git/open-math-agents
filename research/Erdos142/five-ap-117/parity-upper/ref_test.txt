@@ -1,0 +1,1 @@
+Reference checks: 3792 subinstances, 1089758 brute-force completions considered
