@@ -1,0 +1,10 @@
+c = 4 P C W fixed1 fixed2 left: 2515 414 465 256 2 207
+c = 5 P C W fixed1 fixed2 left: 74 10 26 14 0 12
+c = 6 P C W fixed1 fixed2 left: 19 3 3 1 0 2
+c = 7 P C W fixed1 fixed2 left: 1 1 0 0 0 0
+surviving prefix classes: 221
+c = 4 excluded widths with multiplicity: 8 next width: 8981919 prefix and modulus: 3173194 134100299
+c = 5 excluded widths with multiplicity: 13 next width: 199409526 prefix and modulus: 3171195 51998069
+c = 6 excluded widths with multiplicity: 18 next width: 317789984 prefix and modulus: 31112136 1752131657
+remaining c=6: 3 1 7 2 11 6 J m e period: 3172116 260419457 246922427 260419456
+remaining c=6: 3 1 11 2 13 6 J m e period: 31112136 1752131657 5301220 18381692
