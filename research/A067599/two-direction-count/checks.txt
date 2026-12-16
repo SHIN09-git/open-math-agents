@@ -1,0 +1,3 @@
+rational approximations, ties, exact: 118335 2112 46213
+reverse relaxed cases: [('cases', 972), ('cross_exact', 81), ('h_eq_p_scale', 28), ('h_le_1', 0), ('negative', 252), ('tail_0', 93), ('tail_1', 279), ('tail_2', 600)]
+bands: [('incidences', 480473), ('narrow', 90322), ('tuples', 93074)]

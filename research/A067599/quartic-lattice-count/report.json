@@ -1,0 +1,17 @@
+{
+  "before_log_losses": [
+    "71/144",
+    "1/4",
+    "1233/2500"
+  ],
+  "counts": {
+    "primitive_quartics": 1800,
+    "quartic_codes": 1800,
+    "short_vectors": 47808,
+    "t6_widths": 8008,
+    "t7_widths": 19448,
+    "t8_widths": 43758
+  },
+  "saving_per_defect": "3/500",
+  "width_exponent": "247/500"
+}

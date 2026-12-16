@@ -1,0 +1,35 @@
+[
+  {
+    "t": 3,
+    "digits": 262474,
+    "bits": 871919,
+    "steps": 65,
+    "n_mod": 5181506558340243077,
+    "reported_residue_mod": 11402606608672088982,
+    "prime_target_mod": 8092451698652800496,
+    "reported_gcd": 1,
+    "log_sha256": "783acc3b4fa5ee987f46b04309247754e1fa55e0990fff9c314bd8867e1b6e49"
+  },
+  {
+    "t": 4,
+    "digits": 345812,
+    "bits": 1148762,
+    "steps": 85,
+    "n_mod": 13999378680993308262,
+    "reported_residue_mod": 3748667645803106369,
+    "prime_target_mod": 8092451698652800496,
+    "reported_gcd": 1,
+    "log_sha256": "af5e9842ee1565d74c67adf9f2865d1b4d5fa7d39116c4611022e172fa81ff10"
+  },
+  {
+    "t": 5,
+    "digits": 429150,
+    "bits": 1425605,
+    "steps": 105,
+    "n_mod": 2399656944821913470,
+    "reported_residue_mod": 13638562921630029927,
+    "prime_target_mod": 8092451698652800496,
+    "reported_gcd": 1,
+    "log_sha256": "c2dc63f1060be97cf848ccd5b1fee57b0675063e77950f1375ff538add15dc37"
+  }
+]

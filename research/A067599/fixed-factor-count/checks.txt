@@ -1,0 +1,8 @@
+n=2..50000; (base, fixed points, max singleton tail or -):
+[(2, 0, '-'), (3, 0, '-'), (4, 0, '-'), (5, 0, '-'), (6, 1, 0), (7, 0, '-'), (8, 1, 0), (9, 0, '-'), (10, 0, '-'), (11, 0, '-'), (12, 0, '-')]
+planted positive divisor identities: 2613
+three-prime literal suffix expansions: 616
+local unit pairs (below, above), equality moduli: 13276 4314 8
+quadratics, roots, nonempty repeated-root / linear cases: 7209 5856 120 576
+exact rational sieve tests: 36
+length gap identities: 19382

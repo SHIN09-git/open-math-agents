@@ -1,0 +1,117 @@
+{
+  "by_terminal_digits": {
+    "2": {
+      "boxes": 111,
+      "cells": 26,
+      "coarse": 0,
+      "direct": 3,
+      "hits": 0,
+      "lifts": 0,
+      "ordered": 0,
+      "pairs": 217,
+      "passed": 0,
+      "sum": 0
+    },
+    "3": {
+      "boxes": 1361,
+      "cells": 51,
+      "coarse": 3809,
+      "direct": 117,
+      "hits": 0,
+      "lifts": 16,
+      "ordered": 0,
+      "pairs": 8198,
+      "passed": 238,
+      "sum": 0
+    },
+    "4": {
+      "boxes": 12101,
+      "cells": 80,
+      "coarse": 226434,
+      "direct": 1039,
+      "hits": 0,
+      "lifts": 4199,
+      "ordered": 6,
+      "pairs": 261416,
+      "passed": 9431,
+      "sum": 6245274998
+    },
+    "5": {
+      "boxes": 173813,
+      "cells": 100,
+      "coarse": 14526448,
+      "direct": 13020,
+      "hits": 0,
+      "lifts": 386305,
+      "ordered": 272,
+      "pairs": 14916211,
+      "passed": 486886,
+      "sum": 637521566518324
+    },
+    "6": {
+      "boxes": 3318728,
+      "cells": 96,
+      "coarse": 1722354530,
+      "direct": 258361,
+      "hits": 0,
+      "lifts": 17383242,
+      "ordered": 8797,
+      "pairs": 1738380424,
+      "passed": 23077472,
+      "sum": 13765368226230946886
+    },
+    "7": {
+      "boxes": 43308228,
+      "cells": 91,
+      "coarse": 87108704888,
+      "direct": 4224335,
+      "hits": 0,
+      "lifts": 368541356,
+      "ordered": 110303,
+      "pairs": 87543718196,
+      "passed": 446333802,
+      "sum": 15863034668854656168
+    },
+    "8": {
+      "boxes": 275809417,
+      "cells": 184,
+      "coarse": 1618887102777,
+      "direct": 37263671,
+      "hits": 0,
+      "lifts": 4166954236,
+      "ordered": 409854,
+      "pairs": 1622970476462,
+      "passed": 3607473520,
+      "sum": 10131462544759125186
+    },
+    "9": {
+      "boxes": 594078321,
+      "cells": 225,
+      "coarse": 8748196509372,
+      "direct": 58732016,
+      "hits": 0,
+      "lifts": 13262220567,
+      "ordered": 434108,
+      "pairs": 8756995868436,
+      "passed": 6614944494,
+      "sum": 10490809885770769862
+    }
+  },
+  "canonical_sha256": "78ef0bbf4ebf22b312046e0592704665c79d73b28375bc4ea13a8bfc4a285d0a",
+  "jobs": 24,
+  "terminal_bound": 239791576,
+  "terminal_exponent_cells": 147,
+  "terminal_exponent_pairs": 8333805,
+  "total": {
+    "boxes": 916702080,
+    "cells": 853,
+    "coarse": 10455929428258,
+    "direct": 100492562,
+    "hits": 0,
+    "lifts": 17815489921,
+    "ordered": 963340,
+    "pairs": 10469263629560,
+    "passed": 10692325843,
+    "sum": 13357824706008188192
+  }
+}

@@ -1,0 +1,1 @@
+outer_rejections 342 width_rejections 7048 cells 5396 quotient_lifts 8268 ordered 1 broad_replies 397 planted 81

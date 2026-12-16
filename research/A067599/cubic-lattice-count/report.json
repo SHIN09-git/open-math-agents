@@ -1,0 +1,11 @@
+{
+  "digit_expansions": 7500,
+  "distinct_forms": 30016,
+  "ordered_box_checks": 37820,
+  "oriented_slices": 45000,
+  "planted_points": 7500,
+  "t3_width_vectors": 1540,
+  "t4_width_vectors": 8855,
+  "t5_width_vectors": 42504,
+  "t6_width_vectors": 177100
+}

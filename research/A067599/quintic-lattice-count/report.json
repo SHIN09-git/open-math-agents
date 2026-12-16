@@ -1,0 +1,11 @@
+{
+  "norm_identities": 10000,
+  "quintic_codes": 30,
+  "row_gcd_checks": 150,
+  "t10_widths": 43758,
+  "t8_widths": 12870,
+  "t9_widths": 24310,
+  "tested_pencils": 30,
+  "unit_quotients": 45688,
+  "valid_sections": 6150
+}
