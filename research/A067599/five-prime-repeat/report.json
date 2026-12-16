@@ -1,0 +1,11 @@
+{
+  "divisible_both": 0,
+  "divisible_r_power": 1,
+  "divisible_s_power": 0,
+  "lists_sha256": "5c17106abdaf1e06c59a443274990261073bd52098fed89fb9951d7e6fbd7482",
+  "max_t": 24714917,
+  "prime_lifts": 491,
+  "quotient_lifts": 8536869,
+  "reverse_steps": 56866859,
+  "width_cells": 159873769
+}
