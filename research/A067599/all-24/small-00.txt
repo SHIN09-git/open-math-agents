@@ -1,0 +1,3 @@
+BEGIN small-00
+digits 24 sieve 1000000000 primes 50847534
+one 466 two 159 repeated_pairs 46039483 repeated 5698287 singles 58063520926 hits 0

@@ -1,0 +1,128 @@
+BEGIN single-48
+digits 24 sieve 100000000 count 5761455 part 48 of 64
+c 1 fields 4 prefixes 1200487 intervals 1264892 tests 8215138114 hits 0
+c 1 fields 5 prefixes 9401434 intervals 7738088 tests 9920109513 hits 0
+c 1 fields 6 prefixes 23940905 intervals 21338089 tests 6730619763 hits 0
+c 1 fields 7 prefixes 34123677 intervals 27580060 tests 1630215750 hits 0
+c 1 fields 8 prefixes 5586880 intervals 3854187 tests 53905919 hits 0
+summary 1 26549989059 0
+BEGIN single-49
+digits 24 sieve 100000000 count 5761455 part 49 of 64
+c 1 fields 4 prefixes 1200697 intervals 1264829 tests 8318589098 hits 0
+c 1 fields 5 prefixes 9294927 intervals 7678824 tests 10201292949 hits 0
+c 1 fields 6 prefixes 21509095 intervals 18617179 tests 5505234290 hits 0
+c 1 fields 7 prefixes 21312617 intervals 17653686 tests 1099112940 hits 0
+c 1 fields 8 prefixes 2822198 intervals 2015347 tests 33685877 hits 0
+summary 1 25157915154 0
+BEGIN single-50
+digits 24 sieve 100000000 count 5761455 part 50 of 64
+c 1 fields 4 prefixes 1200696 intervals 1265029 tests 8220316523 hits 0
+c 1 fields 5 prefixes 9269018 intervals 7565529 tests 9460214386 hits 0
+c 1 fields 6 prefixes 19201773 intervals 16773206 tests 4531783370 hits 0
+c 1 fields 7 prefixes 18649551 intervals 15385021 tests 828058484 hits 0
+c 1 fields 8 prefixes 2848056 intervals 1722272 tests 10456261 hits 0
+summary 1 23050829024 0
+BEGIN single-51
+digits 24 sieve 100000000 count 5761455 part 51 of 64
+c 1 fields 4 prefixes 1200819 intervals 1265321 tests 8282119724 hits 0
+c 1 fields 5 prefixes 9305292 intervals 7618103 tests 9161917895 hits 0
+c 1 fields 6 prefixes 20133104 intervals 17739529 tests 5017212803 hits 0
+c 1 fields 7 prefixes 18518490 intervals 15330466 tests 954914603 hits 0
+c 1 fields 8 prefixes 2734008 intervals 2076158 tests 32450289 hits 0
+summary 1 23448615314 0
+BEGIN single-52
+digits 24 sieve 100000000 count 5761455 part 52 of 64
+c 1 fields 4 prefixes 1200703 intervals 1264671 tests 8277923564 hits 0
+c 1 fields 5 prefixes 9403293 intervals 7735117 tests 9711713555 hits 0
+c 1 fields 6 prefixes 22146582 intervals 19463367 tests 5885926455 hits 0
+c 1 fields 7 prefixes 21938687 intervals 17724383 tests 1185368682 hits 0
+c 1 fields 8 prefixes 3174508 intervals 2767194 tests 58959293 hits 0
+summary 1 25119891549 0
+BEGIN single-53
+digits 24 sieve 100000000 count 5761455 part 53 of 64
+c 1 fields 4 prefixes 1200429 intervals 1264922 tests 8278089030 hits 0
+c 1 fields 5 prefixes 9387137 intervals 7681604 tests 9598052597 hits 0
+c 1 fields 6 prefixes 20511906 intervals 18133902 tests 5342192723 hits 0
+c 1 fields 7 prefixes 20830019 intervals 17111227 tests 1066542156 hits 0
+c 1 fields 8 prefixes 3324294 intervals 2486919 tests 37612722 hits 0
+summary 1 24322489228 0
+BEGIN single-54
+digits 24 sieve 100000000 count 5761455 part 54 of 64
+c 1 fields 4 prefixes 1200252 intervals 1264343 tests 8266122787 hits 0
+c 1 fields 5 prefixes 9330455 intervals 7669980 tests 9755304896 hits 0
+c 1 fields 6 prefixes 19473320 intervals 17459741 tests 4587362516 hits 0
+c 1 fields 7 prefixes 16411175 intervals 13692816 tests 774727952 hits 0
+c 1 fields 8 prefixes 2490001 intervals 1606881 tests 16283138 hits 0
+summary 1 23399801289 0
+BEGIN single-55
+digits 24 sieve 100000000 count 5761455 part 55 of 64
+c 1 fields 4 prefixes 1200135 intervals 1264241 tests 8252470751 hits 0
+c 1 fields 5 prefixes 9369673 intervals 7734314 tests 10285961823 hits 0
+c 1 fields 6 prefixes 22071093 intervals 18660816 tests 5875957712 hits 0
+c 1 fields 7 prefixes 30163796 intervals 23567120 tests 1524250342 hits 0
+c 1 fields 8 prefixes 4002099 intervals 3632322 tests 77618063 hits 0
+summary 1 26016258691 0
+BEGIN single-56
+digits 24 sieve 100000000 count 5761455 part 56 of 64
+c 1 fields 4 prefixes 1200472 intervals 1265147 tests 8238308890 hits 0
+c 1 fields 5 prefixes 9224696 intervals 7541757 tests 10016035067 hits 0
+c 1 fields 6 prefixes 21470672 intervals 18664248 tests 5169665297 hits 0
+c 1 fields 7 prefixes 21926878 intervals 17855397 tests 975797463 hits 0
+c 1 fields 8 prefixes 2180566 intervals 1381150 tests 16211112 hits 0
+summary 1 24416017829 0
+BEGIN single-57
+digits 24 sieve 100000000 count 5761455 part 57 of 64
+c 1 fields 4 prefixes 1200589 intervals 1265271 tests 8287050352 hits 0
+c 1 fields 5 prefixes 9445712 intervals 7741322 tests 10009192521 hits 0
+c 1 fields 6 prefixes 23298526 intervals 19932392 tests 5883534809 hits 0
+c 1 fields 7 prefixes 29111554 intervals 23736326 tests 1455480063 hits 0
+c 1 fields 8 prefixes 4003317 intervals 3058229 tests 55307652 hits 0
+summary 1 25690565397 0
+BEGIN single-58
+digits 24 sieve 100000000 count 5761455 part 58 of 64
+c 1 fields 4 prefixes 1200327 intervals 1264710 tests 8228151060 hits 0
+c 1 fields 5 prefixes 9354682 intervals 7668760 tests 9903381222 hits 0
+c 1 fields 6 prefixes 24207712 intervals 21280623 tests 6610445730 hits 0
+c 1 fields 7 prefixes 34868726 intervals 28503394 tests 1695235073 hits 0
+c 1 fields 8 prefixes 5981215 intervals 4416441 tests 63833440 hits 0
+summary 1 26501046525 0
+BEGIN single-59
+digits 24 sieve 100000000 count 5761455 part 59 of 64
+c 1 fields 4 prefixes 1200563 intervals 1264977 tests 8245500359 hits 0
+c 1 fields 5 prefixes 9599534 intervals 7860489 tests 11160624652 hits 0
+c 1 fields 6 prefixes 28028122 intervals 24507871 tests 8295217372 hits 0
+c 1 fields 7 prefixes 43739147 intervals 34424645 tests 2235333920 hits 0
+c 1 fields 8 prefixes 5542834 intervals 4763316 tests 108316535 hits 0
+summary 1 30044992838 0
+BEGIN single-60
+digits 24 sieve 100000000 count 5761455 part 60 of 64
+c 1 fields 4 prefixes 1200260 intervals 1264576 tests 8260476281 hits 0
+c 1 fields 5 prefixes 9272316 intervals 7560557 tests 9355198714 hits 0
+c 1 fields 6 prefixes 20058626 intervals 17829331 tests 4889896384 hits 0
+c 1 fields 7 prefixes 19649829 intervals 16178632 tests 880432988 hits 0
+c 1 fields 8 prefixes 3357772 intervals 2024870 tests 12994251 hits 0
+summary 1 23398998618 0
+BEGIN single-61
+digits 24 sieve 100000000 count 5761455 part 61 of 64
+c 1 fields 4 prefixes 1200651 intervals 1264798 tests 8274229588 hits 0
+c 1 fields 5 prefixes 9311876 intervals 7699214 tests 10495521144 hits 0
+c 1 fields 6 prefixes 23710290 intervals 20113510 tests 7237451379 hits 0
+c 1 fields 7 prefixes 42471909 intervals 33112604 tests 2405947804 hits 0
+c 1 fields 8 prefixes 5903323 intervals 6169598 tests 159702519 hits 0
+summary 1 28572852434 0
+BEGIN single-62
+digits 24 sieve 100000000 count 5761455 part 62 of 64
+c 1 fields 4 prefixes 1200498 intervals 1265293 tests 8291992636 hits 0
+c 1 fields 5 prefixes 9389058 intervals 7724610 tests 10670445129 hits 0
+c 1 fields 6 prefixes 25312330 intervals 22626970 tests 7291015236 hits 0
+c 1 fields 7 prefixes 34962896 intervals 28390909 tests 1723524594 hits 0
+c 1 fields 8 prefixes 4668965 intervals 3625497 tests 65813738 hits 0
+summary 1 28042791333 0
+BEGIN single-63
+digits 24 sieve 100000000 count 5761455 part 63 of 64
+c 1 fields 4 prefixes 1200684 intervals 1264982 tests 8263090600 hits 0
+c 1 fields 5 prefixes 9207954 intervals 7493404 tests 8846897489 hits 0
+c 1 fields 6 prefixes 20770795 intervals 18314021 tests 5476825795 hits 0
+c 1 fields 7 prefixes 21715421 intervals 17124212 tests 1040936571 hits 0
+c 1 fields 8 prefixes 2321721 intervals 1845511 tests 34122840 hits 0
+summary 1 23661873295 0
