@@ -1,0 +1,633 @@
+{
+  "composite_exception": {
+    "fixed_prime_power": 32,
+    "last_base": 9,
+    "last_exponent": 2,
+    "value": 2592
+  },
+  "coverage_sha256": "2b33d7c0de6a94b19dfaa19babe8f2e9c1f3f99df552bb7bd4764e8f604c1966",
+  "digits": 23,
+  "fixed_points": 0,
+  "integer_matches_before_final_primality": 1,
+  "one_to_three": {
+    "hits": 1,
+    "one": 446,
+    "repeated": 48583576,
+    "repeated_pairs": 46039483,
+    "singles": 22983985114,
+    "two": 5389
+  },
+  "parts": 45,
+  "wide_by_last_exponent_and_factor_count": [
+    {
+      "factor_count": 4,
+      "intervals": 25755093,
+      "last_exponent": 1,
+      "prefixes": 15896397,
+      "tests": 138273898319
+    },
+    {
+      "factor_count": 5,
+      "intervals": 279634287,
+      "last_exponent": 1,
+      "prefixes": 209302421,
+      "tests": 186211586899
+    },
+    {
+      "factor_count": 6,
+      "intervals": 720805557,
+      "last_exponent": 1,
+      "prefixes": 554954005,
+      "tests": 92507237756
+    },
+    {
+      "factor_count": 7,
+      "intervals": 372188097,
+      "last_exponent": 1,
+      "prefixes": 315279445,
+      "tests": 17355178810
+    },
+    {
+      "factor_count": 8,
+      "intervals": 82540399,
+      "last_exponent": 1,
+      "prefixes": 101123597,
+      "tests": 343450944
+    },
+    {
+      "factor_count": 4,
+      "intervals": 183624,
+      "last_exponent": 2,
+      "prefixes": 164318,
+      "tests": 795282235
+    },
+    {
+      "factor_count": 5,
+      "intervals": 17878382,
+      "last_exponent": 2,
+      "prefixes": 16221702,
+      "tests": 15349775186
+    },
+    {
+      "factor_count": 6,
+      "intervals": 132582779,
+      "last_exponent": 2,
+      "prefixes": 120373744,
+      "tests": 19249760596
+    },
+    {
+      "factor_count": 7,
+      "intervals": 231097238,
+      "last_exponent": 2,
+      "prefixes": 322099743,
+      "tests": 8269269930
+    },
+    {
+      "factor_count": 8,
+      "intervals": 93017640,
+      "last_exponent": 2,
+      "prefixes": 137605260,
+      "tests": 693716020
+    },
+    {
+      "factor_count": 4,
+      "intervals": 37539,
+      "last_exponent": 3,
+      "prefixes": 87992,
+      "tests": 1329695
+    },
+    {
+      "factor_count": 5,
+      "intervals": 7990508,
+      "last_exponent": 3,
+      "prefixes": 10708298,
+      "tests": 1071633077
+    },
+    {
+      "factor_count": 6,
+      "intervals": 51000059,
+      "last_exponent": 3,
+      "prefixes": 66825196,
+      "tests": 3226967238
+    },
+    {
+      "factor_count": 7,
+      "intervals": 42494298,
+      "last_exponent": 3,
+      "prefixes": 45899329,
+      "tests": 1108850554
+    },
+    {
+      "factor_count": 8,
+      "intervals": 10531209,
+      "last_exponent": 3,
+      "prefixes": 24896431,
+      "tests": 40367065
+    },
+    {
+      "factor_count": 4,
+      "intervals": 117,
+      "last_exponent": 4,
+      "prefixes": 318,
+      "tests": 455
+    },
+    {
+      "factor_count": 5,
+      "intervals": 3629,
+      "last_exponent": 4,
+      "prefixes": 20847,
+      "tests": 40715
+    },
+    {
+      "factor_count": 6,
+      "intervals": 512734,
+      "last_exponent": 4,
+      "prefixes": 846024,
+      "tests": 16140906
+    },
+    {
+      "factor_count": 7,
+      "intervals": 3495316,
+      "last_exponent": 4,
+      "prefixes": 4564652,
+      "tests": 84744023
+    },
+    {
+      "factor_count": 8,
+      "intervals": 3040752,
+      "last_exponent": 4,
+      "prefixes": 4118459,
+      "tests": 20914898
+    },
+    {
+      "factor_count": 4,
+      "intervals": 49,
+      "last_exponent": 5,
+      "prefixes": 1132,
+      "tests": 85
+    },
+    {
+      "factor_count": 5,
+      "intervals": 630,
+      "last_exponent": 5,
+      "prefixes": 18302,
+      "tests": 1714
+    },
+    {
+      "factor_count": 6,
+      "intervals": 33511,
+      "last_exponent": 5,
+      "prefixes": 173667,
+      "tests": 222785
+    },
+    {
+      "factor_count": 7,
+      "intervals": 814176,
+      "last_exponent": 5,
+      "prefixes": 1337666,
+      "tests": 7589127
+    },
+    {
+      "factor_count": 8,
+      "intervals": 1481363,
+      "last_exponent": 5,
+      "prefixes": 2615698,
+      "tests": 7502773
+    },
+    {
+      "factor_count": 4,
+      "intervals": 20,
+      "last_exponent": 6,
+      "prefixes": 2015,
+      "tests": 13
+    },
+    {
+      "factor_count": 5,
+      "intervals": 183,
+      "last_exponent": 6,
+      "prefixes": 18043,
+      "tests": 295
+    },
+    {
+      "factor_count": 6,
+      "intervals": 2038,
+      "last_exponent": 6,
+      "prefixes": 94383,
+      "tests": 4110
+    },
+    {
+      "factor_count": 7,
+      "intervals": 73206,
+      "last_exponent": 6,
+      "prefixes": 412293,
+      "tests": 260105
+    },
+    {
+      "factor_count": 8,
+      "intervals": 357393,
+      "last_exponent": 6,
+      "prefixes": 1149025,
+      "tests": 1391497
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 7,
+      "prefixes": 1049,
+      "tests": 0
+    },
+    {
+      "factor_count": 5,
+      "intervals": 13,
+      "last_exponent": 7,
+      "prefixes": 5537,
+      "tests": 17
+    },
+    {
+      "factor_count": 6,
+      "intervals": 164,
+      "last_exponent": 7,
+      "prefixes": 15703,
+      "tests": 246
+    },
+    {
+      "factor_count": 7,
+      "intervals": 1626,
+      "last_exponent": 7,
+      "prefixes": 31341,
+      "tests": 3299
+    },
+    {
+      "factor_count": 8,
+      "intervals": 15716,
+      "last_exponent": 7,
+      "prefixes": 59454,
+      "tests": 41837
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 8,
+      "prefixes": 80,
+      "tests": 0
+    },
+    {
+      "factor_count": 5,
+      "intervals": 2,
+      "last_exponent": 8,
+      "prefixes": 747,
+      "tests": 2
+    },
+    {
+      "factor_count": 6,
+      "intervals": 23,
+      "last_exponent": 8,
+      "prefixes": 2874,
+      "tests": 28
+    },
+    {
+      "factor_count": 7,
+      "intervals": 182,
+      "last_exponent": 8,
+      "prefixes": 6949,
+      "tests": 274
+    },
+    {
+      "factor_count": 8,
+      "intervals": 1478,
+      "last_exponent": 8,
+      "prefixes": 10027,
+      "tests": 2799
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 9,
+      "prefixes": 389,
+      "tests": 0
+    },
+    {
+      "factor_count": 5,
+      "intervals": 0,
+      "last_exponent": 9,
+      "prefixes": 969,
+      "tests": 0
+    },
+    {
+      "factor_count": 6,
+      "intervals": 0,
+      "last_exponent": 9,
+      "prefixes": 1389,
+      "tests": 0
+    },
+    {
+      "factor_count": 7,
+      "intervals": 5,
+      "last_exponent": 9,
+      "prefixes": 1267,
+      "tests": 6
+    },
+    {
+      "factor_count": 8,
+      "intervals": 56,
+      "last_exponent": 9,
+      "prefixes": 711,
+      "tests": 75
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 10,
+      "prefixes": 46,
+      "tests": 0
+    },
+    {
+      "factor_count": 5,
+      "intervals": 0,
+      "last_exponent": 10,
+      "prefixes": 357,
+      "tests": 0
+    },
+    {
+      "factor_count": 6,
+      "intervals": 2,
+      "last_exponent": 10,
+      "prefixes": 1202,
+      "tests": 2
+    },
+    {
+      "factor_count": 7,
+      "intervals": 17,
+      "last_exponent": 10,
+      "prefixes": 1350,
+      "tests": 20
+    },
+    {
+      "factor_count": 8,
+      "intervals": 131,
+      "last_exponent": 10,
+      "prefixes": 1066,
+      "tests": 168
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 11,
+      "prefixes": 166,
+      "tests": 0
+    },
+    {
+      "factor_count": 5,
+      "intervals": 0,
+      "last_exponent": 11,
+      "prefixes": 210,
+      "tests": 0
+    },
+    {
+      "factor_count": 6,
+      "intervals": 0,
+      "last_exponent": 11,
+      "prefixes": 164,
+      "tests": 0
+    },
+    {
+      "factor_count": 7,
+      "intervals": 0,
+      "last_exponent": 11,
+      "prefixes": 64,
+      "tests": 0
+    },
+    {
+      "factor_count": 8,
+      "intervals": 0,
+      "last_exponent": 11,
+      "prefixes": 18,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 12,
+      "prefixes": 766,
+      "tests": 0
+    },
+    {
+      "factor_count": 5,
+      "intervals": 0,
+      "last_exponent": 12,
+      "prefixes": 845,
+      "tests": 0
+    },
+    {
+      "factor_count": 6,
+      "intervals": 0,
+      "last_exponent": 12,
+      "prefixes": 319,
+      "tests": 0
+    },
+    {
+      "factor_count": 7,
+      "intervals": 0,
+      "last_exponent": 12,
+      "prefixes": 87,
+      "tests": 0
+    },
+    {
+      "factor_count": 8,
+      "intervals": 0,
+      "last_exponent": 12,
+      "prefixes": 7,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 13,
+      "prefixes": 63,
+      "tests": 0
+    },
+    {
+      "factor_count": 5,
+      "intervals": 0,
+      "last_exponent": 13,
+      "prefixes": 33,
+      "tests": 0
+    },
+    {
+      "factor_count": 6,
+      "intervals": 0,
+      "last_exponent": 13,
+      "prefixes": 10,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 14,
+      "prefixes": 33,
+      "tests": 0
+    },
+    {
+      "factor_count": 5,
+      "intervals": 0,
+      "last_exponent": 14,
+      "prefixes": 59,
+      "tests": 0
+    },
+    {
+      "factor_count": 6,
+      "intervals": 0,
+      "last_exponent": 14,
+      "prefixes": 9,
+      "tests": 0
+    },
+    {
+      "factor_count": 7,
+      "intervals": 0,
+      "last_exponent": 14,
+      "prefixes": 1,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 15,
+      "prefixes": 107,
+      "tests": 0
+    },
+    {
+      "factor_count": 5,
+      "intervals": 0,
+      "last_exponent": 15,
+      "prefixes": 81,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 16,
+      "prefixes": 500,
+      "tests": 0
+    },
+    {
+      "factor_count": 5,
+      "intervals": 0,
+      "last_exponent": 16,
+      "prefixes": 96,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 17,
+      "prefixes": 10,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 18,
+      "prefixes": 24,
+      "tests": 0
+    },
+    {
+      "factor_count": 5,
+      "intervals": 0,
+      "last_exponent": 18,
+      "prefixes": 9,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 19,
+      "prefixes": 2,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 20,
+      "prefixes": 368,
+      "tests": 0
+    },
+    {
+      "factor_count": 5,
+      "intervals": 0,
+      "last_exponent": 20,
+      "prefixes": 117,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 22,
+      "prefixes": 18,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 24,
+      "prefixes": 210,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 25,
+      "prefixes": 1,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 26,
+      "prefixes": 14,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 28,
+      "prefixes": 115,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 30,
+      "prefixes": 10,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 32,
+      "prefixes": 49,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 34,
+      "prefixes": 6,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 36,
+      "prefixes": 11,
+      "tests": 0
+    },
+    {
+      "factor_count": 4,
+      "intervals": 0,
+      "last_exponent": 38,
+      "prefixes": 2,
+      "tests": 0
+    }
+  ],
+  "wide_total_tests": 484637166598
+}

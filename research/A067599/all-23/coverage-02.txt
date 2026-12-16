@@ -1,0 +1,306 @@
+BEGIN higher-02
+digits 23 sieve 100000000 count 5761455 part 2 of 4
+c 3 fields 4 prefixes 21809 intervals 9428 tests 335426 hits 0
+c 3 fields 5 prefixes 2670835 intervals 1995238 tests 267137237 hits 0
+c 3 fields 6 prefixes 16941356 intervals 13055637 tests 815466188 hits 0
+c 3 fields 7 prefixes 9652469 intervals 9199842 tests 236247548 hits 0
+c 3 fields 8 prefixes 5068817 intervals 2050250 tests 7687977 hits 0
+summary 3 1326874376 0
+c 4 fields 4 prefixes 83 intervals 34 tests 129 hits 0
+c 4 fields 5 prefixes 4859 intervals 908 tests 9690 hits 0
+c 4 fields 6 prefixes 187287 intervals 120333 tests 3912389 hits 0
+c 4 fields 7 prefixes 1494980 intervals 1132786 tests 27867990 hits 0
+c 4 fields 8 prefixes 1313677 intervals 1060745 tests 7664511 hits 0
+summary 4 39454709 0
+c 5 fields 4 prefixes 284 intervals 12 tests 20 hits 0
+c 5 fields 5 prefixes 4208 intervals 129 tests 318 hits 0
+c 5 fields 6 prefixes 40086 intervals 6870 tests 39035 hits 0
+c 5 fields 7 prefixes 349688 intervals 197493 tests 1817307 hits 0
+c 5 fields 8 prefixes 699477 intervals 461683 tests 2611867 hits 0
+summary 5 4468547 0
+c 6 fields 4 prefixes 507 intervals 4 tests 1 hits 0
+c 6 fields 5 prefixes 4473 intervals 38 tests 54 hits 0
+c 6 fields 6 prefixes 22954 intervals 440 tests 822 hits 0
+c 6 fields 7 prefixes 97968 intervals 14208 tests 44369 hits 0
+c 6 fields 8 prefixes 273774 intervals 80347 tests 308156 hits 0
+summary 6 353402 0
+c 7 fields 4 prefixes 256 intervals 0 tests 0 hits 0
+c 7 fields 5 prefixes 1265 intervals 2 tests 2 hits 0
+c 7 fields 6 prefixes 3307 intervals 40 tests 55 hits 0
+c 7 fields 7 prefixes 6397 intervals 318 tests 660 hits 0
+c 7 fields 8 prefixes 11451 intervals 2763 tests 6925 hits 0
+summary 7 7642 0
+c 8 fields 4 prefixes 22 intervals 0 tests 0 hits 0
+c 8 fields 5 prefixes 211 intervals 0 tests 0 hits 0
+c 8 fields 6 prefixes 919 intervals 5 tests 6 hits 0
+c 8 fields 7 prefixes 2357 intervals 54 tests 77 hits 0
+c 8 fields 8 prefixes 3195 intervals 425 tests 765 hits 0
+summary 8 848 0
+c 9 fields 4 prefixes 95 intervals 0 tests 0 hits 0
+c 9 fields 5 prefixes 189 intervals 0 tests 0 hits 0
+c 9 fields 6 prefixes 280 intervals 0 tests 0 hits 0
+c 9 fields 7 prefixes 276 intervals 1 tests 1 hits 0
+c 9 fields 8 prefixes 138 intervals 12 tests 16 hits 0
+summary 9 17 0
+c 10 fields 4 prefixes 14 intervals 0 tests 0 hits 0
+c 10 fields 5 prefixes 148 intervals 0 tests 0 hits 0
+c 10 fields 6 prefixes 556 intervals 0 tests 0 hits 0
+c 10 fields 7 prefixes 722 intervals 6 tests 7 hits 0
+c 10 fields 8 prefixes 553 intervals 59 tests 75 hits 0
+summary 10 82 0
+c 11 fields 4 prefixes 35 intervals 0 tests 0 hits 0
+c 11 fields 5 prefixes 42 intervals 0 tests 0 hits 0
+c 11 fields 6 prefixes 35 intervals 0 tests 0 hits 0
+c 11 fields 7 prefixes 12 intervals 0 tests 0 hits 0
+c 11 fields 8 prefixes 6 intervals 0 tests 0 hits 0
+summary 11 0 0
+c 12 fields 4 prefixes 204 intervals 0 tests 0 hits 0
+c 12 fields 5 prefixes 238 intervals 0 tests 0 hits 0
+c 12 fields 6 prefixes 86 intervals 0 tests 0 hits 0
+c 12 fields 7 prefixes 17 intervals 0 tests 0 hits 0
+summary 12 0 0
+c 13 fields 4 prefixes 9 intervals 0 tests 0 hits 0
+c 13 fields 5 prefixes 8 intervals 0 tests 0 hits 0
+c 13 fields 6 prefixes 4 intervals 0 tests 0 hits 0
+summary 13 0 0
+c 14 fields 4 prefixes 8 intervals 0 tests 0 hits 0
+c 14 fields 5 prefixes 20 intervals 0 tests 0 hits 0
+c 14 fields 6 prefixes 2 intervals 0 tests 0 hits 0
+summary 14 0 0
+c 15 fields 4 prefixes 22 intervals 0 tests 0 hits 0
+c 15 fields 5 prefixes 26 intervals 0 tests 0 hits 0
+summary 15 0 0
+c 16 fields 4 prefixes 141 intervals 0 tests 0 hits 0
+c 16 fields 5 prefixes 33 intervals 0 tests 0 hits 0
+summary 16 0 0
+c 17 fields 4 prefixes 2 intervals 0 tests 0 hits 0
+summary 17 0 0
+c 18 fields 4 prefixes 6 intervals 0 tests 0 hits 0
+c 18 fields 5 prefixes 3 intervals 0 tests 0 hits 0
+summary 18 0 0
+c 19 fields 4 prefixes 1 intervals 0 tests 0 hits 0
+summary 19 0 0
+c 20 fields 4 prefixes 111 intervals 0 tests 0 hits 0
+c 20 fields 5 prefixes 37 intervals 0 tests 0 hits 0
+summary 20 0 0
+summary 21 0 0
+c 22 fields 4 prefixes 5 intervals 0 tests 0 hits 0
+summary 22 0 0
+summary 23 0 0
+c 24 fields 4 prefixes 62 intervals 0 tests 0 hits 0
+summary 24 0 0
+c 25 fields 4 prefixes 1 intervals 0 tests 0 hits 0
+summary 25 0 0
+c 26 fields 4 prefixes 3 intervals 0 tests 0 hits 0
+summary 26 0 0
+summary 27 0 0
+c 28 fields 4 prefixes 37 intervals 0 tests 0 hits 0
+summary 28 0 0
+summary 29 0 0
+c 30 fields 4 prefixes 3 intervals 0 tests 0 hits 0
+summary 30 0 0
+summary 31 0 0
+c 32 fields 4 prefixes 16 intervals 0 tests 0 hits 0
+summary 32 0 0
+summary 33 0 0
+c 34 fields 4 prefixes 3 intervals 0 tests 0 hits 0
+summary 34 0 0
+summary 35 0 0
+c 36 fields 4 prefixes 3 intervals 0 tests 0 hits 0
+summary 36 0 0
+summary 37 0 0
+c 38 fields 4 prefixes 1 intervals 0 tests 0 hits 0
+summary 38 0 0
+summary 39 0 0
+summary 40 0 0
+summary 41 0 0
+summary 42 0 0
+summary 43 0 0
+summary 44 0 0
+summary 45 0 0
+summary 46 0 0
+summary 47 0 0
+summary 48 0 0
+summary 49 0 0
+summary 50 0 0
+summary 51 0 0
+summary 52 0 0
+summary 53 0 0
+summary 54 0 0
+summary 55 0 0
+summary 56 0 0
+summary 57 0 0
+summary 58 0 0
+summary 59 0 0
+summary 60 0 0
+summary 61 0 0
+summary 62 0 0
+summary 63 0 0
+summary 64 0 0
+summary 65 0 0
+summary 66 0 0
+summary 67 0 0
+summary 68 0 0
+summary 69 0 0
+summary 70 0 0
+summary 71 0 0
+summary 72 0 0
+summary 73 0 0
+summary 74 0 0
+summary 75 0 0
+summary 76 0 0
+summary 77 0 0
+summary 78 0 0
+summary 79 0 0
+summary 80 0 0
+BEGIN higher-03
+digits 23 sieve 100000000 count 5761455 part 3 of 4
+c 3 fields 4 prefixes 21952 intervals 9454 tests 335196 hits 0
+c 3 fields 5 prefixes 2681163 intervals 2000979 tests 267561185 hits 0
+c 3 fields 6 prefixes 16845289 intervals 13053681 tests 808774658 hits 0
+c 3 fields 7 prefixes 11371190 intervals 10670640 tests 269564905 hits 0
+c 3 fields 8 prefixes 6371537 intervals 2487235 tests 9296914 hits 0
+summary 3 1355532858 0
+c 4 fields 4 prefixes 82 intervals 26 tests 122 hits 0
+c 4 fields 5 prefixes 5554 intervals 918 tests 10842 hits 0
+c 4 fields 6 prefixes 229420 intervals 135871 tests 4445169 hits 0
+c 4 fields 7 prefixes 978402 intervals 757594 tests 18378643 hits 0
+c 4 fields 8 prefixes 861563 intervals 557565 tests 3017373 hits 0
+summary 4 25852149 0
+c 5 fields 4 prefixes 284 intervals 18 tests 31 hits 0
+c 5 fields 5 prefixes 5044 intervals 230 tests 690 hits 0
+c 5 fields 6 prefixes 51244 intervals 10456 tests 70203 hits 0
+c 5 fields 7 prefixes 418460 intervals 269518 tests 2528906 hits 0
+c 5 fields 8 prefixes 821823 intervals 447616 tests 2177463 hits 0
+summary 5 4777293 0
+c 6 fields 4 prefixes 503 intervals 3 tests 2 hits 0
+c 6 fields 5 prefixes 4475 intervals 51 tests 82 hits 0
+c 6 fields 6 prefixes 24625 intervals 535 tests 1036 hits 0
+c 6 fields 7 prefixes 107340 intervals 16966 tests 50057 hits 0
+c 6 fields 8 prefixes 308040 intervals 97522 tests 382165 hits 0
+summary 6 433342 0
+c 7 fields 4 prefixes 261 intervals 0 tests 0 hits 0
+c 7 fields 5 prefixes 1437 intervals 3 tests 5 hits 0
+c 7 fields 6 prefixes 3928 intervals 37 tests 60 hits 0
+c 7 fields 7 prefixes 7220 intervals 416 tests 858 hits 0
+c 7 fields 8 prefixes 12888 intervals 4058 tests 10938 hits 0
+summary 7 11861 0
+c 8 fields 4 prefixes 17 intervals 0 tests 0 hits 0
+c 8 fields 5 prefixes 152 intervals 0 tests 0 hits 0
+c 8 fields 6 prefixes 624 intervals 6 tests 8 hits 0
+c 8 fields 7 prefixes 1501 intervals 38 tests 61 hits 0
+c 8 fields 8 prefixes 2279 intervals 367 tests 728 hits 0
+summary 8 797 0
+c 9 fields 4 prefixes 95 intervals 0 tests 0 hits 0
+c 9 fields 5 prefixes 254 intervals 0 tests 0 hits 0
+c 9 fields 6 prefixes 333 intervals 0 tests 0 hits 0
+c 9 fields 7 prefixes 254 intervals 2 tests 2 hits 0
+c 9 fields 8 prefixes 136 intervals 13 tests 18 hits 0
+summary 9 20 0
+c 10 fields 4 prefixes 10 intervals 0 tests 0 hits 0
+c 10 fields 5 prefixes 45 intervals 0 tests 0 hits 0
+c 10 fields 6 prefixes 122 intervals 0 tests 0 hits 0
+c 10 fields 7 prefixes 69 intervals 0 tests 0 hits 0
+c 10 fields 8 prefixes 33 intervals 2 tests 2 hits 0
+summary 10 2 0
+c 11 fields 4 prefixes 41 intervals 0 tests 0 hits 0
+c 11 fields 5 prefixes 49 intervals 0 tests 0 hits 0
+c 11 fields 6 prefixes 29 intervals 0 tests 0 hits 0
+c 11 fields 7 prefixes 4 intervals 0 tests 0 hits 0
+summary 11 0 0
+c 12 fields 4 prefixes 179 intervals 0 tests 0 hits 0
+c 12 fields 5 prefixes 213 intervals 0 tests 0 hits 0
+c 12 fields 6 prefixes 84 intervals 0 tests 0 hits 0
+c 12 fields 7 prefixes 22 intervals 0 tests 0 hits 0
+c 12 fields 8 prefixes 1 intervals 0 tests 0 hits 0
+summary 12 0 0
+c 13 fields 4 prefixes 14 intervals 0 tests 0 hits 0
+c 13 fields 5 prefixes 6 intervals 0 tests 0 hits 0
+summary 13 0 0
+c 14 fields 4 prefixes 9 intervals 0 tests 0 hits 0
+c 14 fields 5 prefixes 11 intervals 0 tests 0 hits 0
+c 14 fields 6 prefixes 1 intervals 0 tests 0 hits 0
+summary 14 0 0
+c 15 fields 4 prefixes 27 intervals 0 tests 0 hits 0
+c 15 fields 5 prefixes 23 intervals 0 tests 0 hits 0
+summary 15 0 0
+c 16 fields 4 prefixes 116 intervals 0 tests 0 hits 0
+c 16 fields 5 prefixes 21 intervals 0 tests 0 hits 0
+summary 16 0 0
+c 17 fields 4 prefixes 2 intervals 0 tests 0 hits 0
+summary 17 0 0
+c 18 fields 4 prefixes 6 intervals 0 tests 0 hits 0
+c 18 fields 5 prefixes 1 intervals 0 tests 0 hits 0
+summary 18 0 0
+summary 19 0 0
+c 20 fields 4 prefixes 73 intervals 0 tests 0 hits 0
+c 20 fields 5 prefixes 28 intervals 0 tests 0 hits 0
+summary 20 0 0
+summary 21 0 0
+c 22 fields 4 prefixes 3 intervals 0 tests 0 hits 0
+summary 22 0 0
+summary 23 0 0
+c 24 fields 4 prefixes 51 intervals 0 tests 0 hits 0
+summary 24 0 0
+summary 25 0 0
+c 26 fields 4 prefixes 3 intervals 0 tests 0 hits 0
+summary 26 0 0
+summary 27 0 0
+c 28 fields 4 prefixes 26 intervals 0 tests 0 hits 0
+summary 28 0 0
+summary 29 0 0
+c 30 fields 4 prefixes 1 intervals 0 tests 0 hits 0
+summary 30 0 0
+summary 31 0 0
+c 32 fields 4 prefixes 12 intervals 0 tests 0 hits 0
+summary 32 0 0
+summary 33 0 0
+c 34 fields 4 prefixes 1 intervals 0 tests 0 hits 0
+summary 34 0 0
+summary 35 0 0
+c 36 fields 4 prefixes 4 intervals 0 tests 0 hits 0
+summary 36 0 0
+summary 37 0 0
+summary 38 0 0
+summary 39 0 0
+summary 40 0 0
+summary 41 0 0
+summary 42 0 0
+summary 43 0 0
+summary 44 0 0
+summary 45 0 0
+summary 46 0 0
+summary 47 0 0
+summary 48 0 0
+summary 49 0 0
+summary 50 0 0
+summary 51 0 0
+summary 52 0 0
+summary 53 0 0
+summary 54 0 0
+summary 55 0 0
+summary 56 0 0
+summary 57 0 0
+summary 58 0 0
+summary 59 0 0
+summary 60 0 0
+summary 61 0 0
+summary 62 0 0
+summary 63 0 0
+summary 64 0 0
+summary 65 0 0
+summary 66 0 0
+summary 67 0 0
+summary 68 0 0
+summary 69 0 0
+summary 70 0 0
+summary 71 0 0
+summary 72 0 0
+summary 73 0 0
+summary 74 0 0
+summary 75 0 0
+summary 76 0 0
+summary 77 0 0
+summary 78 0 0
+summary 79 0 0
+summary 80 0 0
