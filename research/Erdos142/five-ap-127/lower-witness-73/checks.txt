@@ -1,0 +1,5 @@
+126: 73 distinct selected points; zero among 1922 progressions
+126: all 53 unsampled points blocked for this fixed witness
+127: 73 distinct selected points; zero among 1953 progressions
+127: all 54 unsampled points blocked for this fixed witness
+73 points, no five-term progression by 128-bit shift intersection
