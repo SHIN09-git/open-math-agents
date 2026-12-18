@@ -1,0 +1,7 @@
+'ErdosWitness.witness_size' does not depend on any axioms
+'ErdosWitness.witness_unique' does not depend on any axioms
+'ErdosWitness.witness_range' depends on axioms: [propext, Quot.sound]
+'ErdosWitness.encoding_exact' depends on axioms: [propext, Quot.sound]
+'ErdosWitness.finite_check' depends on axioms: [propext]
+'ErdosWitness.no_five_ap' depends on axioms: [propext, Quot.sound]
+'ErdosWitness.witness_exists' depends on axioms: [propext, Quot.sound]
