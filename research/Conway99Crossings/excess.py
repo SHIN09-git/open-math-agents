@@ -168,7 +168,7 @@ def trials(par, deg, edges, weights, keys):
             yield labels, ng, need, fixed, coeff
 
 
-def point_bound(par, deg, labels, ng, need, fixed, coeff):
+def point_bound(par, deg, labels, ng, need, fixed, coeff, *, point_rule=extra):
     """Return a lower bound on the point margin by an integer branch and bound."""
     cap = [CAP[t] for t in labels]
     choices = []
@@ -210,7 +210,7 @@ def point_bound(par, deg, labels, ng, need, fixed, coeff):
         if margin > 0:
             return margin
         if k == 7:
-            cost = extra(par, deg, ng, values)
+            cost = point_rule(par, deg, ng, values)
             if cost is None:
                 return empty
             if par.refined:
@@ -285,7 +285,7 @@ def grid_bound(par, grid, weights, prices, keys):
     return surplus
 
 
-def check_local(par, prefix):
+def check_local(par, prefix, *, point_rule=extra):
     """Check every point and grid inequality for this set of multipliers."""
     weights, prices = read_tables(prefix)
     ensure(min(par.b, par.eta, par.tau, par.gamma, par.mu, *par.u.values(), *par.bonus) >= 0,
@@ -302,7 +302,7 @@ def check_local(par, prefix):
         if deg != (0, 0, 4, 4, 4, 4, 4):
             count += 1
         for test in trials(par, deg, edges, weights, keys):
-            value = point_bound(par, deg, *test)
+            value = point_bound(par, deg, *test, point_rule=point_rule)
             ensure(value > 0, "point test", deg, edges, test[0], value)
             bounds.append(value)
     ensure(sum(map(len, keys.values())) == len(weights), "unused cell weight")

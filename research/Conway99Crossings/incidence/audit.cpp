@@ -1,5 +1,5 @@
 // Independent verification. Use ./audit for the incidence certificates and
-// ./audit --ruling or ./audit --patch for the parallel-line or patch certificates.
+// ./audit --ruling, ./audit --patch or ./audit --cycle for the later certificates.
 // Compile with g++ -O3 -std=c++20 audit.cpp -o audit, then run ./audit in this directory.
 #include <algorithm>
 #include <array>
@@ -50,10 +50,13 @@ struct Cert {
     map<string, AxisPrices> axes;
     I point_min = none, grid_min = none;
 
-    explicit Cert(int target, bool clique = false, const string &patch = "")
+    explicit Cert(int target, bool clique = false, const string &folder = "")
         : g(target), use_clique(clique) {
-        title = g ? to_string(g) : (!patch.empty() ? patch : (clique ? "clique" : "bound"));
-        const string prefix = (g ? "" : patch.empty() ? "../ruling/" : "../patch/") + title + "_";
+        title = g ? to_string(g) : (!folder.empty() ? "bound" : (clique ? "clique" : "bound"));
+        const string prefix = (g                ? string()
+                               : folder.empty() ? "../ruling/"
+                                                : "../" + folder + "/") +
+                              title + "_";
         ifstream cf(prefix + "coefficients.txt");
         if (g)
             check(read_value(cf) == g, "wrong target");
@@ -121,7 +124,7 @@ struct Cert {
                 check(rate > 0, "nonpositive price");
             }
         }
-        if (!patch.empty()) {
+        if (!folder.empty()) {
             ifstream af(prefix + "axes.txt");
             check(bool(af), "missing axes");
             while (getline(af, row)) {
@@ -244,6 +247,8 @@ struct Cert {
 };
 
 vector<Cert> certs;
+bool cycles = false;
+constexpr I omega = 18545;
 constexpr U bit(int i) { return 1u << i; }
 int edge_id[7][7]{};
 int graphs = 0, ordered = 0;
@@ -328,11 +333,152 @@ struct AxisGraph {
         return types;
     }
 
+    // The masks are small enough to try all choices of the outside lines.
+    // Precompute -1 for an impossible triple, 1 for a failed assignment.
+    int test[128]{};
+    U mixed[7]{};
+    void prepare_triples() {
+        for (int i = 0; i < 7; i++)
+            mixed[i] = miss[i] & ~restricted[i];
+        for (U x = 1; x < 128; x++) {
+            if (popcount(x) != 3)
+                continue;
+            bool triple = true, invalid = false;
+            int members[3]{}, n = 0;
+            for (int j = 0; j < 7; j++)
+                if (x & bit(j)) {
+                    members[n++] = j;
+                    if (popcount(miss[j] & x) != 2)
+                        triple = false;
+                    if (d[j] > 2)
+                        invalid = true;
+                }
+            if (!triple)
+                continue;
+            bool can = false;
+            if (!invalid) {
+                for (int code = 0; code < 343 && !can; code++) {
+                    int z = code;
+                    U used = 0;
+                    bool ok = true;
+                    for (int m : members) {
+                        int w = z % 7;
+                        z /= 7;
+                        if ((x & bit(w)) || !(miss[w] & bit(m)) || ((used & bit(w)) && d[w] > 2)) {
+                            ok = false;
+                            break;
+                        }
+                        used |= bit(w);
+                        for (int j : members)
+                            if (j != m && !(miss[w] & ~(bit(m) | bit(j))))
+                                ok = false;
+                    }
+                    can = ok;
+                }
+            }
+            if (can)
+                continue;
+            for (U t = x; t < 128; t++)
+                if ((t & x) == x && test[t] != -1)
+                    test[t] = invalid ? -1 : 1;
+        }
+    }
+    bool fails(U required, U positive, U small, U type34) const {
+        U pool = positive;
+        for (int i = 0; i < 7; i++)
+            if (a[i] && active[i] && (a[i] != 4 || d[i] <= 1))
+                pool |= bit(i);
+        int cnt[7]{};
+        for (U t = required; t; t &= t - 1) {
+            U opt = mixed[countr_zero(t)] & pool;
+            if (popcount(opt) == 2)
+                for (; opt; opt &= opt - 1)
+                    cnt[countr_zero(opt)]++;
+        }
+        for (int i = 0; i < 7; i++)
+            if (cnt[i] && !(positive & bit(i)) && cnt[i] + 2 > active[i])
+                return true;
+        for (;;) {
+            U old = pool;
+            for (U t = pool & (~positive | required); t; t &= t - 1) {
+                int i = countr_zero(t);
+                if (popcount(mixed[i] & pool) < ((a[i] == 4 && !(positive & bit(i))) ? 4 : 2))
+                    pool ^= bit(i);
+            }
+            if (required & ~pool)
+                return true;
+            if (old == pool)
+                break;
+        }
+        for (U t = type34; t; t &= t - 1) {
+            U cand = mixed[countr_zero(t)] & pool;
+            for (U x = cand & small; x; x &= x - 1) {
+                int i = countr_zero(x);
+                for (U y = (x & (x - 1)) & miss[i]; y; y &= y - 1) {
+                    int j = countr_zero(y);
+                    if (popcount(cand) == 2 ||
+                        (popcount(mixed[i] & pool) == 2 && popcount(mixed[j] & pool) == 2))
+                        return true;
+                }
+            }
+        }
+        return false;
+    }
+    int cycle_gain(U small, U positive, int diff, U type34, U two_active) const {
+        if (d[0] == 0 && d[1] == 2 && d[3] == 2 && d[4] == 4 && d[6] == 4 && a[0] == 0 &&
+            all_of(a + 1, a + 7, [](int x) { return x == 4; }))
+            return 6;
+        // With degrees in increasing order the degree-one line in
+        // cycle.md, section 4, has a degree-four grid neighbor.
+        if (d[0] == 0 && d[1] == 1 && d[2] == 2 && d[3] == 2 && d[4] == 3 && d[5] == 4 &&
+            d[6] == 4 && a[0] == 0 && a[1] == 4 && a[2] == 4 && a[3] == 4 && a[4] == 6 &&
+            a[5] == 4 && a[6] == 4 && (miss[1] & (bit(5) | bit(6))) != (bit(5) | bit(6)))
+            return 6;
+        if (diff && type34 && popcount(positive) == 1)
+            return 4;
+        U required = small | type34 | (diff ? 0u : two_active);
+        return required && fails(required, positive, small, type34) ? 2 : 0;
+    }
     void evaluate(U tag, int sum, int c, U exempt, U small) {
+        int diff = sum - 2 * (21 - e);
+        int units = 0, correction = 0;
+        if (cycles) {
+            U twos = small, type34 = 0, two_active = 0;
+            for (int i = 0; i < 7; i++) {
+                if (a[i] == 2)
+                    twos |= bit(i);
+                if (d[i] == 3 && a[i] == 4)
+                    type34 |= bit(i);
+                if (active[i] == 2)
+                    two_active |= bit(i);
+            }
+            if (test[twos] < 0)
+                return;
+            units = cycle_gain(small, exempt, diff, type34, two_active);
+            if (test[twos])
+                units = max(units, 2);
+            int cap = 0;
+            for (U x = twos; diff && x; x &= x - 1) {
+                int i = countr_zero(x);
+                if (d[i] > 2)
+                    continue;
+                int spare = 2;
+                for (U y = miss[i]; y; y &= y - 1) {
+                    int j = countr_zero(y);
+                    if (a[j] == 0) {
+                        spare = 0;
+                        break;
+                    }
+                    if (a[j] < 4)
+                        spare--;
+                }
+                cap += spare;
+            }
+            correction = 2 * test[twos] - min(diff, cap);
+        }
         assignments++;
         if (!seen[tag])
             prepare(tag);
-        int diff = sum - 2 * (21 - e);
         int extra = small ? additional(small, exempt) : 0;
         for (size_t t = 0; t < certs.size(); t++) {
             Cert &p = certs[t];
@@ -356,7 +502,9 @@ struct AxisGraph {
                 for (int i = 1; i <= 4; i++)
                     if (extra & bit(i))
                         plus = max(plus, p.bonus[i]);
-            I margin = z.fixed + p.eta * diff + max(2 * p.tau * diff, c * p.tau + plus);
+            plus = max(plus, units * p.tau);
+            I margin = z.fixed + p.eta * diff + max(2 * p.tau * diff, c * p.tau + plus) +
+                       omega * correction;
             for (int i = 0; i < 7; i++)
                 margin += a[i] * z.coefficient[i];
             if (margin <= 0)
@@ -430,6 +578,8 @@ struct AxisGraph {
                     even |= bit(i);
             }
         }
+        if (cycles)
+            prepare_triples();
         m = e * (e - 1) / 2;
         for (int i = 0; i < 7; i++) {
             m -= d[i] * (d[i] - 1) / 2;
@@ -453,9 +603,10 @@ struct AxisGraph {
 int main(int argc, char **argv) {
     const bool ruling = argc == 2 && string(argv[1]) == "--ruling";
     const bool patch = argc == 2 && string(argv[1]) == "--patch";
-    check(ruling || patch || argc == 1, "usage: audit [--ruling|--patch]");
-    if (patch) {
-        certs.emplace_back(0, true, "bound");
+    cycles = argc == 2 && string(argv[1]) == "--cycle";
+    check(ruling || patch || cycles || argc == 1, "usage: audit [--ruling|--patch|--cycle]");
+    if (patch || cycles) {
+        certs.emplace_back(0, true, cycles ? "cycle" : "patch");
     } else if (ruling) {
         certs.emplace_back(0);
         certs.emplace_back(0, true);
@@ -505,7 +656,7 @@ int main(int argc, char **argv) {
             done[other] = true;
         } while (next_permutation(perm.begin(), perm.end()));
         graphs++;
-        h.verify(patch);
+        h.verify(patch || cycles);
         if (graphs % 100 == 0)
             cout << graphs << " graphs, " << assignments << " assignments" << endl;
     }
@@ -514,6 +665,15 @@ int main(int argc, char **argv) {
     for (auto &p : certs) {
         p.grids();
         cout << p.title << " point minimum " << p.point_min << endl;
+    }
+    if (cycles) {
+        const auto &p = certs.front();
+        I Q = p.eta + 6 * p.tau;
+        check(omega > 0 && Q > 0 && 9 * p.alpha == 18 * Q && 99 * p.beta == -1638 * Q,
+              "cycle summation");
+        check(2 * 2079 - 1638 == 2 * 1260 && 1260 % 3 == 0, "cycle split");
+        cout << "D > 18g - 1638, n > 1260, 3 | n, n >= 1263." << endl;
+        return 0;
     }
     if (patch) {
         const auto &p = certs.front();

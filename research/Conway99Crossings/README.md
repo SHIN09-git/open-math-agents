@@ -3,16 +3,16 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge1257.
+n\ge1263.
 $$
 
-This implies at least **210,543 induced hexagons** and at most **967 induced triangular prisms**. It does not decide existence of the graph. No symmetry or prescribed subgraph is assumed.
+This implies at least **210,549 induced hexagons** and at most **965 induced triangular prisms**. It does not decide existence of the graph. No symmetry or prescribed subgraph is assumed.
 
-[中文说明](README.zh.md) · [Proof of 1,257](patch.md) · [Colouring lemma](colour.md) · [Python verifier](patch.py) · [Independent C++20 check](incidence/audit.cpp) · [Integer tables](patch/)
+[中文说明](README.zh.md) · [Proof of 1,263](balance.md) · [Colouring lemma](colour.md) · [Python verifier](cycle.py) · [Independent C++20 check](incidence/audit.cpp) · [Integer tables](cycle/)
 
-Read §1–3 below, the local reductions in [the excess argument](excess.md) and the [ruling argument](ruling.md) including its [colouring lemma](colour.md), followed by [the patch and projection bounds](patch.md). Run `python -B patch.py` here with Python 3.10 or later. No external packages or network access are needed. The program checks finite inequalities. The graph reductions are mathematical arguments.
+Read §1–3 below, the local reductions in [the excess argument](excess.md) and the [ruling argument](ruling.md) including its [colouring lemma](colour.md), then [the patch and projection bounds](patch.md), [the nineteen-point configuration](triple.md), [alternating patch vectors](cycle.md) and [the final sum](balance.md). Run `python -B cycle.py` here with Python 3.10 or later. No external packages or network access are needed. The program checks finite inequalities. The graph reductions are mathematical arguments.
 
-The earlier certificates can be run separately. Use `python -B verify.py` for §4–5 and the high-grid bound, `python -B zero.py` for [zero excess](zero.md), `python -B excess.py` for [the bound $n>g+1146$](excess.md), `python -B incidence.py` for [the bound 1,245](incidence.md), and `python -B ruling.py` for [the bound 1,251](ruling.md).
+The earlier certificates can be run separately. Use `python -B verify.py` for §4–5 and the high-grid bound, `python -B zero.py` for [zero excess](zero.md), `python -B excess.py` for [the bound $n>g+1146$](excess.md), `python -B incidence.py` for [the bound 1,245](incidence.md), `python -B ruling.py` for [the bound 1,251](ruling.md), and `python -B patch.py` for [the bound 1,257](patch.md).
 
 ## Context
 
@@ -239,6 +239,8 @@ The [colouring lemma](colour.md) shows that a red line can be parallel to anothe
 
 The [nine-point patch and projection argument](patch.md) shows that some nonedges permit only even deficits. It also bounds the number of crossings centred on each row or column in a given direction. Together these give $8n>9206+9g$, hence **$n\ge1257$**. Equality requires $92\le g\le94$.
 
-There are $99\cdot84/4=2079$ squares because each nonadjacent pair determines one square and each square has two diagonals. Completing opposite sides to lines counts each pair in $n$ once and each triangular prism three times. The prism count is $(4158-n)/3\le967$. Finally, in [R. Reimbayev, *The Subgraphs of Order Six of the Family of Strongly Regular Graphs with Parameters $\lambda=1$ and $\mu=2$*, pp. 3, 6](https://arxiv.org/pdf/2508.03377v2#page=6), the counts $n_3,n_{12}$ are our $n$ and the induced hexagon count. Substituting 99 and 14 in the formula for $n_{12}$ gives $209286+n\ge210543$.
+The [nineteen-point configuration](triple.md) bounds the number of small triples failing an assignment test. The [alternating vectors](cycle.md) force extra line excess on two types of point. With more precise demands on mixed pairs, the [combined inequality](balance.md) is $D>18g-1638$. Substituting (2) cancels $g$, giving $n>1260$ and hence **$n\ge1263$**.
+
+There are $99\cdot84/4=2079$ squares because each nonadjacent pair determines one square and each square has two diagonals. Completing opposite sides to lines counts each pair in $n$ once and each triangular prism three times. The prism count is $(4158-n)/3\le965$. Finally, in [R. Reimbayev, *The Subgraphs of Order Six of the Family of Strongly Regular Graphs with Parameters $\lambda=1$ and $\mu=2$*, pp. 3, 6](https://arxiv.org/pdf/2508.03377v2#page=6), the counts $n_3,n_{12}$ are our $n$ and the induced hexagon count. Substituting 99 and 14 in the formula for $n_{12}$ gives $209286+n\ge210549$.
 
 The certificates are finite computations with written reductions. They have not been checked by a proof assistant or independently peer reviewed.
