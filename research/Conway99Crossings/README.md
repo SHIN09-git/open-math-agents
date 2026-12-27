@@ -3,14 +3,14 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge 1233.
+n\ge 1236.
 $$
 
-This implies at least **210,519 induced hexagons** and at most **975 induced triangular prisms**. It does not decide existence of the graph. No symmetry or prescribed subgraph is assumed.
+This implies at least **210,522 induced hexagons** and at most **974 induced triangular prisms**. It does not decide existence of the graph. No symmetry or prescribed subgraph is assumed.
 
-[中文说明](README.zh.md) · [Integer verifier](verify.py) · [Cell weights](cells.txt) · [Tip prices](tips.txt)
+[中文说明](README.zh.md) · [First verifier](verify.py) · [Zero-excess argument](zero.md) · [Second verifier](zero.py) · [Cell weights](cells.txt) · [Tip prices](tips.txt)
 
-From this directory run `python verify.py` with Python 3.10 or newer. No external packages or network access are needed. The program checks local inequalities used below. The reductions to those inequalities are mathematical arguments.
+From this directory run `python verify.py` and `python zero.py` with Python 3.10 or newer. No external packages or network access are needed. The program checks local inequalities used below. The reductions to those inequalities are mathematical arguments.
 
 ## Context
 
@@ -225,6 +225,8 @@ $$
 
 If $g\le94$, (2) gives $n\ge2079-9g\ge1233$. If $g\ge95$, (9) gives $n>1239$, hence $n\ge1242$ by divisibility. Thus equality at 1,233 would require $g=94$ and zero excess at every nonedge.
 
-There are $99\cdot84/4=2079$ squares because each nonadjacent pair determines one square and each square has two diagonals. Completing opposite sides to lines counts each pair in $n$ once and each triangular prism three times. The prism count is $(4158-n)/3\le975$. Finally, in [R. Reimbayev, *The Subgraphs of Order Six of the Family of Strongly Regular Graphs with Parameters $\lambda=1$ and $\mu=2$*, pp. 3, 6](https://arxiv.org/pdf/2508.03377v2#page=6), the counts $n_3,n_{12}$ are our $n$ and the induced hexagon count. Substituting 99 and 14 in the formula for $n_{12}$ gives $209286+n\ge210519$.
+The [zero-excess argument](zero.md) proves that $D=0$ forces $g\le93$. This excludes 1,233, so $3\mid n$ gives **$n\ge1236$**. The second certificate uses parity of the number of mixed mate pairs and separates two types of degree-two line.
 
-The certificate is a finite computation with a written reduction. It has not been checked by a proof assistant or independently peer reviewed.
+There are $99\cdot84/4=2079$ squares because each nonadjacent pair determines one square and each square has two diagonals. Completing opposite sides to lines counts each pair in $n$ once and each triangular prism three times. The prism count is $(4158-n)/3\le974$. Finally, in [R. Reimbayev, *The Subgraphs of Order Six of the Family of Strongly Regular Graphs with Parameters $\lambda=1$ and $\mu=2$*, pp. 3, 6](https://arxiv.org/pdf/2508.03377v2#page=6), the counts $n_3,n_{12}$ are our $n$ and the induced hexagon count. Substituting 99 and 14 in the formula for $n_{12}$ gives $209286+n\ge210522$.
+
+The two certificates are finite computations with written reductions. They have not been checked by a proof assistant or independently peer reviewed.

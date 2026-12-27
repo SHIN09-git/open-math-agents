@@ -119,13 +119,13 @@ def grid_slack(grid, weights, prices, keys):
     return surplus
 
 
-def read_tables():
+def read_tables(prefix=""):
     weights, prices = {}, defaultdict(dict)
-    for line in (BASE / "cells.txt").read_text(encoding="ascii").splitlines():
+    for line in (BASE / f"{prefix}cells.txt").read_text(encoding="ascii").splitlines():
         i, j, k, r, w = map(int, line.split())
         ensure((i, j, k, r) not in weights, line)
         weights[i, j, k, r] = w
-    for line in (BASE / "tips.txt").read_text(encoding="ascii").splitlines():
+    for line in (BASE / f"{prefix}tips.txt").read_text(encoding="ascii").splitlines():
         row, col, *terms = line.split()
         grid = tuple(map(int, row)), tuple(map(int, col))
         for term in terms:
