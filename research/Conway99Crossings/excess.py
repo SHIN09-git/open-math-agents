@@ -58,6 +58,8 @@ class Parameters:
     gamma: int = 0
     mu: int = 0
     use_clique: bool = False
+    use_patch: bool = False
+    axes: dict | None = None
 
     @property
     def refined(self):
@@ -67,8 +69,17 @@ class Parameters:
 def extra(par, deg, ng, values):
     # On a nonedge, an opposite inactive count below four requires at least
     # one unit of deficit here. An opposite zero requires two.
+    e = sum(deg) // 2
     for i in range(7):
-        if values[i] < sum((values[j] < 4) + (values[j] == 0) for j in ng[i]):
+        need = sum((values[j] < 4) + (values[j] == 0) for j in ng[i])
+        if par.use_patch and e >= 9 + deg[i]:
+            # If fewer than two other nonedges avoid i,j then neither
+            # directed deficit on ij can equal one.
+            restricted = [j for j in ng[i] if 9 + deg[i] + deg[j] <= e]
+            if len(restricted) == len(ng[i]) and values[i] % 2:
+                return None
+            need += sum(0 < values[j] < 4 for j in restricted)
+        if values[i] < need:
             return None
 
     small = [i for i in range(7) if values[i] == 2 and deg[i] < 4]
@@ -234,6 +245,7 @@ def point_bound(par, deg, labels, ng, need, fixed, coeff):
 def grid_bound(par, grid, weights, prices, keys):
     """Use separate minima over the possible types and directions in each cell."""
     surplus = 0
+    axes = par.axes.get(grid, {}) if par.axes else {}
     for side in (0, 1):
         lines = grid[side]
         if par.mu and sum(CAP[t] == 0 for t in lines) >= 2:
@@ -245,6 +257,9 @@ def grid_bound(par, grid, weights, prices, keys):
             continue
         for d in lines:
             h = sum(prices.get((side, d, t), 0) - par.f[d, t] for t in grid[1 - side])
+            if axes:
+                h += sum(axes.get(("r", side, t), 0) + 2 * axes.get(("x", side, t), 0)
+                         for t in lines) - 3 * axes.get(("x", side, d), 0)
             surplus -= max(CAP[d] * h, LOW[d] * h)
     for i, j in product(*grid):
         a, b = sorted((i, j))
@@ -259,6 +274,9 @@ def grid_bound(par, grid, weights, prices, keys):
                     continue
                 cost = sum(par.u[d] + (DEG[d] == 1) * par.b * bonus + prices.get((side, d, tip), 0)
                            for d in hit)
+                if axes:
+                    cost += sum(axes.get(("r", side, d), 0) for d in hit)
+                    cost += 2 * axes.get(("x", side, through), 0)
                 e = k + DEG[i] + DEG[j] - 1
                 scores.append(k * cost - weights[a, b, k, r] + par.gamma * e * off)
         if not scores:
@@ -291,7 +309,7 @@ def check_local(par, prefix):
     print(f"{count} point graphs, {len(bounds):,} label assignments, {len(weights)} cell types")
     print(f"Every point margin is at least {min(bounds)}")
     grids = list(combinations_with_replacement(combinations_with_replacement(LABELS, 3), 2))
-    ensure(set(prices) <= set(grids), "unknown grid")
+    ensure(set(prices) | set(par.axes or {}) <= set(grids), "unknown grid")
     slacks = [grid_bound(par, g, weights, prices[g], keys) for g in grids]
     possible = [s for s in slacks if s is not None]
     ensure(min(possible) > 0, "grid test", min(possible))

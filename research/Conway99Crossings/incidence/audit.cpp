@@ -1,5 +1,5 @@
 // Independent verification. Use ./audit for the incidence certificates and
-// ./audit --ruling for the parallel-line certificate.
+// ./audit --ruling or ./audit --patch for the parallel-line or patch certificates.
 // Compile with g++ -O3 -std=c++20 audit.cpp -o audit, then run ./audit in this directory.
 #include <algorithm>
 #include <array>
@@ -44,11 +44,16 @@ struct Cert {
     I weight[8][8][11][3];
     using Prices = array<array<array<I, 8>, 8>, 2>;
     map<string, Prices> prices;
+    struct AxisPrices {
+        I rho[2][8]{}, xi[2][8]{};
+    };
+    map<string, AxisPrices> axes;
     I point_min = none, grid_min = none;
 
-    explicit Cert(int target, bool clique = false) : g(target), use_clique(clique) {
-        title = g ? to_string(g) : (clique ? "clique" : "bound");
-        const string prefix = (g ? "" : "../ruling/") + title + "_";
+    explicit Cert(int target, bool clique = false, const string &patch = "")
+        : g(target), use_clique(clique) {
+        title = g ? to_string(g) : (!patch.empty() ? patch : (clique ? "clique" : "bound"));
+        const string prefix = (g ? "" : patch.empty() ? "../ruling/" : "../patch/") + title + "_";
         ifstream cf(prefix + "coefficients.txt");
         if (g)
             check(read_value(cf) == g, "wrong target");
@@ -116,6 +121,32 @@ struct Cert {
                 check(rate > 0, "nonpositive price");
             }
         }
+        if (!patch.empty()) {
+            ifstream af(prefix + "axes.txt");
+            check(bool(af), "missing axes");
+            while (getline(af, row)) {
+                istringstream ln(row);
+                string a, c, t;
+                check(bool(ln >> a >> c) && a.size() == 3 && c.size() == 3 && a <= c &&
+                          is_sorted(a.begin(), a.end()) && is_sorted(c.begin(), c.end()) &&
+                          (a + c).find_first_not_of("1234567") == string::npos,
+                      "axis grid");
+                auto &ax = axes[a + c];
+                while (ln >> t) {
+                    check(t.size() >= 5 && t[3] == '=' && (t[0] == 'r' || t[0] == 'x') &&
+                              (t[1] == '0' || t[1] == '1'),
+                          "axis key");
+                    int s = t[1] - '0', d = t[2] - '0';
+                    check((s ? c : a).find(t[2]) != string::npos, "axis label");
+                    I &val = t[0] == 'r' ? ax.rho[s][d] : ax.xi[s][d];
+                    check(!val, "duplicate axis price");
+                    istringstream rn(t.substr(4));
+                    val = read_value(rn);
+                    finish(rn);
+                    check(val > 0, "nonpositive axis price");
+                }
+            }
+        }
     }
 
     // Check every template against every recorded cell type. No point code
@@ -132,6 +163,7 @@ struct Cert {
                 if (a <= c) {
                     const string key = a + c;
                     const auto &rate = prices[key];
+                    const auto &ax = axes[key];
                     int red = int(std::count(key.begin(), key.end(), '6'));
                     I slack = 0;
                     bool forced[2] = {}, possible = true;
@@ -163,6 +195,10 @@ struct Cert {
                             int t = key[m] - '0';
                             h += rate[s][d][t] - f[d][t];
                         }
+                        for (int m = 3 * s; m < 3 * s + 3; m++) {
+                            int t = key[m] - '0';
+                            h += ax.rho[s][t] + (m == l ? -1 : 2) * ax.xi[s][t];
+                        }
                         slack -= h * (h >= 0 ? hi[d] : lo[d]);
                     }
                     for (int x = 0; x < 3; x++)
@@ -180,13 +216,14 @@ struct Cert {
                                     for (int endpoint : {x, y}) {
                                         int s = endpoint / 3, tip = endpoint == x ? j : i;
                                         bool can = true;
-                                        I val = gamma * off * e - w;
+                                        I val = gamma * off * e - w +
+                                                2 * k * ax.xi[s][key[endpoint] - '0'];
                                         for (int m = 3 * s; m < 3 * s + 3; m++)
                                             if (m != endpoint) {
                                                 int d = key[m] - '0';
                                                 if (k && hi[d] == 0)
                                                     can = false;
-                                                val += k * (u[d] + rate[s][d][tip] +
+                                                val += k * (u[d] + rate[s][d][tip] + ax.rho[s][d] +
                                                             (degree[d] == 1) * b * t);
                                             }
                                         if (can)
@@ -212,7 +249,7 @@ int edge_id[7][7]{};
 int graphs = 0, ordered = 0;
 I assignments = 0;
 struct AxisGraph {
-    U miss[7]{};
+    U miss[7]{}, restricted[7]{}, even = 0;
     int d[7]{}, label[7]{}, a[7]{}, active[7]{};
     int need[128]{}, total[128]{};
     int e = 0, m = 0, red = 0;
@@ -341,18 +378,20 @@ struct AxisGraph {
             if (!s)
                 break;
         }
-        low_bound = max(low_bound, popcount(miss[i] & low) + popcount(miss[i] & zero));
+        low_bound = max(low_bound, popcount(miss[i] & low) + popcount(miss[i] & zero) +
+                                       popcount(restricted[i] & low & ~zero));
         bool low_ok = true, zero_ok = true;
         for (U x = miss[i] & chosen; x; x &= x - 1) {
             int j = countr_zero(x);
-            int rem = a[j] - popcount(miss[j] & low) - popcount(miss[j] & zero);
-            if (rem < 1)
+            int rem = a[j] - popcount(miss[j] & low) - popcount(miss[j] & zero) -
+                      popcount(restricted[j] & low & ~zero);
+            if (rem < (restricted[j] & bit(i) ? 2 : 1))
                 low_ok = false;
             if (rem < 2)
                 zero_ok = false;
         }
         for (int v = low_bound; v <= 12 - 2 * d[i]; v++) {
-            if (v == 1 || (v < 4 && !low_ok) || (!v && !zero_ok))
+            if (v == 1 || ((even & bit(i)) && v % 2) || (v < 4 && !low_ok) || (!v && !zero_ok))
                 continue;
             a[i] = v;
             active[i] = 12 - 2 * d[i] - v;
@@ -371,7 +410,26 @@ struct AxisGraph {
                    small | (v == 2 && d[i] <= 3 ? bit(i) : 0));
         }
     }
-    void verify() {
+    void verify(bool patches) {
+        // Count disjoint nonedges directly from adjacency masks.
+        if (patches) {
+            for (int i = 0; i < 7; i++) {
+                for (U js = miss[i]; js; js &= js - 1) {
+                    int j = countr_zero(js);
+                    U other = 127u ^ bit(i) ^ bit(j);
+                    int pairs = 0;
+                    while (other) {
+                        int k = countr_zero(other);
+                        other &= other - 1;
+                        pairs += popcount(miss[k] & other);
+                    }
+                    if (pairs <= 1)
+                        restricted[i] |= bit(j);
+                }
+                if (restricted[i] == miss[i])
+                    even |= bit(i);
+            }
+        }
         m = e * (e - 1) / 2;
         for (int i = 0; i < 7; i++) {
             m -= d[i] * (d[i] - 1) / 2;
@@ -394,8 +452,11 @@ struct AxisGraph {
 
 int main(int argc, char **argv) {
     const bool ruling = argc == 2 && string(argv[1]) == "--ruling";
-    check(ruling || argc == 1, "usage: audit [--ruling]");
-    if (ruling) {
+    const bool patch = argc == 2 && string(argv[1]) == "--patch";
+    check(ruling || patch || argc == 1, "usage: audit [--ruling|--patch]");
+    if (patch) {
+        certs.emplace_back(0, true, "bound");
+    } else if (ruling) {
         certs.emplace_back(0);
         certs.emplace_back(0, true);
     } else {
@@ -444,7 +505,7 @@ int main(int argc, char **argv) {
             done[other] = true;
         } while (next_permutation(perm.begin(), perm.end()));
         graphs++;
-        h.verify();
+        h.verify(patch);
         if (graphs % 100 == 0)
             cout << graphs << " graphs, " << assignments << " assignments" << endl;
     }
@@ -453,6 +514,15 @@ int main(int argc, char **argv) {
     for (auto &p : certs) {
         p.grids();
         cout << p.title << " point minimum " << p.point_min << endl;
+    }
+    if (patch) {
+        const auto &p = certs.front();
+        const I Q = p.eta + 6 * p.tau;
+        check(Q > 0 && 36 * p.alpha == 81 * Q && 396 * p.beta == -7426 * Q, "patch summation");
+        check(2079 - 9 * 91 > 1254 && 8 * 2079 - 7426 + 9 * 92 > 8 * 1254 && 1254 % 3 == 0,
+              "patch split");
+        cout << "4D > 81g - 7426, 8n > 9206 + 9g, n >= 1257." << endl;
+        return 0;
     }
     if (ruling) {
         const auto &p = certs.front();
