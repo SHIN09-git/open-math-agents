@@ -1,0 +1,48 @@
+\unit{Patch vectors}{Oriented pairs and four binary choices}\label{sec:cycle}
+
+Call a pair \emph{oriented} when its deficits are $(2,0)$ or $(0,2)$. Direct the arrow from the label with deficit two. This orientation concerns the deficits. The patch vector itself is symmetric, $v_{ij}=v_{ji}$. The two parallel sides give 16 edges in the patch. Its vector is one on the four corners, zero on $\{p\}\cup N(p)$ and satisfies
+\begin{equation}
+ \norm{v_{ij}}^2=7h_{ij}\tr Ph_{ij}=7(27+9-32)=28 .
+ \label{eq:28}
+\end{equation}
+
+\subsection{Two cancellation rules}
+For oriented pairs $ij,ik$, even if some other pairs are not oriented, we have
+\begin{equation}
+ \langle v_{ij},v_{ik}\rangle
+ =7h_{ij}\tr v_{ik}=-7\,|E(X_{ij},X_{ik})|\le0 .
+ \label{eq:angle}
+\end{equation}
+Indeed each corner in $X_{ij}$ sees exactly one of the five initial points of the other patch, its endpoint on line $i$. The remaining contribution is minus the number of neighbors in $X_{ik}$. Here $E(S,T)$ denotes the edges between two disjoint sets.
+
+\head{Separate sums.} If all nonedges at $i$ are oriented, the incoming vectors and the outgoing vectors sum to zero separately. To see this, consider a pair of each kind. The corners of the incoming array are active in the other two fibers at $T_i$. The corners of the outgoing array form inactive mate pairs in those fibers. No same-fiber edge can leave one of these mate pairs within the fiber. No edge between fibers can change activity. The two arrays have no edges between them, so~\eqref{eq:angle} makes their vectors orthogonal. The two sums are orthogonal and add to zero by~\eqref{eq:sum}.
+
+In particular a single incoming or outgoing arrow of its kind is impossible. Two of one kind have opposite vectors. Whenever two incident vectors are opposites, every third oriented vector there is orthogonal to both by~\eqref{eq:angle}.
+
+\head{Two outgoing pairs.} A second useful rule needs only $a_i=4$ and two arrows $i\to j,i\to k$. The two double pairs over $p$ account for all inactive points there. Both have both links. By the linked inactive pair argument, the matching between the other two fibers takes the images of either pair entirely to the images of the other. This supplies four edges between the arrays. From~\eqref{eq:28} and~\eqref{eq:angle},
+\[
+ \norm{v_{ij}+v_{ik}}^2\le28+28-2\cdot7\cdot4=0 .
+\]
+This rule also covers points where the remaining nonedges at $i$ need not be oriented.
+
+\subunit{Patch vectors}{An alternating cycle is impossible}\label{sec:bits}
+Let $a,b,c,d$ be distinct labels with $ab,bc,cd,da$ oriented in any directions. We claim that the following equalities are impossible.
+\begin{equation}
+ v_{ab}=-v_{bc}=v_{cd}=-v_{da}=v .
+ \label{eq:alt}
+\end{equation}
+The four arrays contribute sixteen entries of $v$, successively $+1,-1,+1,-1$ in groups of four. On every other array using a cycle label, $v$ is zero. For instance, a corner using $a$ outside the two patches $ab,da$ sees a point of $T_a$. Both $v_{ab}$ and $v_{da}$ are nonpositive there and they are opposites.
+
+Let $Y$ be the twelve corners on the three remaining labels. At each, $v$ and $-v$ are at most one by the exterior formula $v_{ij}(x)=1-|N(x)\cap\operatorname{supp}h_{ij}|$. By~\eqref{eq:28}, all twelve entries have absolute value one. As the vector sums to zero, six are positive. Call this set $S$.
+
+Every $x\in S$ sees two corners in each of $X_{bc},X_{da}$, since it sees none of their initial line points and both patch entries equal $-1$. Each array consists of two disjoint edges. The two ends of any edge already have a common neighbor on an initial line. Hence $x$ selects exactly one end of each of four edges, giving a binary word of length four.
+
+\fig{binary}{The two negative arrays give four disjoint edges. Number the ends of each edge by 0 and 1. The filled vertices illustrate the choices of a single positive corner.}
+
+\head{Saturating the common-neighbor count.} The eight ends of these edges receive $6\cdot4=24$ incidences from $S$. The six off-center endpoints of the three remaining lines receive $6\cdot2=12$. By convexity their contributions to common neighbors of pairs in $S$ sum to at least
+\[
+ 8\binom32+6\binom22=30=2\binom62 .
+\]
+Equality is forced. Each of the six line endpoints sees two points of $S$, and all common neighbors of pairs in $S$ have been counted.
+
+Two corners share at most one line endpoint, since the two endpoints determine the corner. Each corner of $S$ shares an endpoint with exactly two others. For these two its word agrees in one coordinate, and for the other three it agrees in two. Thus exactly two other words have opposite parity to it. Both parity classes must have size two, contradicting $|S|=6$.\proofend

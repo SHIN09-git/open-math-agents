@@ -1,0 +1,90 @@
+\unit{Nineteen points}{A triple forces a weighted configuration}\label{sec:triple}
+
+Take three lines $T,U,V$ through $p$, pairwise nonadjacent in $D_p$, each with $a=2$. No charge assumption is needed. We prove two restrictions used by the point test.
+\begin{equation}
+ \max(d_T,d_U,d_V)\le2,\qquad
+ \text{the other four lines span at most four edges of } D_p .
+ \label{eq:triple}
+\end{equation}
+
+\subsection{The forced edges}
+As before, each of the three pairs has deficits $(1,1)$. Relative to $T$ the two inactive vertices over $p$ are on $U,V$. Following them into the other two fibers forces the matching between those fibers to exchange the labels. This argument only uses $a_T=2$. It gives two edges from $X_{TU}$ to $X_{TV}$ at different endpoints of $T$. We obtain two more such edges at each of $U,V$.
+
+The isolated corner $x_{UV}$ sees an endpoint on $U$ and, by the exchange at $U$, a corner in $X_{TU}$. Analogously it sees an endpoint on $V$ and a corner in $X_{TV}$. Thus
+\[
+ v_{TU}(x_{UV})\le-1,\qquad v_{TV}(x_{UV})\le-1 .
+\]
+The four other terms of the zero sum at $T$ in~\eqref{eq:sum} are at most one each and grid terms vanish. At least two more nonedges are necessary, so $d_T\le2$. The same holds for $U,V$.
+
+\subsection{The weighted support}
+Put $w=h_{TU}+h_{TV}+h_{UV}$ and $H=\operatorname{supp}w$. The weights are three at $p$, two on the six off-center endpoints, and one on the twelve corners, denoted by $X$. Thus $\sum w=27$ and $\norm w^2=45$. The known edges contribute the following products of weights.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Endpoints of the edge & Sum of products\\
+\midrule
+Center and line endpoint & $6\cdot3\cdot2=36$\\
+Two mates on an initial line & $3\cdot2^2=12$\\
+Corner and line endpoint & $24\cdot2=48$\\
+Two corners in one array & $3\cdot2=6$\\
+Two corners related by an exchange & $3\cdot2=6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+By~\eqref{eq:P} we have
+\[
+ 0\le\norm{Pw}^2/7=3\cdot45+27^2/9-w\tr Aw\le216-2\cdot108=0 .
+\]
+These are all edges in $H$. Moreover $Aw=3w+3\one$, so every point outside $H$ sees total weight three. This equality determines the block sizes used next.
+
+\subunit{Twelve corners}{Six partitions of the corner set}
+The 80 points outside $H$ split into three classes. The eight remaining neighbors of $p$ see only $p$ in $H$. The 48 corners having exactly one of the three labels $T,U,V$ see one line endpoint and one member of $X$. The remaining 24 corners, forming a set $Z$, see three members of $X$ each.
+
+Put $B_z=N(z)\cap X$ for $z\in Z$ and $N_H(x)=N(x)\cap H$. For distinct $x,y\in X$, their number of common blocks, counted with multiplicity, must be
+\begin{equation}
+ q(x,y)=2-[x\sim y]-|N_H(x)\cap N_H(y)| .
+ \label{eq:q}
+\end{equation}
+Only $Z$ can supply exterior common neighbors. For a fixed $x$ the quotas sum to twelve. Indeed $x$ sees two corners and two line endpoints. A line endpoint sees four corners, and a corner sees two. Thus the sum is $22-2-2\cdot3-2\cdot1=12$. Each block contributes twice, so $x$ occurs in six blocks.
+
+Group $Z$ by its pairs of labels among the other four lines. Each of the six groups has four points. If its labels form a grid then each $x\in X$ sees precisely one of the four. It is outside that grid and sees none of its initial line points. The four blocks therefore partition $X$. If five groups are grids, each $x$ has one appearance left. The sixth group must also partition $X$.
+
+\subsection{When a partition can represent a square}
+Every block $B$ must have positive quota on every pair, and
+\begin{equation}
+ |N_H(u)\cap B|\le2-[u\in B]\qquad(u\in H).
+ \label{eq:block}
+\end{equation}
+This follows by counting common neighbors of $u$ with the exterior point supplying $B$. In a grid the four exterior points of the group form a square. A partition is called \emph{admissible} if some assignment of the four blocks to a square satisfies the following condition. Whenever $B,B'$ are adjacent cells and $x\in B'$,
+\begin{equation}
+ |N_H(x)\cap B|\le1 .
+ \label{eq:square}
+\end{equation}
+Indeed the point supplying $B'$ is another common neighbor of $x$ and the point supplying $B$. It lies outside $H$. There are just three choices for the two pairs of opposite cells.
+
+Five or more grid edges on the four remaining labels would therefore require six partitions meeting all quotas~\eqref{eq:q}, at least five of them admissible. These are necessary tests. We need no converse for a partition that passes them.
+
+\subunit{Twelve corners}{Checking the four possible supports}
+Number the initial lines cyclically by $0,1,2$. On line $i$ use endpoints 0 and 1, with 0 inactive relative to the successor. Let $k$ count lines whose endpoint inactive relative to the predecessor differs from that for the successor. By permutations of the lines and endpoint swaps there are four cases. Set the endpoint inactive relative to the predecessor to $[i<k]$.
+
+In array $i$ for lines $i,j=i+1\bmod 3$, include the side in row 1 and the side in column $[j\ge k]$. For each $s=0,1$ join its corner $(s,[j<k])$ to corner $(0,1-s)$ of array $i-1\bmod 3$. These are exactly the exchanges.
+
+\fig{corners}{The graph on $X$ for each $k$. Solid edges are array sides. Dashed edges come from exchanges at the three initial lines. The drawing uses the adjacency lists of the Python verifier.}
+
+\head{Finite enumeration.} Generate all triples passing~\eqref{eq:block} and the positive-quota test. Partition $X$ by placing the first uncovered point into the next triple. Each partition uses twelve distinct pairs. Test~\eqref{eq:square} for the three choices of opposites. A \emph{resolution} is an unordered choice of six partitions meeting~\eqref{eq:q} exactly.
+
+At each step choose a pair of remaining quota one. Exactly one still-needed partition covers it. Try all such partitions that fit the remaining quotas, subtract their contributions and recurse. Every candidate partition uses a pair of initial quota one, checked during enumeration. Hence repetitions are impossible and no further partition can be used once all those pairs are exhausted.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$k$ & Partitions & Admissible & Resolutions & Admissible per resolution\\
+\midrule
+0 & 2185 & 1269 & 10 & $2$ in four, $3$ in four, $4$ in two\\
+1 & 2551 & 1369 & 0 & ---\\
+2 & 2902 & 1525 & 2 & $3$ in both\\
+3 & 1672 & 1129 & 0 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+No resolution contains five admissible partitions. This proves~\eqref{eq:triple}. The Python and C++ programs build the supports and choose branching pairs independently. Section~\ref{sec:audit} gives reproduction instructions.

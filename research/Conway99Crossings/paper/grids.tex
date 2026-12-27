@@ -1,0 +1,87 @@
+\begingroup
+\linespread{1.01}\selectfont\setlength{\parskip}{5.5pt}
+\unit{Crossings}{What each crossing consumes}\label{sec:grid}
+
+A pair of disjoint edges of $D_p$ specifies two grids $G,H$ meeting only at $p$. This is a \emph{crossing}. Each grid has a square of four points not seeing $p$. The unique neighbor in $H$ of a point of this square of $G$ lies in the square of $H$, since a neighbor seeing $p$ would supply a third common neighbor with $p$. Hence the squares are matched bijectively.
+
+At least two edges of one square map to edges of the other, since there are only two diagonals. If one edge maps to an edge then so does its opposite. At each crossing choose one such opposite pair and its images. The two matched edge pairs yield two different pairs counted by $n$. Indeed each edge extends to a line whose third point sees $p$. The two third points are on different lines through $p$ and are nonadjacent. Uniqueness of the external neighbor rules out other joining edges.
+
+\fig{crossing}{The two copies of $p$ are the same point. Equal letters mark matched vertices. The highlighted rows give four hits. Each orange ring marks the tip of one hit. A grid row or column denotes a triangle.}
+
+\subsection{Counting a side at a specified tip}
+Each occurrence of a line in these two pairs is a \emph{hit}, specifying a grid, a line and a tip. There are $4M$ hits. Given a pair counted by $n$, a witnessing center must see both tips. For each center the grids are determined by that point and a nonadjacent endpoint of the matched edge on either side. Thus the pair can occur at most twice.
+
+Two distinct centers are nonadjacent, since otherwise they have both tips as common neighbors. In a fixed grid on one side the two candidate centers are adjacent, on the transverse line at the tip. Two occurrences therefore use different grids on \emph{each} side. In particular
+\begin{equation}
+ \#\{\text{hits in }G\text{ on }T\text{ at }q\}\le a_T,\qquad
+ \#\{\text{hits on }T\}\le3\min(2,d_T)a_T .
+ \label{eq:tip}
+\end{equation}
+
+\head{A degree-one bonus.} Let $r_p$ count the red lines at $p$. For a hit in $G$ put $t=1$ if $r_p\ne1$. If $r_p=1$, put $t=2$ when the unique red line lies in $G$ and $t=0$ otherwise. Then
+\begin{equation}
+ 4M+\sum_{\text{hits}}[d_T=1]t
+ \ \le\ 2\sum_p\sum_{T\ni p}[d_T>0]a_T .
+ \label{eq:bonus}
+\end{equation}
+Brackets denote indicators. Each pair supplies two units per positive-degree side. Two occurrences use four hits with no bonus. A single occurrence uses two hits with combined bonus at most two, since the unique red line can belong to at most one of the two grids.
+
+\par\endgroup
+\subunit{Projections}{The two rulings of a grid}
+A \emph{ruling} consists of the three rows or the three columns. Give the rows colors $0,1,2$ in $\FF_3$ and each exterior point the color of its unique neighbor in the grid. Each color class has $3+3\cdot10=33$ points.
+
+Each class induces 78 edges. There are three row edges, 30 edges from the row to exterior points, 15 mate edges and 30 matching edges between the three sets of ten exterior neighbors. The matching count follows because the two other grid rows already match within the grid. Each class sends $33\cdot14-2\cdot78=306$ edges to the other two, giving 153 edges between each pair of classes.
+
+Let $b_{ij}$ count lines disjoint from the grid with two points of color $i$ and one of color $j$. A line meeting the grid in one point is monochromatic. A line in the grid has equal or all distinct colors. Thus $b_{ij}+b_{ik}=3a_i$ for distinct $i,j,k$. Indeed a line with exactly two joining edges to row $i$ must be disjoint from the grid. A line through a point of another row already projects there, and another grid row has three joining edges to $i$.
+
+Write $L$ for the number of lines with three distinct colors. Counting edges by their unique containing lines gives $153=L+2(b_{ij}+b_{ji})$ for each pair $i,j$. The three sums are equal, so putting $S_R=\sum_{i\in R}a_i$ for the ruling $R$ yields
+\begin{equation}
+ b_{ij}+b_{ji}=S_R,\qquad b_{ij}+b_{ik}=3a_i,\qquad
+ a_i\le2(a_j+a_k).
+ \label{eq:rows}
+\end{equation}
+Two zero counts force all three to vanish. In this case the coloring sums to zero on every line. We call such a ruling a \emph{zero ruling}.
+
+\subsection{Two bounds in each direction}
+Let $c_i$ be the number of crossings of $G$ centered in row $i$ whose hit lines in $G$ are rows $j,k$. Every such crossing supplies a line counted by $b_{ji}$ and one counted by $b_{ki}$ in the other grid. Each of those lines projects its two matched endpoints onto one row and its tip onto the center. The singleton projection determines the center, which together with an endpoint determines the other grid. Each assignment is therefore injective within its count.
+
+Consequently
+\begin{equation}
+ c_j+c_k\le b_{kj}+b_{jk}=S_R,\qquad
+ 2c_i\le b_{ji}+b_{ki}=2S_R-3a_i .
+ \label{eq:axis}
+\end{equation}
+The left side in the first inequality counts hits on row $i$. The second counts both hits in this direction when the center lies on row $i$. The same bounds hold for columns. We will assign separate nonnegative weights to the two bounds for each line.
+
+\subunit{Ternary colorings}{A line belongs to at most one zero ruling}\label{sec:color}
+Suppose two distinct grids have zero rulings $T,U,V$ and $T,U',V'$. They intersect in $T$. Denote the resulting colorings by $f,f'$, both giving $T$ color zero. The first zero class consists of $T$ and all its exterior neighbors except $U\cup V$, and likewise for the second. Thus 27 points have both colors zero. The four cells with just one zero in the joint color table have size three each.
+
+Let $b=\one_U-\one_V$ and $b'=\one_{U'}-\one_{V'}$. Directly on and off the grid,
+\[
+ Ab=\one_{\{f=1\}}-\one_{\{f=2\}} .
+\]
+The supports of $b,b'$ are disjoint with no edges between them, since points in $U'\cup V'$ already see $T$ in the first grid. By~\eqref{eq:P}, $(Ab)\tr Ab'=0$. In the remaining two-by-two subtable each row and column sums to 30, and the two diagonal entries sum to the same as the other two. The joint table is
+\[
+ \begin{pmatrix}27&3&3\\3&15&15\\3&15&15\end{pmatrix}.
+\]
+The coloring $f-f'$ sums to zero on every line and has class sizes $57,21,21$.
+
+\head{Excluding these sizes.} In any coloring with line sums zero let $L$ count lines with three distinct colors and $u_p$ count these through $p$. For a class $X$ of size $x$ put
+\[
+ \sum_{p\in X}u_p=L,\qquad V_X=\sum_{p\in X}u_p^2,\qquad V=\sum_X V_X .
+\]
+A point in $X$ has $14-2u_p$ neighbors in $X$. Outside $X$ it has $u_p$. Computing $\norm{A\one_X}^2$ directly and by~\eqref{eq:P} gives
+\[
+ 196x-56L+3V_X+V=12x-(14x-2L)+2x^2 .
+\]
+Thus $3V_X+V=58L-2x(99-x)$ and $V=29L-\frac13\sum_X x(99-x)$. Substitution yields $V=29L-1890$, $3V_{57}=29L-2898$ and $3V_{21}=29L-1386$. By $L^2\le xV_X$,
+\[
+ (L-77)(L-126)\le0,\qquad L^2-551L+55062\le0 .
+\]
+The second polynomial is decreasing up to 126 and is still 1512 there. This contradiction proves uniqueness of a zero ruling through a line.\proofend
+
+\head{Consequence.} Each red line has $a_T=0$. It can be parallel to another red line in at most one grid. More generally, if $c_0(G)$ counts red lines in any selected zero rulings in $G$, and $R_*$ is the total number of red lines, then
+\begin{equation}
+ \sum_G c_0(G)\le R_*,\qquad \sum_p r_p=3R_* .
+ \label{eq:ruling}
+\end{equation}

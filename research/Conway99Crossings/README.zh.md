@@ -2,7 +2,9 @@
 
 如果存在强正则图 $\operatorname{srg}(99,14,1,2)$，那么至少有 **1,272 对**互不相交、恰好由两条边相连的三角形。这里按无序对计数。由此可得，图里至少有 **210,558 个诱导六边形**，至多有 **962 个诱导三棱柱**。这些结论不要求图有对称性，也不要求事先存在某个棱柱。99 图是否存在仍未解决。
 
-[下界 1,272 的证明](balance.zh.md) · [三染色引理](colour.zh.md) · [Python 检查程序](cycle.py) · [C++20 独立检查程序](incidence/audit.cpp) · [整数表](cycle/) · [英文主文](README.md)
+[英文论文（PDF）](output/pdf/conway-crossings.pdf) · [论文源文件和页码索引](paper/) · [下界 1,272 的证明](balance.zh.md) · [三染色引理](colour.zh.md) · [Python 检查程序](cycle.py) · [C++20 独立检查程序](incidence/audit.cpp) · [整数表](cycle/) · [英文主文](README.md)
+
+论文第 12–14 页给出十二角点枚举，第 16 页用四位二进制串排除交替变号。第 26 页列出取得最小余量的点和网格各一例，可对照整数表手算。
 
 在本目录用 Python 3.10 或更高版本运行 `python -B cycle.py` 即可复算，只用标准库。程序检查有限不等式，图论推导尚未完整形式化。此前六份结果可以分别用 `python -B verify.py`、`python -B zero.py`、`python -B excess.py`、`python -B incidence.py`、`python -B ruling.py` 和 `python -B patch.py` 复算。
 
@@ -22,7 +24,7 @@
 
 [按线分配超额](excess.zh.md)给出 $n>g+1146$。这条不等式和 $n\ge2079-9g$ 一起把 $n=1242$ 时的网格数限制在 $93\le g\le95$。红线计数证明沿用了局部推导，可以单独检查。
 
-[Cinna Davis 的网格计数](https://github.com/1337isnot1337/conway-99/blob/483b97d5f3799a25b64244ab7a628b11eacfd485/grid_intersections.md)及其后续的[交叉计数](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/proof/)、[红线计数](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/refinement/)和[下界 1,224 的证明](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/crossings/)给出了下面的第一条不等式。第一份整数检查得到第二条，它在网格数较多时更强。
+[Cinna Davis 的网格计数](https://github.com/1337isnot1337/conway-99/blob/483b97d5f3799a25b64244ab7a628b11eacfd485/research/grids-and-triangles/grid_intersections.md)及 [@orda-aska](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/#review-status-attribution-and-prior-resolution-search) 后续的[交叉计数](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/proof/)、[红线计数](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/refinement/)和[下界 1,224 的证明](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/crossings/)给出了下面的第一条不等式。第一份整数检查得到第二条，它在网格数较多时更强。
 
 $$
 n\ge 2079-9g,\qquad n>28g-1421.

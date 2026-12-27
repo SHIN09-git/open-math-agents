@@ -1,0 +1,42 @@
+\thispagestyle{empty}
+\pdfbookmark[1]{Result and proof outline}{intro}
+{\sffamily\small\color{sea}\textbf{ALGEBRAIC GRAPH THEORY}\hfill DECEMBER 2026\par}
+\vspace{4pt}
+{\color{sea}\hrule height 1.2pt}
+\vspace{14pt}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont
+A lower bound for pairs of triangles\\
+in the Conway 99-graph problem\par}
+\vspace{2pt}
+{\color{quiet}\sffamily A computer-assisted research note\par}
+\vspace{9pt}
+
+A strongly regular graph with parameters $(99,14,1,2)$ would have 99 vertices of degree 14. Two adjacent vertices would have one common neighbor and two distinct nonadjacent vertices would have two. The existence question remains open. Here we restrict the number of copies of a particular six-vertex subgraph in any such graph.
+
+\begingroup
+\setlength{\fboxsep}{10pt}
+\colorbox{mist}{\begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
+\textbf{\color{sea}Theorem.}
+In an $\srg(99,14,1,2)$, let $n$ count unordered pairs of disjoint triangles with exactly two edges between them. Then
+\[
+\boxed{n\ge 1272}.
+\]
+Consequently there are at most \textbf{962} induced triangular prisms and at least \textbf{210,558} induced cycles of length six.
+\end{minipage}}\par
+\endgroup
+
+\head{Approach.} We build on the grid method of Cinna Davis~\cite{grid} and the crossing bounds of \texttt{@orda-aska}~\cite{first,red,davis}, which give $n\ge1224$. For $g$ induced $3\times3$ rook graphs, the local deficits give a nonnegative integer $D=2n-4158+18g$. We prove
+\[
+D>18g-1620.
+\]
+The grid count cancels. The remaining step uses $3\mid n$. The argument requires no automorphism or prescribed induced subgraph.
+
+\head{Structure of the proof.} Sections~\ref{sec:geo}--\ref{sec:partners} relate crossings to defects in three matchings at a triangle. Sections~\ref{sec:triple}--\ref{sec:cases} give two local obstructions. One resolves triples on twelve points, and the other encodes six points by binary words. Sections~\ref{sec:weights}--\ref{sec:audit} combine these facts with explicit integer weights. Two programs check the finite inequalities. No earlier numerical bound enters the proof.
+
+\head{The two consequences.} There are $99\cdot84/4=2079$ induced squares, since each nonedge determines one and each square has two diagonals. Complete either pair of opposite sides to triangles. Their third points are distinct because a common one would exceed the common-neighbor count for a diagonal. No third point can see the opposite side, since the intervening edge would then lie in two triangles. This counts a pair contributing to $n$ once, and an induced triangular prism three times. The latter count is $(4158-n)/3$. The induced six-cycle count is $209286+n$ by Reimbayev~\cite{six}, using the formulas for $n_3$ and $n_{12}$.
+
+\vfill
+{\color{rulegray}\hrule}
+{\small\sffamily\color{quiet}%
+\href{\repo}{Proof notes, integer tables and verification programs}\hfill
+\hyperref[sec:run]{Reproduction instructions on p.~\pageref*{sec:run}}}

@@ -1,0 +1,95 @@
+\unit{Local configurations}{Restrictions on seven lines}\label{sec:cases}
+This section lists the remaining local tests used by the certificate. Each row of $(d,a)$ values specifies a multiset, allowing arbitrary relabeling. Only the graph adjacencies forced by the degrees will be used.
+
+\subsection{Three excluded assignments}
+\head{Degrees $0,0,3,3,4,4,4$.} Write $O,Z,T,U$ for the first four labels. The last three labels are joined to every other nonisolated label, so $TU$ is the only nonedge avoiding $OZ$. By~\eqref{eq:sum}, $v_{OZ}=v_{TU}$. Neither pair can have a deficit one. The isolated corner of its array would have entry two in its own vector and at most one in the other.
+
+If $a_O=a_Z=2$, both deficits on $OZ$ must be positive and hence two. All other deficits from $O,Z$ are zero. Relative to $T$, both matchings out of the fiber at $p$ thus take the pairs on $O,Z$ to mate pairs. The three grid pairs also match to mates. A bijection taking five of the six pairs to pairs takes the last pair to a pair too. Therefore the deficit from $U$ against $T$ vanishes. Interchange $T,U$ to contradict the nonedge $TU$.
+
+If $(a_O,a_Z,a_T,a_U)=(0,4,4,4)$ and the last three counts are four, then $e_p=9$ and $D_p^*=0$. The pair $TU$ is oriented, say $U\to T$. Now $T$ sends all its four units to $O,Z$. The single incoming vector at $T$ is impossible by Section~\ref{sec:cycle}.
+
+\head{Degrees $0,0,2,3,3,4,4$.} Exclude the initial counts $2,2,3$, writing $O,Z,A$ for these three labels. The last two labels are joined to all other nonisolated labels, so the two degree-three labels each have just $O,Z,A$ as nonneighbors. Among $O,Z,A$ all deficits are positive. This accounts for the two units at $O,Z$. Neither deficit from $A$ here can be two, since a double with a link requires at least four inactive points. Hence $A$ has one unit left. At each degree-three line the five mate pairs from grids and $O,Z$ force the sixth pair to match to mates as well. Thus $A$ has no place to spend its last unit.
+
+\subsection{A double and two mixed pairs}\label{sec:double}
+Suppose $a_T=4$ and at $p$ a double has both links and two mixed pairs have one each. Then $E_T\ge2$, since zero excess would force the forbidden common double count one. We claim that if $E_T=2$ the two isolated corners for the mixed pairs are mates in the same fiber.
+
+\subunit{Local configurations}{The mate-pair obstruction}
+Write $D_1,D_2$ for the images of the double in the other two fibers. The matching between those fibers takes $D_1$ entirely off $D_2$ by the linked inactive pair argument. With four inactive points per fiber it therefore exchanges the two points of each $D_i$ with the other two inactive points in the opposite fiber.
+
+If these other two are separate in both fibers, $D_1,D_2$ each lose one link and none of the four mixed pairs there can link across. Just two mixed pairs link back to the fiber at $p$, so $E_T\ge4$. If the other two are mates in both fibers, no mixed pairs over $p$ can link. Thus for $E_T=2$ they are mates in exactly one fiber, and both mixed pairs over $p$ link to the other fiber. The isolated corners are the inactive images in the fiber to which neither pair links. This proves the claim.
+
+\subsection{Two configurations with at least four units}
+For either row in the following table, $\Delta_p\ge4$.
+\begin{center}
+\small
+\begin{tabular}{@{}c@{\qquad}ccccccc@{}}
+\toprule
+ & $O$ & $Z$ & $A$ & $B$ & $C$ & $P$ & $Q$\\
+\midrule
+I & $(0,2)$ & $(0,2)$ & $(2,4)$ & $(2,4)$ & $(2,8)$ & $(4,4)$ & $(4,4)$\\
+II & $(1,2)$ & $(1,2)$ & $(2,4)$ & $(2,4)$ & $(2,8)$ & $(4,4)$ & $(6,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In I the degree-four labels meet every other nonisolated label. In II the red line uses the only grid incidences of $O,Z$, leaving $P$ joined to $Q,A,B,C$. In each row the first five labels are pairwise nonadjacent, $D_p^*=0$ and every charge vanishes. Each nonedge at $C,P,Q$ points out of that label by its full inactive count.
+
+The pair $OZ$ has deficits $(1,1)$. Each of $O,Z$ has one unit left to spend on a mixed pair with $A$ or $B$. If they choose different labels, $A,B$ each have a mixed pair. For $d=2$ and $a=4$ this precludes zero excess, since four mixed pairs and an active pair cannot fit in four slots. Hence $\Delta_p\ge4$.
+
+If both choose $A$, the remaining pair is $A\to B$. The claim of Section~\ref{sec:double} applies to $A$, giving $E_A\ge2$. Were $\Delta_p<4$, we would have $E_A=2$ and $E_O=E_Z=0$. Thus $x_{AO},x_{AZ}$ are mates with a common base point. The two small-line exchanges at $O,Z$ also make them both adjacent to $x_{OZ}$. The edge would have two common neighbors, a contradiction.
+
+\subunit{Local configurations}{Five configurations with at least six units}
+In each row below $\Delta_p\ge6$. The letters used to name the seven labels are listed in the same order as the entries.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}clccccccc@{}}
+\toprule
+ & Labels & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+A & $O,T_0,T_1,T_2,P_0,P_1,P_2$ & $(0,0)$ & $(2,4)$ & $(2,4)$ & $(2,4)$ & $(4,4)$ & $(4,4)$ & $(4,4)$\\
+B & $O,T,A,B,C,P,Q$ & $(0,0)$ & $(1,4)$ & $(2,4)$ & $(2,4)$ & $(3,6)$ & $(4,4)$ & $(4,4)$\\
+C & $O,Z,A,B,C,P,Q$ & $(0,0)$ & $(0,4)$ & $(2,4)$ & $(2,4)$ & $(2,8)$ & $(4,4)$ & $(4,4)$\\
+D & $O,T,A,B,P,Q,R$ & $(0,0)$ & $(1,4)$ & $(2,4)$ & $(3,4)$ & $(4,4)$ & $(4,4)$ & $(4,4)$\\
+E & $O,Z,A,B,C,D,P$ & $(0,0)$ & $(0,4)$ & $(2,4)$ & $(2,4)$ & $(3,6)$ & $(3,6)$ & $(4,4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{The common reduction.} In every row $D_p^*=0$ by~\eqref{eq:D}. All nonedges at $O$ point into it. The last three labels in every row have $a=12-2d$ and send two units on every nonedge. Labels 2, 3 and 4 form a triangle of nonedges, as verified below. Each has two units to distribute on that triangle. The three pairs are therefore either all mixed or a directed triangle.
+
+In the mixed case each of the three lines has a double with both links facing $O$ and two mixed pairs with one link each. Thus all three have $E\ge2$. Only row D has a positive charge, namely two at $B$. In that row equality $E=2$ on all three would make the three isolated corners pairwise adjacent by Section~\ref{sec:double}. Each of the three edges would already have a common neighbor at its fiber base point. Therefore the excesses sum to at least eight in row D. This proves the bound for all mixed cases.
+
+It remains to rule out the directed triangle. At each of its three labels the outgoing vectors cancel, as do the incoming ones.
+
+\head{Row A.} After removing $O$, the nonedge degrees are $3,3,3,1,1,1$. The first three use every internal pair and a matching to the last three, say $T_iP_i$. Label cyclically so $T_i\to T_{i+1}$. Cancellation at $T_0,T_1,P_1$ gives
+\[
+ v_{OT_0}=-v_{T_0T_1}=v_{T_1P_1}=-v_{P_1O},
+\]
+contradicting Section~\ref{sec:bits}.
+
+\head{Row D.} The nonedge degrees after removing $O$ are $4,3,2,1,1,1$. Again all three pairs within $T,A,B$ are forced, since the last three labels have just three incidences available. At $B$ there is a single incoming arrow and two outgoing arrows. The single incoming vector cannot sum to zero.
+
+\subunit{Local configurations}{The directed triangles in rows B, C and E}
+\head{Row B with a degree-four grid neighbor of $T$.} Suppose $TQ$ is the one grid edge at $T$. Besides the pairs at $O$, the nonedges are, up to interchanging $A,B$,
+\[
+ TA,\ TB,\ AB,\ TP,\ AQ,\ TC,\ BC .
+\]
+Indeed removing the nonedges at $O,T$ leaves nonedge degrees $2,2,1,0,1$ on $A,B,C,P,Q$, a path with $A,B$ internal and one isolated label. If $L$ is the predecessor of $A$ in the directed triangle, cancellation at $L,A,Q$ gives
+\[
+ v_{OL}=-v_{LA}=v_{AQ}=-v_{QO}.
+\]
+This is impossible by Section~\ref{sec:bits}, for either predecessor.
+
+\head{Row B in the other case.} The two nonneighbors of each of $P,Q$ are $O,T$. Both $A,B$ must miss the other three labels among $T,A,B,C$, so $TC$ is a grid edge. Name the triangle so $T\to A\to B\to T$. Cancellation gives
+\[
+ v_{OT}=-v_{TA}=v_{CA},\qquad v_{OA}=-v_{AB}=v_{CB}.
+\]
+At $A$, the pair $v_{OA},v_{AB}$ are opposites, so $v_{CA}$ is orthogonal to $v_{OA}=v_{CB}$. At $C$ we have $v_{CA}+v_{CB}=-v_{CO}$. The squared norms of the two sides are 56 and 28, a contradiction.
+
+\head{Row C.} The isolates are $O,Z$. Each of $P,Q$ is joined to all other nonisolated labels, and $A,B,C$ are pairwise nonadjacent. With $Z\to A\to B\to Z$, the same cancellations give
+\[
+ v_{OZ}=-v_{ZA}=v_{CA},\qquad v_{OA}=-v_{AB}=v_{CB}.
+\]
+Again $v_{CA}\perp v_{CB}$. Also $v_{CA}\perp v_{CZ}$, since the inner product is nonpositive at $C$ and nonnegative by $v_{CA}=-v_{ZA}$ at $Z$. Taking the inner product with $v_{CA}$ in the zero sum at $C$ gives $\langle v_{CA},v_{CO}\rangle=-28$. Hence $v_{CO}=-v_{CA}$, yielding the forbidden alternating cycle $O,Z,A,C$.
+
+\head{Row E.} Here $P$ is joined to $A,B,C,D$. Those four induce a path with $C,D$ internal. Name its ends so the missing pairs are $AB,AC,BD$, and interchange the ends and internal labels together if needed to put $Z\to A$. The cancellations at $Z,A$ give $v_{CA}=-v_{ZA}$. As in row C, $v_{CA}\perp v_{CZ}$. But the only nonzero vectors at $C$ are $v_{CA},v_{CZ},v_{CO}$. They have equal positive norms and sum to zero, excluding orthogonality.\proofend

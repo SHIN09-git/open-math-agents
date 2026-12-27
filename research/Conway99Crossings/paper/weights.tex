@@ -1,0 +1,163 @@
+\unit{The integer certificate}{Combining the local bounds}\label{sec:weights}
+A line has one of eight labels $s$, determined by $(d,a)$. Its interval $[\ell_s,c_s]$ bounds $a$. The last row gives a nonnegative weight $U_s$.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+$s$&0&1&2&3&4&5&6&7\\ \midrule
+$d$&0&1&2&3&4&1&6&2\\
+$\ell_s$&0&2&0&0&0&0&0&5\\
+$c_s$&12&10&4&6&4&0&0&8\\
+$U_s$&0&204511&243729&243729&243729&0&0&20974\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the signed matrix $F$, indexed by labels $1,\ldots,7$ in that order, and constants
+\begingroup\small
+\[
+ F=\begin{pmatrix}
+ 0&0&0&39218&0&160402&0\\
+ 0&-25866&0&0&0&170200&0\\
+ 0&0&0&0&0&211319&0\\
+ 0&0&0&0&30107&104855&-15054\\
+ 0&0&0&0&0&0&0\\
+ 0&0&0&0&0&0&0\\
+ -142452&66379&59642&106138&-33190&233234&-33190
+ \end{pmatrix},
+\]
+\endgroup
+\begin{equation}
+ \begin{aligned}
+ \alpha&=6600000,& \beta&=-54000000,& B&=89887,\\
+ \eta&=850206,& \tau&=408299,& \mu&=275571.
+ \end{aligned}
+ \label{eq:coeff}
+\end{equation}
+
+\subsection{The correction at a point}
+Use the largest applicable entry $J_p$ in the following list, including zero. Discard the three impossible assignments of Section~\ref{sec:cases} and enforce~\eqref{eq:triple} for every qualifying triple.
+\begin{center}
+\small
+\begin{tabular}{@{}rp{.79\linewidth}@{}}
+\toprule
+Amount & Condition\\ \midrule
+$2\tau$ & The partner test fails, or $D_p^*>0$ and the positive-charge labels form a clique.\\
+$4\tau$ & $D_p^*>0$ with just one positive-charge line, which is special, or one of the two four-unit rows occurs.\\
+$6\tau$ & One of the five six-unit rows occurs.\\
+$359538$ & A triple of pairwise nonadjacent small lines has at least two positive degrees.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put
+\begin{equation}
+ L_p=\max\left\{\tau\sum_{T\ni p} C_T+J_p,\ 2\tau D_p^*\right\}.
+ \label{eq:L}
+\end{equation}
+The first three amounts are bounded by $\tau\Delta_p$. The last amount is at most both $2\tau$ and $4B$. If $\Delta_p<2$, use~\eqref{eq:spare} to reserve $2B$ for each of two unused positive-degree sides at tip $p$. Otherwise no reservation is needed.
+
+\subunit{The integer certificate}{A point inequality and four cell parameters}
+Let $S$ be the sum reserved over all points. Select at most one triple per point and reserve only if its amount is used. By~\eqref{eq:E} and~\eqref{eq:L},
+\begin{equation}
+ \sum_p L_p\le6\tau D+S .
+ \label{eq:Ltotal}
+\end{equation}
+Indeed both arguments of the maximum at each point are bounded by $\tau\sum_{T\ni p} E_T$ plus its reservation.
+
+A grid through $p$ corresponds to an edge $ij$ of $D_p$. Its cell at $p$ has four parameters. The first two are the labels $s_i,s_j$ of its lines there, sorted into nondecreasing order. The others are
+\[
+ k=e_p+1-d_i-d_j,\qquad r=\min(2,r_p).
+\]
+The number $k$ counts the edges disjoint from $ij$, hence the crossings of the given grid centered at $p$. The truncated red count $r$ suffices to determine $t$ in~\eqref{eq:bonus}, since the grid contains the unique red line at $p$ precisely when $r=1$ and one of the two labels is 6. Let $W(G,p)$ be the signed integer in the cell table for this quadruple.
+
+Define
+\begin{equation}
+ \theta_p(T)=2B[d_T>0]+\min(2,d_T)U_{s(T)}
+       +\sum_{V\sim_{D_p}T} F_{s(T),s(V)} .
+ \label{eq:theta}
+\end{equation}
+Label zero has no grid neighbors, so no entry of $F$ involving it is needed. Write
+\[
+ K_p=4Bm_p+\sum_{G\ni p}W(G,p)-\sum_{T\ni p}\theta_p(T)a_T-3\mu r_p .
+\]
+The finite \textbf{point inequality} is
+\begin{equation}
+ K_p+\eta D_p^*+L_p>\alpha e_p+\beta .
+ \label{eq:point}
+\end{equation}
+
+\head{Why a second inequality is needed.} The terms $4Bm_p$ count crossings with a uniform weight. The first two parts of $\theta_p$ pay for these crossings and for individual hits. The last part passes the signed weight $F$ between the description at a point and the description inside a grid. To bound the cell weights $W$ we use capacities attached to tips and to rows and columns. The resulting grid inequality will give
+\[
+ \sum_p K_p\le-S .
+\]
+This is exactly the amount needed to cancel the reservations in~\eqref{eq:Ltotal}.
+
+\subunit{The integer certificate}{The grid inequality}
+Fix a grid $G$. For each of its six lines $T$ and each tip $q\in T$, the tables give a nonnegative integer $\lambda_{T,q}$. They also give two nonnegative integers $\rho_T,\xi_T$ per line. We suppress $G$ in these indices. Let $T^\perp(q)$ be the transverse line at $q$. For $T$ in ruling $R$ set
+\begin{equation}
+ h_T^G=\sum_{q\in T}
+ \left(\lambda_{T,q}-F_{s(T),s(T^\perp(q))}\right)
+ +\sum_{V\in R}(\rho_V+2\xi_V)-3\xi_T .
+ \label{eq:h}
+\end{equation}
+A ruling with at least two labels of cap zero is forced to be a zero ruling by~\eqref{eq:rows}. Reject the grid if its third lower bound is positive. Let $c_0(G)$ count red lines in these forced rulings. Put
+\[
+ H_T^G=
+ \begin{cases}
+ 0 & \text{if the ruling of }T\text{ is forced to zero},\\
+ \max\{\ell_{s(T)}h_T^G,c_{s(T)}h_T^G\}&\text{otherwise}.
+ \end{cases}
+\]
+In every case $H_T^G\ge a_T h_T^G$.
+
+For a crossing centered at $p$ hitting lines $T_j,T_k$ of a ruling, let $T_i$ be its line through $p$. Write $q_V$ for the tip on a hit line $V$, namely its intersection with the other ruling's line through $p$. Charge this direction the cost
+\begin{equation}
+ C(G,p,R)=2\xi_{T_i}+
+ \sum_{V\in\{T_j,T_k\}}
+ \big(U_{s(V)}+B[d_V=1]t+\lambda_{V,q_V}+\rho_V\big).
+ \label{eq:cost}
+\end{equation}
+Here $t$ depends on the cell type. If $k(G,p)>0$, a direction hitting a zero-cap line is impossible by~\eqref{eq:tip}. For brevity $k(G,p)$ is the cell parameter counting crossings, independent of the indices of the lines.
+
+The finite \textbf{grid inequality} is
+\begin{equation}
+ \sum_{p\in G} W(G,p)+\sum_{T\subset G} H_T^G-9\mu c_0(G)
+ \ \le\ \sum_{\text{crossings of }G} C(G,p,R) .
+ \label{eq:grid}
+\end{equation}
+For a fixed grid template the programs sum, over its nine cells, the minimum of $k(G,p)C(G,p,R)-W(G,p)$ over possible types and directions. This is a lower bound even when the crossings in one cell use different directions. Subtract $\sum_T H_T^G$ and add $9\mu c_0(G)$ to get the tested margin. Ignoring dependencies between cells only lowers this margin.
+
+\subunit{The integer certificate}{Summing the inequalities}
+First replace $H_T^G$ on the left of~\eqref{eq:grid} by $a_T h_T^G$. The tip terms on the right total at most $\sum_{T,q} a_T\lambda_{T,q}$ by~\eqref{eq:tip}. In a ruling $R$ the projection terms on the right total
+\[
+ \begin{aligned}
+ \sum_{i\in R}\big(\rho_i(c_j+c_k)+2\xi_i c_i\big)
+ &\le\sum_{i\in R}\big(\rho_i S_R+\xi_i(2S_R-3a_i)\big)\\
+ &=\sum_{i\in R} a_i\left(\sum_{t\in R}(\rho_t+2\xi_t)-3\xi_i\right)
+ \end{aligned}
+\]
+by~\eqref{eq:axis}, using line indices within $R$. These two upper bounds cancel the corresponding parts of~\eqref{eq:h}. Each occurrence of $F$ at a grid tip corresponds to one ordered adjacent pair in $D_p$ at that tip. Summing over grids therefore gives
+\begin{equation}
+ \begin{aligned}
+ &\sum_p\left(\sum_{G\ni p}W(G,p)
+ -\sum_{T\ni p}a_T\sum_{V\sim_{D_p}T}F_{s(T),s(V)}\right)\\
+ &\hspace{20pt}\le9\mu\sum_G c_0(G)+
+       \sum_{\text{hits}}\left(U_{s(T)}+B[d_T=1]t\right).
+ \end{aligned}
+ \label{eq:gridtotal}
+\end{equation}
+By~\eqref{eq:tip}, the $U$ terms cost at most $\sum_p\sum_{T\ni p}\min(2,d_T)a_TU_{s(T)}$. Add $4BM$ on both sides. For the remaining hit terms use~\eqref{eq:bonus} multiplied by $B$. Each unused positive-degree side has two unused units in that inequality, so the bound is
+\[
+ 4BM+B\sum_{\text{hits}}[d_T=1]t
+ \le 2B\sum_p\sum_{T\ni p}[d_T>0]a_T-S .
+\]
+Using~\eqref{eq:theta} and~\eqref{eq:ruling} now gives
+\[
+ \sum_p K_p\le9\mu\left(\sum_G c_0(G)-R_*\right)-S\le-S .
+\]
+
+\head{Conclusion.} Sum~\eqref{eq:point}, use~\eqref{eq:Ltotal}, and put $Q=\eta+6\tau=3300000$. With the coefficients in~\eqref{eq:coeff},
+\[
+ Q(18g-1620)=9g\alpha+99\beta
+ <\sum_p(K_p+\eta D_p^*+L_p)\le QD .
+\]
+By~\eqref{eq:D}, $2n-4158+18g>18g-1620$. Thus $n>1269$. Divisibility in~\eqref{eq:inactive} proves $n\ge1272$, subject only to the finite checks below.\proofend

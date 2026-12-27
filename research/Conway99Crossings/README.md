@@ -8,7 +8,7 @@ $$
 
 This implies at least **210,558 induced hexagons** and at most **962 induced triangular prisms**. It does not decide existence of the graph. No symmetry or prescribed subgraph is assumed.
 
-[中文说明](README.zh.md) · [Proof of 1,272](balance.md) · [Colouring lemma](colour.md) · [Python verifier](cycle.py) · [Independent C++20 check](incidence/audit.cpp) · [Integer tables](cycle/)
+[中文说明](README.zh.md) · [Paper (PDF)](output/pdf/conway-crossings.pdf) · [Source and page guide](paper/) · [Proof of 1,272](balance.md) · [Colouring lemma](colour.md) · [Python verifier](cycle.py) · [Independent C++20 check](incidence/audit.cpp) · [Integer tables](cycle/)
 
 Read §1–3 below, the local reductions in [the excess argument](excess.md) and the [ruling argument](ruling.md) including its [colouring lemma](colour.md), then [the patch and projection bounds](patch.md), [the nineteen-point configuration](triple.md), [alternating patch vectors](cycle.md) with the [four-bit obstruction](alternation.md), [the twelve-corner restriction](resolution.md), [mate matchings](neighbors.md) and [the final sum](balance.md). Run `python -B cycle.py` here with Python 3.10 or later. No external packages or network access are needed. The program checks finite inequalities. The graph reductions are mathematical arguments.
 
@@ -16,7 +16,7 @@ The earlier certificates can be run separately. Use `python -B verify.py` for §
 
 ## Context
 
-We use the grid and crossing method of [Cinna Davis](https://github.com/1337isnot1337/conway-99/blob/483b97d5f3799a25b64244ab7a628b11eacfd485/grid_intersections.md) and the subsequent notes [on the first crossing count](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/proof/), [red lines](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/refinement/) and [the lower bound 1,224](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/crossings/). These sources give the main definitions and several of the reductions in Sections 1–3. We give details so the finite verification can be read on its own.
+We use the grid and crossing method of [Cinna Davis](https://github.com/1337isnot1337/conway-99/blob/483b97d5f3799a25b64244ab7a628b11eacfd485/research/grids-and-triangles/grid_intersections.md) and the subsequent notes by [@orda-aska](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/#review-status-attribution-and-prior-resolution-search) [on the first crossing count](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/proof/), [red lines](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/refinement/) and [the lower bound 1,224](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/crossings/). These sources give the main definitions and several of the reductions in Sections 1–3. We give details so the finite verification can be read on its own.
 
 Two changes matter here. A three-common-neighbor obstruction removes the exceptional loss for a pair of low-degree lines. Also, at each of the three tips of a line in a grid, the number of usable crossings has its own upper bound. We combine these bounds with weights that depend on the degree of the transverse line. Linear programming helped find the weights. Only integer inequalities enter the proof.
 

@@ -1,0 +1,82 @@
+\unit{Local geometry}{Lines, grids and deficits}\label{sec:geo}
+
+Call a vertex a \emph{point} and a triangle a \emph{line}. Write $A$ for the adjacency matrix and $J$ for the all-ones matrix. The common-neighbor conditions give
+\begin{equation}
+ A^2+A=12I+2J,\qquad
+ P=3I-A+J/9,\qquad
+ AP=-4P,\quad P^2=7P,\quad P\one=0 .
+ \label{eq:P}
+\end{equation}
+At each point $p$ the neighborhood induces seven disjoint edges, so seven lines pass through $p$. A point outside a line sees at most one point of it, by uniqueness of the triangle on an edge. We use \emph{sees} to mean \emph{is adjacent to}.
+
+\subsection{The seven-vertex graph}
+A \emph{grid} is an induced $3\times3$ rook graph. Its nine points are adjacent exactly along the three rows and the three columns. Every exterior point sees exactly one grid point. Indeed any two grid points already have their full number of common neighbors inside, and $9(14-4)=90$ edges go to the 90 exterior points.
+
+Two nonadjacent grid points determine the grid. Their two common neighbors complete a square, whose sides uniquely extend to four lines. The third points on opposite sides are adjacent in the grid and have a unique common neighbor. This gives the last point. Distinct grids thus intersect in a line, a point or the empty set.
+
+Let $D_p$ have the seven lines at $p$ as vertices. Join two if they belong to a common grid, necessarily unique. The degree $d_T$ of $T$ counts the grids containing $T$, independently of $p\in T$. Let $e_p$ count the edges of $D_p$ and $m_p$ the unordered pairs of disjoint edges. Then
+\begin{equation}
+ \sum_p e_p=9g,\qquad
+ m_p=\binom{e_p}{2}-\sum_{T\ni p}\binom{d_T}{2},\qquad M=\sum_p m_p .
+ \label{eq:graph}
+\end{equation}
+
+\subsection{The three matchings}
+For a fixed line $T$, its three points have disjoint sets of twelve neighbors off $T$. Each such \emph{fiber} has six adjacent \emph{mate pairs}. Between any two fibers is a perfect matching. A vertex in one fiber and the base point of the other already have a common neighbor on $T$, so exactly one further common neighbor belongs to the other fiber.
+
+A grid on $T$ uses a mate pair in each fiber and the three matchings on these pairs form two triangles. Distinct grids use disjoint pairs. After five grids the three remaining pairs match to each other. The matchings give two triangles, hence a sixth grid, or a six-cycle whose opposite vertices are mates. The latter gives $K_{3,3}$, violating the bound of two common neighbors. Thus
+\[
+ d_T\in\{0,1,2,3,4,6\}.
+\]
+We call a line of degree six \emph{red}.
+
+\subunit{Local geometry}{Activity and the four corners}
+A vertex in a fiber is \emph{active} if it is in a triangle across the three fibers. The matchings preserve activity. Write $a_T$ for the number of inactive vertices in each fiber. We have $a_T\le12-2d_T$. Also $a_T\ne1$, since three remaining singletons would form an active triangle.
+
+The two edges joining a pair counted by $n$ form a matching. Call the point missed on each line its \emph{tip}. For any specified $T$ and tip $u\in T$ exactly $a_T$ pairs occur. Match the fibers at the other two points of $T$. Each matched edge completes uniquely to a second line disjoint from $T$. Its third point sees $u$ exactly for the active matches. Hence
+\begin{equation}
+ 2n=3\sum_T a_T=\sum_p\sum_{T\ni p}a_T,\qquad 3\mid n .
+ \label{eq:inactive}
+\end{equation}
+
+At $p$ label the lines $T_1,\ldots,T_7$. For $T_i=\{p,u_0,u_1\}$ and $T_j=\{p,w_0,w_1\}$, let $x_{st}$ be the common neighbor of $u_s,w_t$ other than $p$. These four \emph{corners} form the array $X_{ij}$. The 21 arrays partition the 84 nonneighbors of $p$, each of which sees exactly two points of $N(p)$, on different lines.
+
+Define the directed deficit $\delta_i(j)$ to be the number of $w_t$ inactive relative to $T_i$. The edge $x_{0t}x_{1t}$ witnesses activity of $w_t$. Likewise $x_{s0}x_{s1}$ witnesses activity of $u_s$ relative to $T_j$. Thus $\delta_i(j)$ counts missing vertical sides and $\delta_j(i)$ missing horizontal sides. In particular
+\[
+ \sum_{j\ne i}\delta_i(j)=a_{T_i},\qquad
+ 2-\delta_j(i)=\#\{\text{matchings taking the pair on }T_j\text{ to mates}\}.
+\]
+In the second identity the matchings start in the fiber at $p$ relative to $T_i$. We suppress the argument of a deficit when its pair is clear.
+
+\fig{arrays}{Four corner arrays. Rows correspond to $u_s$, columns to $w_t$. The numbers give $(\delta_i,\delta_j)$. Hollow circles are isolated inside the array. The case with no side edges is omitted.}
+
+A diagonal between corners precludes every side edge. For instance if $x_{00}$ sees $x_{11}$ and $x_{01}$ then $x_{00}$ and $w_1$ have three common neighbors $w_0,x_{11},x_{01}$. Symmetry covers the other incidences. Four sides therefore give a grid. We next rule out exactly three.
+
+\subunit{Local geometry}{A missing edge and a patch identity}
+The \emph{patch} on $i,j$ consists of $T_i,T_j$ and $X_{ij}$. Write $h_{ij}$ for its indicator and $v_{ij}=Ph_{ij}$. For a grid $v_{ij}=0$ by the interior and exterior degrees. Conversely zero requires all four corners to have degree two in the array, hence four sides.
+
+\head{Missing-edge obstruction \cite{first}.} Three sides would give 17 patch edges. Then $v=v_{ij}$ is integral, $\sum_x v(x)=0$, and
+\[
+ \norm{v}^2=7 h_{ij}\tr P h_{ij}=7(27+9-34)=14 .
+\]
+Each sign has total mass at most seven. The equation $Av=-4v$ rules out entries of absolute value two or more. There are seven of each sign. Each negative position sees at least four positive positions. Counting common neighbors of positive pairs at negative positions already gives $7\binom42=2\binom72$, the full capacity. But the endpoints of the missing side are positive with a zero-valued common neighbor on an initial line.
+
+Give a grid edge excess $\eps_{ij}=0$. On each nonedge set $\eps_{ij}=\delta_i+\delta_j-2\ge0$. Write $a_i=a_{T_i}$. The local and total excesses satisfy
+\begin{equation}
+ D_p^*=\sum_{i<j}\eps_{ij}=\sum_i a_i-2(21-e_p),\qquad
+ D=\sum_pD_p^*=2n-4158+18g .
+ \label{eq:D}
+\end{equation}
+
+\head{Patch identity.} Each point of $T_i$ occurs in six incident patches, and each exterior neighbor of $T_i$ occurs once. Hence $\sum_{j\ne i} h_{ij}=(A+4I)\one_{T_i}$. Apply~\eqref{eq:P} and sum over labels to obtain
+\begin{equation}
+ \sum_{j\ne i}v_{ij}=0,\qquad
+ \sum_{i<j}v_{ij}=0,\qquad
+ v_{ij}=\sum_{\{k,l\}\cap\{i,j\}=\varnothing}v_{kl}.
+ \label{eq:sum}
+\end{equation}
+The last sum is over unordered pairs. It excludes degree list $(0,0,4,4,4,4,4)$ as in~\cite{grid,red}, since the pair of isolates would have zero vector.
+
+Call a nonedge $ij$ \emph{restricted} if $10-e_p+d_i+d_j\le1$, so at most one nonedge avoids both labels. Neither directed deficit can be one. Otherwise the array has one side or two meeting sides, giving an isolated corner $x$. Its entry in $v_{ij}$ is two, whereas $x$ is outside every patch on the right of~\eqref{eq:sum} and can contribute at most one there.
+
+\head{A linked inactive pair.} If $\delta_i=2$ and $\delta_j\le1$, then $a_i\ge4$. Two inactive mates $x,x'$ match to mates $y,y'$ in another fiber. Their two image sets in the last fiber are disjoint. An aligned coincidence gives activity. A crossed coincidence $z$ adjacent to $x',y$ gives three common neighbors $x,y',z$ of $x',y$. Thus the last fiber has four inactive points. In particular $a_j<4$ on a nonedge forces $\delta_i\ge1$, and $a_j=0$ forces $\delta_i=2$.

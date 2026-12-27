@@ -1,0 +1,101 @@
+\unit{Line excess}{Missing links and line charges}\label{sec:line}
+
+For each line $T$ let $E_T$ be the sum of $\eps_{TV}$ over all three points $p\in T$ and all other lines $V$ at those points. Every excess is counted on two lines. Thus
+\begin{equation}
+ \sum_T E_T=2D,\quad \sum_p\sum_{T\ni p} E_T=6D,\quad
+ \sum_{T\ni p} E_T\ge2D_p^* .
+ \label{eq:E}
+\end{equation}
+Remove the mate pairs in the $d_T$ grids from the three fibers. Each fiber has $r=6-d_T$ remaining pairs, $a=a_T$ inactive vertices and $h=2r-a$ active ones. A pair with two, one or no inactive members is called \emph{double}, \emph{mixed} or \emph{active}, respectively. Write their counts in fiber $i$ as $b_i,m_i,z_i$.
+
+A \emph{link} is a matching taking a remaining mate pair to a mate pair. It joins pairs of the same class. A pair on $V$ has $\delta_T$ inactive members and $2-\delta_V=\delta_T-\eps_{TV}$ links by the corner rule. Thus double, mixed and active pairs have allowances two, one and zero for incident links. If there are $f$ links in total then
+\begin{equation}
+ E_T=3a-2f .
+ \label{eq:links}
+\end{equation}
+
+\head{When $E_T=0$.} Every double pair has both links. Hence $b_i=b$ is constant and $b\ne1$, since three unique double pairs would yield another grid or $K_{3,3}$. The counts $m=a-2b$, $z=r-b-m$ are constant as well. The $3m$ mixed pairs each have one link, so $m$ is even. If $m>0$ then $z>0$. Otherwise each active triangle would have three mixed pairs linked in pairs among themselves, which is impossible. Here a link of a mixed pair must take its active vertex to the same active triangle. When $m=0$, $z=1$ gives another grid. Hence $h=m+2z$ cannot be two.
+
+\head{When $E_T=1$.} Missing link incidences at doubles number $2\sum b_i$ minus twice the number of double links. This even count is zero. Again $b,m,z$ are constant. Now $m$ is odd and cannot be one, since the three remaining inactive singletons after removing doubles would form an active triangle. Each active triangle accounts for at most one mixed link, so $1=E_T\ge3m-2h$ with $m\ge3$. This excludes $h=1,3$.
+
+\head{The line charge.} By parity in~\eqref{eq:links}, $E_T-C_T$ is nonnegative and even for
+\begin{equation}
+ C_T=
+ \begin{cases}
+ 3&h=1,3,\\
+ 2&h=2,\\
+ 1&h\ge5\text{ odd},\\
+ 0&\text{otherwise}.
+ \end{cases}
+ \label{eq:C}
+\end{equation}
+
+\subunit{Line excess}{Two active triangles and a special line}
+Suppose $h=2$. A fiber has the two active vertices in different pairs (type X) or together (type Y). The counts are
+\[
+\begin{array}{c|ccc}
+ \text{Type}& b_i&m_i&z_i\\ \hline
+ \mathrm X&r-2&2&0\\
+ \mathrm Y&r-1&0&1
+\end{array}
+\]
+There is at most one Y. Two would link active pairs outside grids, contradicting their zero link allowance. At Y at least one double incidence is lost to each other fiber because it has one fewer double. Thus $D_p^*\ge2$ at its base point. If $D_p^*=0$, the fiber at $p$ is X and both mixed pairs there face deficit one.
+
+Call a line with $(d_T,a_T)=(3,4)$ \emph{special}. When $E_T=C_T=2$, there is exactly one Y. Indeed three X fibers have six mixed pairs with at most two links in total, one per active triangle. This exhausts both missing incidences, leaving the unique double in each fiber with both links. The result would be a grid or $K_{3,3}$.
+
+Both losses therefore occur at Y. The mixed pairs in the two X fibers link to one another. The single double in each X links to the other X and to a double in Y. These last two doubles must differ to avoid closing three pairs into a grid or $K_{3,3}$. Consequently the three nonedges at each fiber give the following ordered deficits, with $T$ first.
+\begin{equation}
+ \begin{array}{c|ccc}
+ \mathrm X&(1,1)&(1,1)&(2,0)\\
+ \mathrm Y&(2,1)&(2,1)&(0,2)
+ \end{array}
+ \label{eq:XY}
+\end{equation}
+Exactly two opposite deficits equal one in either case.
+
+\subsection{Two local lower bounds}
+Put $\Delta_p=\sum_{T\ni p}(E_T-C_T)$. Suppose $D_p^*>0$. Some nonedge has positive excess, so both of its lines have positive $E$.
+
+\head{A clique.} If the lines with $C_T>0$ at $p$ form a clique in $D_p$, including the empty or one-point cases, at least one endpoint of that nonedge has $C_T=0$. By parity this gives $\Delta_p\ge2$.
+
+\head{A single special line.} If the only line with positive charge is special then $\Delta_p\ge4$. If its $E_T\ge4$, it contributes at least two and some other line contributes at least two. Otherwise use~\eqref{eq:XY}. At X a positive-excess pair avoids the special line. At Y two different zero-charge lines meet it with positive excess. In either case two zero-charge lines have $E\ge2$.
+
+\unit{Local tests}{Finding the required partners}\label{sec:partners}
+Call a line \emph{small} when $a_T=2$ and $d_T\le3$. It has $C_T=0$. When $E_T=0$ it has exactly two mixed pairs per fiber, since $b=1$ is impossible. Each mixed pair faces deficit one on the other line.
+
+\subsection{An exchange on a small line}
+Suppose $U,V$ are the two mixed partners of such a line $T$ over $p$. In each of the three fibers there are two mixed pairs with one link each. Thus there is one mixed link between each pair of fibers. In particular the two mixed pairs over $p$ link to different fibers.
+
+For a pair with deficits $(1,1)$, write $x_{TU}$ for the isolated corner. It corresponds to the endpoint of $T$ inactive relative to $U$ and the endpoint of $U$ inactive relative to $T$. It is the image of the inactive member of the pair on $U$ in the fiber to which the pair does \emph{not} link. The corners $x_{TU},x_{TV}$ are therefore in different fibers. They are adjacent. To see this, follow the two inactive vertices over $p$ into the other two fibers. The matching between those fibers exchanges their labels, since preserving a label would make that vertex active.
+
+\subsection{A deletion test}
+Test the temporary assumption $\Delta_p=0$, so $E_T=C_T$ on all seven lines. Call a line \emph{required} if it is small, special, or has $h=2$ when $D_p^*=0$. Each required line needs at least two nonneighbors supplying an opposite deficit one, by the previous discussion. A candidate must be joined to it by an unrestricted nonedge.
+
+Initially keep all positive-charge lines. Of the zero-charge lines keep those with $0<a<2r$ and either $a\ne4$ or $d\le1$. Indeed when $E=0$ a line supplying one has a mixed pair, hence $m\ge2$ and $z>0$. If $a=4$ then $b\ne1$ forces $m=4$ and $r\ge5$.
+
+\head{Mark.} If a required line has just two candidates in this set, mark both. Each marked zero-charge supplier has $m\le h-2$ since $z>0$. More than $h-2$ marks on such a supplier refute the assumption.
+
+\head{Delete.} Keep nonrequired positive-charge lines unconditionally. Delete any other line with fewer than two remaining candidates, raising the threshold to four for zero-charge lines with $a=4$. Repeat to stability. A zero-charge supplier needs a supplier opposite each mixed pair, so no genuine supplier can be deleted before another genuine supplier. Loss of a required line therefore gives $\Delta_p\ge2$.
+
+\subunit{Local tests}{A forced triangle and unused crossing sides}
+Still assume $\Delta_p=0$. Suppose a special line $T$ has two surviving candidate small lines $U,V$ nonadjacent to one another in $D_p$. The assumption fails if $T$ has only these two candidates, or if $U,V$ each have only two candidates.
+
+Indeed, $U,V$ must each spend a positive deficit against the other by the linked inactive pair argument in Section~\ref{sec:geo}. Since their excesses vanish, these deficits are both one. The candidate counts now force the two pairs $TU,TV$ to have deficits $(1,1)$ as well. When $T$ has just two candidates, the opposite deficits are one and $E_U=E_V=0$. When $U,V$ each have just two, both must use $T$. In particular $T$ is at X in~\eqref{eq:XY}.
+
+The exchanges at $U,V$ give
+\[
+ x_{TU}\sim x_{UV},\qquad x_{TV}\sim x_{UV}.
+\]
+Relative to $T$, the two mixed pairs over $p$ link to the other X. Their isolated corners are the inactive images in Y. The double pair over $p$ maps to a double in Y. The only two remaining inactive vertices there are mates. Thus $x_{TU}$ and $x_{TV}$ are adjacent with two common neighbors, the base of Y and $x_{UV}$. This is impossible. Together with marking and deletion, this is the \emph{partner test}.
+
+\subsection{Three small lines}
+Now let $T,U,V$ be pairwise nonadjacent in $D_p$ and small. If any of them has positive $E$, then $\Delta_p\ge2$. Otherwise the two deficits on each pair are one, because each is positive and each line has only two units to spend.
+
+The exchanges on the three small lines make $x_{TU},x_{TV},x_{UV}$ pairwise adjacent. They form a line $L$. There are exactly two joining edges between $T$ and $L$, since the first two corners see different endpoints on $T$ and the third sees none. The tips are $p$ and $x_{UV}$. A witnessing crossing center must be one of their two common neighbors, on $U$ or $V$. Its grid on the $T$ side would contain $T$ and one of $U,V$, contrary to the three nonedges.
+
+The same argument applies to the other two lines. We have proved the alternative
+\begin{equation}
+ \Delta_p\ge2\quad\text{or each of the three lines has an unused side at tip }p .
+ \label{eq:spare}
+\end{equation}
+A side means one specified line of a pair counted by $n$. It is unused if the pair occurs in none of the chosen crossings. Sides selected at different points are distinct because a side determines its tip. This will allow one application of~\eqref{eq:spare} per point, even if a point has several qualifying triples.

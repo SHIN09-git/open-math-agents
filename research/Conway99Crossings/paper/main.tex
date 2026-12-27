@@ -1,0 +1,79 @@
+\documentclass[12pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{192E42}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{rust}{HTML}{A43D18}
+\definecolor{quiet}{HTML}{4B5F72}
+\definecolor{rulegray}{HTML}{BBCBCF}
+\definecolor{mist}{HTML}{EAF5F2}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={A lower bound for pairs of triangles in the Conway 99-graph problem},
+  pdfsubject={Strongly regular graphs, grid crossings and a finite integer certificate},
+  pdfauthor={Computer-assisted research note},pdfdisplaydoctitle=true,bookmarksnumbered=true}
+\makeatletter
+\def\ps@note{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\color{quiet}%
+  \textbf{\color{sea}CONWAY 99}\quad\textbar\quad Pairs of triangles\hfil
+  \rightmark}\vskip5pt{\color{rulegray}\hrule height .5pt}}}
+  \def\@oddfoot{\hbox to\textwidth{\sffamily\small\color{quiet}%
+  Research note\quad\textbar\quad December 2026\hfil\textbf{\color{sea}\thepage}}}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+
+\def\sectionmark#1{}
+\renewcommand\section{\@startsection{section}{1}{0pt}{-1.3ex plus -.2ex}{.6ex}{\normalfont\LARGE\sffamily\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.5ex plus -.3ex}{.2ex}{\normalfont\large\sffamily\bfseries\color{sea}}}
+\renewcommand\@seccntformat[1]{\textcolor{sea}{\csname the#1\endcsname}\hspace{.67em}}
+\makeatother
+\pagestyle{note}
+\raggedbottom
+\linespread{1.06}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.2pt plus .5pt minus .5pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\abovedisplayskip}{6.5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{6.5pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.13}
+\newcommand{\head}[1]{\par\noindent\textbf{\color{sea}#1}\enspace}
+\newcommand{\topic}[1]{\clearpage\markright{#1}}
+\newcommand{\unit}[2]{\topic{#1}\section{#2}}
+\newcommand{\subunit}[2]{\topic{#1}\subsection{#2}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\srg}{\operatorname{srg}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\nn}{\not\sim}
+\newcommand{\fig}[2]{\par\begingroup\centering
+  \includegraphics[width=.96\linewidth]{#1.pdf}\par
+  \begin{minipage}{.97\linewidth}\small\sffamily\color{quiet}%
+  \refstepcounter{figure}\textcolor{sea}{\textbf{Fig. \thefigure}}\quad #2\end{minipage}\par\endgroup}
+\newcommand{\entry}[1]{\textbf{\color{ink}#1}}
+\newcommand{\checkcode}[1]{\texttt{\small #1}}
+\newcommand{\repo}{https://github.com/SHIN09-git/open-math-agents/tree/6c57f2dfc89f7064f95b8e2c4a68b366b8ae6082/research/Conway99Crossings}
+
+\newcommand{\proofend}{\unskip\nobreak\hspace{.35em}\hfill\textcolor{sea}{$\square$}}
+\begin{document}
+\color{ink}
+\input{front}
+\input{geometry}
+\input{grids}
+\input{lines}
+\input{triples}
+\input{vectors}
+\input{shapes}
+\input{weights}
+\input{audit}
+\end{document}
