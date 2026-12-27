@@ -21,6 +21,7 @@ SEARCH = ["row", "q", "h", "padded", "pairs", *BRANCHES,
 EXTEND = ["slots", "read", "invalid", *[f"rank{i}" for i in range(9)], "tests",
           *[f"pass{i}" for i in range(1, 13)], "survivors"]
 FIELDS = ["case", "orbit", *SEARCH, "sha256", *EXTEND]
+AUDIT = ["row", "pairs", *BRANCHES, "joined", "passed7", "produced", "singular"]
 
 
 def key(row):
@@ -57,6 +58,22 @@ def load_tables():
         require(1 <= int(r["slots"]) <= 12 and int(r["survivors"]) == 0,
                 f"unresolved centre at {label}")
     return tables, rows
+
+
+def load_audit(rows):
+    """The alternative traversal visits the centres in the same order."""
+    with (HERE / "audit.csv").open(encoding="ascii", newline="") as handle:
+        reader = csv.DictReader(handle)
+        require(reader.fieldnames == ["case", "orbit", *AUDIT, "sha256"], "audit header")
+        audit = list(reader)
+    require(list(map(key, audit)) == list(map(key, rows)), "incomplete or duplicate audit list")
+    for r, a in zip(rows, audit):
+        good = int(r["forwarded"]) - int(r["invalid"])
+        require(a["row"] == r["row"] and a["pairs"] == r["pairs"], f"audit row at {key(r)}")
+        require(int(a["produced"]) == good and int(a["singular"]) == good - int(r["rank8"]),
+                f"audit counts at {key(r)}")
+        require(all(int(a[k]) >= 0 for k in AUDIT), f"negative audit count at {key(r)}")
+    return {key(a): a for a in audit}
 
 
 def from_archive(rows):
@@ -105,6 +122,7 @@ def replay(args, work):
     all_centres = len(sample) == len(rows)
     for case, table in tables.items():
         (work / f"{case}.txt").write_bytes(table.serialized)
+    audit = load_audit(rows) if args.mode == "audit" else {}
     archived = {}
     if args.mode != "search":
         wanted = set(map(key, sample))
@@ -124,7 +142,7 @@ def replay(args, work):
             require(obs == [int(r[k]) for k in SEARCH], f"search mismatch at {key(r)}")
             verify_block(r, file.read_bytes())
         else:
-            run_audit(work, table, index, file, archived[key(r)], r)
+            run_audit(work, table, index, file, archived[key(r)], r, audit[key(r)])
         obs = numbers([work / "extend", table, index, file, rem])
         require(rem.read_bytes() == b"", f"unresolved star at {key(r)}")
         expected = [int(r[k]) for k in ["row", *EXTEND]]
@@ -164,14 +182,14 @@ def multiset(data, contacts):
     return result
 
 
-def run_audit(work, table, index, file, original, r):
+def run_audit(work, table, index, file, original, r, audit):
     obs = numbers([work / "audit", table, index, file])
-    require(len(obs) == 18 and obs[:2] == [int(r["row"]), int(r["pairs"])],
-            f"pair list mismatch at {key(r)}")
+    require(obs == [int(audit[k]) for k in AUDIT], f"audit traversal mismatch at {key(r)}")
     good = int(r["forwarded"]) - int(r["invalid"])
-    require(obs[-2:] == [good, good - int(r["rank8"])], f"rank mismatch at {key(r)}")
+    data = file.read_bytes()
+    require(sha256(data).hexdigest() == audit["sha256"], f"audit digest at {key(r)}")
     contacts = 6 - 2 * int(r["h"])
-    actual = multiset(file.read_bytes(), contacts)
+    actual = multiset(data, contacts)
     expected = multiset(original, contacts)
     require(sum(actual.values()) == good and not (actual - expected),
             f"unexpected star at {key(r)}")

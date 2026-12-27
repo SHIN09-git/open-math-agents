@@ -181,6 +181,17 @@ Consider the completed rows up to this pivot and the new row, with just these of
 
 The fast filter can pass a non-PSD matrix. The subsequent unperturbed principal-minor computation returns a zero marker on an early nonpositive pivot. All markers and all positive square-class candidates are checked again. [candidates.py](candidates.py) provides an independent check of the archived second pass with arbitrary-size Python integers. It uses all nine rows, constructs adjugates by bordering nonsingular blocks, and checks each dependence against the other rows. If its basis of size eight omits the centre, its determinant is 16 times the one obtained by omitting a neighbour, by the star relation in §4.
 
+## Cross-check by a second traversal
+
+The exact traversal was completed for all 1,846 centre orbits. Below, “joined” counts compatible final pairs tested at depth seven. The singular count is included in the number produced.
+
+| Case | Centres | Joined | Passed depth seven | Produced | Singular |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 749 | 796,484,114 | 282,346,767 | 42,321 | 522 |
+| B | 1,097 | 1,354,172,642 | 363,042,172 | 101,472 | 28,867 |
+
+After sorting the contacts and the unordered pairs in each record, the 143,793 records agree with the positive semidefinite part of the fast search, including multiplicities and determinants. The two traversals share the input, but compute the branch decisions separately. Reapplying the extension test gave the same survivor counts at every centre, with none left after three slots.
+
 ## Reproduction
 
 Use Python 3.10+ and a C++20 compiler supporting signed 128-bit integers, for example GCC on x86-64 Linux. All commands run from this directory. No third-party Python packages are required.
@@ -205,6 +216,8 @@ python3 replay.py --mode audit --jobs 8
 For a small run add `--case B --orbit 1040` to a replay command. Omitting both runs all centres. The jobs parameter controls concurrent processes. Each process starts with empty search state. The archive checks alone do **not** establish completeness. Either full enumeration is intended to check that part.
 
 [results.csv](results.csv) lists the case and zero-based orbit, representative row index, $q,h$, padded bit count, admissible matched pairs, branch counts at depths one to six, final lookups and joins, filter count, forwarded count, zero markers, SHA-256, and second-pass counters. Depths five and six in the four-contact case choose the first matched pair. The 12 pass columns count cumulative successful slot tests. The final column is the survivor count.
+
+[audit.csv](audit.csv) records the alternative traversal in the same orbit order. It stores the representative, pair count, branch counters, last four counts in the table above, and the SHA-256 of that traversal's output block. Audit mode checks those values before comparing with the main archive.
 
 [candidates.txt.gz](candidates.txt.gz) concatenates one block per CSV row in order. The block length is the forwarded count in lines. Each line contains nine zero-based row indices (centre, contacts, then consecutive pairs) followed by the scaled determinant or the zero marker. Digests use the uncompressed block with LF endings. The alternative search compares canonicalized stars, allowing a change of order and the removal of invalid fast-pass candidates.
 
