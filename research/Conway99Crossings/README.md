@@ -1,0 +1,230 @@
+# Counting pairs of triangles in a putative Conway graph
+
+**Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
+
+$$
+n\ge 1233.
+$$
+
+This implies at least **210,519 induced hexagons** and at most **975 induced triangular prisms**. It does not decide existence of the graph. No symmetry or prescribed subgraph is assumed.
+
+[中文说明](README.zh.md) · [Integer verifier](verify.py) · [Cell weights](cells.txt) · [Tip prices](tips.txt)
+
+From this directory run `python verify.py` with Python 3.10 or newer. No external packages or network access are needed. The program checks local inequalities used below. The reductions to those inequalities are mathematical arguments.
+
+## Context
+
+We use the grid and crossing method of [Cinna Davis](https://github.com/1337isnot1337/conway-99/blob/483b97d5f3799a25b64244ab7a628b11eacfd485/grid_intersections.md) and the subsequent notes [on the first crossing count](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/proof/), [red lines](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/refinement/) and [the lower bound 1,224](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/crossings/). These sources give the main definitions and several of the reductions in §§1–3. We give details so the finite verification can be read on its own.
+
+Two changes matter here. A three-common-neighbor obstruction removes the exceptional loss for a pair of low-degree lines. Also, at each of the three tips of a line in a grid, the number of usable crossings has its own upper bound. We combine these bounds with weights that depend on the degree of the transverse line. Linear programming helped find the weights. Only integer inequalities enter the proof.
+
+## 1. Lines, grids and deficits
+
+Write **line** for a triangle. The neighbors of a point $p$ induce seven independent edges, since every edge has exactly one common neighbor. Thus there are seven lines at $p$. A **grid** consists of nine points, adjacent just when they have the same row or the same column. Each of its six rows and columns is a line.
+
+An exterior point has exactly one neighbor in a grid. Two would exceed the common-neighbor quota for those grid points. There are $9(14-4)=90$ edges leaving the grid and 90 exterior points. Also, two nonadjacent grid points determine the grid. They determine a square by their two common neighbors. The third points on its sides give the four other points on the same two rows and columns. The remaining point is the unique common neighbor of the two third points on opposite sides. Hence distinct grids sharing an edge intersect in exactly its line. With no shared edge they meet in at most a point.
+
+Let $D_p$ have the seven lines through $p$ as vertices, with two joined if they lie in a grid. A pair lies in at most one grid, by the nonadjacent-pair property. Write $e_p$ for the edge count and $m_p$ for the number of unordered disjoint edge pairs. The degree $d_T$ of $T$ in $D_p$ counts all grids on $T$, independently of $p\in T$. Call a line **red** when $d_T=6$. We have
+
+$$
+\sum_p e_p=9g,\qquad
+m_p=\binom{e_p}{2}-\sum_{T\ni p}\binom{d_T}{2},\qquad M=\sum_p m_p.
+$$
+
+Fix a line $T$. For each of its points take the twelve neighbors off $T$ as a fiber. The three fibers are disjoint, with six mate pairs in each. Between any two fibers there is a perfect matching. Indeed, a vertex of the first fiber and the base point of the second have one common neighbor on $T$ and one in the second fiber.
+
+A grid on $T$ uses one mate pair in each fiber, with the matchings on them forming two triangles across the fibers. Different grids use disjoint pairs. Five grids would leave a single mate pair in each fiber. If the remaining matchings close up they give a sixth grid. Otherwise the remaining six vertices form $K_{3,3}$, impossible by the common-neighbor bound. Hence
+
+$$
+d_T\in\{0,1,2,3,4,6\}.
+$$
+
+A vertex in a fiber is **active** if it belongs to a triangle across the three fibers. The matchings preserve activity. Write $a_T$ for the number of inactive vertices per fiber. It is at most $12-2d_T$. In particular a red line has $a_T=0$.
+
+For a pair counted by $n$, the two joining edges are disjoint by uniqueness of the triangle on an edge. On either line, the vertex missed by these edges is its **tip**. For a fixed line $T$ and tip $u\in T$ there are exactly $a_T$ such pairs. Match the two fibers based at the other two points of $T$. Each matched edge determines the other line. Its third point is adjacent to $u$ precisely for the active matches, and cannot see either of the other two base points. This proves
+
+$$
+2n=\sum_T 3a_T=\sum_p\sum_{T\ni p}a_T,\qquad 3\mid n.
+$$
+
+For distinct $T,U$ through $p$, let $\delta_T(T,U)$ be the number of inactive vertices in the mate pair $U\setminus\{p\}$ relative to $T$. It lies in $\{0,1,2\}$, and the sum over the six choices of $U$ equals $a_T$. In the opposite direction, $2-\delta_U(T,U)$ counts the matchings from this fiber that send the pair to another mate pair. To see both rules, label $T=\{p,a_0,a_1\}$ and $U=\{p,b_0,b_1\}$. For each $i,j$ let $x_{ij}$ be the common neighbor of $a_i,b_j$ other than $p$. These four points are distinct because each has just two neighbors in the neighborhood of $p$. An edge $x_{0j}x_{1j}$ witnesses activity of $b_j$ relative to $T$, and $x_{i0}x_{i1}$ witnesses activity of $a_i$ relative to $U$.
+
+Both deficits vanish for a grid pair. On a nonedge of $D_p$ we have
+
+$$
+\delta_T+\delta_U\ge 2. \tag{1}
+$$
+
+Here are details of the missing-edge obstruction from the [first crossing argument](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/proof/). Four of the indicated edges give a grid. Three give a grid missing an edge. In either case a diagonal among the $x_{ij}$ would create a second triangle on an indicated edge. In the three-edge case let $h$ be the indicator of these nine points, $A$ the adjacency matrix, $J$ the all-ones matrix, and $W=3I-A+J/9$. The identity $A^2+A=12I+2J$ gives $AW=-4W$, $W^2=7W$ and $W\mathbf1=0$. The integral vector $z=Wh$ satisfies
+
+$$
+\|z\|^2=7(3\cdot9-2\cdot17+9)=14,\qquad \sum_i z_i=0.
+$$
+
+Each sign has total mass at most seven. The eigenvalue equation forces every entry to have absolute value at most one. There are seven of each sign, and every negative position has at least four positive neighbors. Counting positive pairs at negative positions gives at least $7\binom42=42$, the full capacity $2\binom72$. The endpoints of the missing edge are positive and already have a zero-valued common neighbor inside the patch, a contradiction.
+
+Summation now gives a nonnegative **excess**
+
+$$
+D=\sum_p\sum_{\{T,U\}\notin E(D_p)}(\delta_T+\delta_U-2)
+  =2(n-2079+9g)\ge0. \tag{2}
+$$
+
+Nonedge sums always run over distinct unordered vertices.
+
+## 2. A local obstruction for small inactive sets
+
+**Lemma.** For every nonedge $\{T,U\}$ of $D_p$ we have $a_T+a_U\ge4$.
+
+In fact, if $\delta_T=2$ and $\delta_U\le 1$, then $a_T\ge4$. The splitting rules in §1 give two inactive mates $x,x'$ in the first fiber for $T$ whose matched images $y,y'$ in the second are also mates. In the third fiber, the two images of $\{x,x'\}$ and the two images of $\{y,y'\}$ must be disjoint. An intersection from aligned indices would make an active triangle. For a crossed intersection, say $z$ adjacent to $x'$ and $y$, the nonadjacent pair $x',y$ already has the three common neighbors $x,y',z$. Thus the third fiber contains at least four inactive points.
+
+A fiber cannot have just one inactive point, since the three inactive singletons would form a triangle. Therefore a sum below four on a nonedge would force one of the two $a$'s to vanish. By (1) this forces deficits $(2,0)$ up to order and the preceding argument rules it out. $\square$
+
+At a point $p$ let $z$ count lines of degree zero, $y$ count lines of degree at most one, and $h$ count edges between two degree-one vertices of $D_p$. Put
+
+$$
+P_p=z(z-1)+2[z=2],\qquad
+B_p=y(y-1)-2h+2[y=2,\ h=0],
+$$
+
+using brackets for a truth value in $\{0,1\}$. We have the pointwise bounds
+
+$$
+\sum_{T\ni p,\ d_T=0} a_T\ge P_p,\qquad
+\sum_{T\ni p,\ d_T\le1} a_T\ge B_p. \tag{3}
+$$
+
+Indeed the sum over either set includes at least two from each internal nonedge by (1). If there are exactly two lines and they are nonadjacent in $D_p$, use the lemma. This proves (3) separately at each point.
+
+## 3. Crossing counts by tip
+
+An unordered disjoint edge pair in $D_p$ gives two grids $G,H$ meeting only at $p$. Call this a **crossing** with center $p$. In each grid the four points nonadjacent to $p$, excluding $p$ itself, form a square. Each such point has one neighbor in the other grid, also in its square. A neighbor adjacent to $p$ would be a third common neighbor with $p$. Hence there is a bijection between the squares. At least two edges go to edges, since there are only two diagonals. If one edge goes to an edge, so does its opposite.
+
+Choose one such pair of opposite edges per crossing, together with its images. The two matched edge pairs give two different pairs counted by $n$. In each, the lines through the matched edges have tips adjacent to $p$ on different lines through $p$, so the tips are nonadjacent. The two lines are disjoint and the joining edges form a matching. Call each of the four line occurrences in these two pairs a **hit**. Each hit specifies its line, its tip and its grid. There are $4M$ hits. A red line cannot be hit.
+
+For any pair counted by $n$, a witnessing center is a common neighbor of its tips. Given this center, each grid is determined by the center and a nonadjacent endpoint of the corresponding matched edge. Thus the pair is chosen at most twice. Two different centers would be nonadjacent, since their edge could not lie in triangles with both tips. In a fixed grid containing a particular side of the pair, the two candidate centers are adjacent, being the other two points on the line transverse at the tip. Hence the grids for the two occurrences must be distinct on **each** side.
+
+Fix a line $L$ of a grid $G$ and a point $q\in L$. The number of hits in $G$ with that line and tip is at most $a_L$. This is the **tip bound**. Summing over all grids, a line $L$ has at most $3\min(2,d_L)a_L$ hits.
+
+Write $r_p$ for the number of red lines through the center. For a hit of a degree-one line in $G$, assign a bonus $t$ as follows.
+
+| Condition | $t$ |
+| --- | ---: |
+| $r_p\ne 1$ | 1 |
+| $r_p=1$ and the red line through $p$ belongs to $G$ | 2 |
+| $r_p=1$ and that line lies outside $G$ | 0 |
+
+Write $H_1$ for the sum of these bonuses. Then
+
+$$
+4M+H_1\le 2\sum_p\sum_{T\ni p,\ d_T>0}a_T. \tag{4}
+$$
+
+To check (4), give a pair counted by $n$ two units for each side of positive degree. A pair used at a crossing has two such sides. Two occurrences use four hits, and neither side can have degree one. For just one occurrence, the two hits have total bonus at most two, since at most one of the two grids can contain the unique red line at the center.
+
+## 4. The two finite inequalities
+
+All coefficients below are integers. Define
+
+$$
+Q=49500,\quad b=16669,\quad c_0=40456,\quad c_1=6740,\quad
+\alpha=407000,\quad \beta=-3500000.
+$$
+
+Use $u_3=6929,\ u_4=7118$ with other $u_i=0$. The transverse weights $F(i,j)$ are zero except for the following entries.
+
+| $i\backslash j$ | 1 | 2 | 3 | 4 | 6 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 7118 | 7118 | 7118 | 7118 | 1924 |
+| 2 | 6929 | 905 | 6929 | 7118 | 7759 |
+
+### The grid inequality
+
+At a cell $p$ of a grid $G$, let $i,j$ be the degrees of the row and column. The number of crossings at $p$ involving $G$ is
+
+$$
+k=e_p+1-i-j,
+$$
+
+the number of edges of $D_p$ disjoint from this grid's edge. The weight $w(G,p)$ is indexed by $(\min(i,j),\max(i,j),k,\min(r_p,2))$. Each line of [cells.txt](cells.txt) gives these four integers and the weight, which may be negative.
+
+Sort the three row degrees and the three column degrees, transposing so the row triple is lexicographically first. This gives a template. Equal degrees on a given side are interchangeable. In [tips.txt](tips.txt), the first two fields are the triples, followed by terms `sid=value` with three single digits $s,i,d$. They assign $\lambda_{G,L,q}\ge0$ when $L$ is a row ($s=0$) or a column ($s=1$) of degree $i$ and the transverse line at $q$ has degree $d$. An omitted term or template means zero. Put
+
+$$
+\mu_{G,L}=\max\left(0,\sum_{q\in L}
+  \bigl(\lambda_{G,L,q}-F(d_L,d_{L^\perp(q)})\bigr)\right),
+$$
+
+where $L^\perp(q)$ denotes the transverse line in $G$. For a hit on $L$ at tip $q$ use the cost
+
+$$
+u_{d_L}+[d_L=1]\,b\,t+\lambda_{G,L,q}.
+$$
+
+The first finite inequality is
+
+$$
+\sum_{p\in G} w(G,p)+\sum_{L\subset G}(12-2d_L)\mu_{G,L}
+\ \le\ \sum_{\text{hits in }G}\mathrm{cost}. \tag{5}
+$$
+
+**How to verify (5).** The chosen opposite edges of the square in $G$ hit either the two rows not through $p$, each with tip in the column through $p$, or the two columns not through $p$, each with tip in the row through $p$. A direction hitting any red line is unavailable. At a fixed cell and type, take the smaller admissible cost for the two hits and multiply it by $k$. This allows all crossings there to use the cheaper direction. When $k=0$ simply take zero. Subtract the cell weight. Minimize separately at each cell over all types from the seven-vertex graphs with the given incident degrees. These independent minima are valid even when they cannot occur simultaneously. The sum over the nine cells has to cover the $\mu$ term. This is exactly the test in `grid_slack`.
+
+Sum (5) over all grids. At one line $L$ in one grid, the tip bound gives
+
+$$
+\sum_{\text{hits on }L\text{ in }G}\lambda_{G,L,q}-
+   (12-2d_L)\mu_{G,L}
+\ \le\ a_L\sum_{q\in L} F(d_L,d_{L^\perp(q)}).
+$$
+
+Indeed the first sum is at most $a_L\sum_q\lambda_{G,L,q}$ and $a_L\le 12-2d_L$. For the other two cost terms use the total hit bound and (4). Add $4bM$ on the left and combine with (3). This yields
+
+$$
+\sum_p\left(4b m_p+\sum_{G\ni p}w(G,p)+c_0P_p+c_1B_p\right)
+\ \le\ \sum_p\sum_{T\ni p}\theta_p(T)a_T, \tag{6}
+$$
+
+where, for $d=d_T$,
+
+$$
+\theta_p(T)=2b[d>0]+\min(2,d)u_d+
+   c_0[d=0]+c_1[d\le1]+\sum_{U\sim_{D_p}T}F(d,d_U).
+$$
+
+The transverse sum counts each incident grid once at this point. A red line has zero inactive count, so its coefficient is immaterial.
+
+### The point inequality
+
+For a nonedge $T,U$ write $x=\theta_p(T),y=\theta_p(U)$. From (1) and $0\le\delta_T,\delta_U\le2$,
+
+$$
+x\delta_T+y\delta_U
+\le Q(\delta_T+\delta_U-2)+2\max(x,y,x+y-Q). \tag{7}
+$$
+
+Checking $(2,0),(0,2),(2,2)$ suffices by linearity. The second finite inequality is
+
+$$
+4b m_p+\sum_{G\ni p} w(G,p)+c_0P_p+c_1B_p
+ -2\sum_{\{T,U\}\notin E(D_p)}\max(x,y,x+y-Q)
+ \ >\ \alpha e_p+\beta. \tag{8}
+$$
+
+**How to verify (8).** Label a seven-vertex graph in nondecreasing degree order. At vertex $i$, edges to earlier vertices have been chosen. Try every subset of later vertices, discarding only a final degree of five or a decrease in degree. Every graph required here has such a labeling. No graph atlas or isomorphism library is used. The same enumeration supplies all possible cell types in (5).
+
+The verifier checks 12,418 ordered graphs and 194 cell types. There are 35 unordered triples from five positive degrees with repetitions, giving 630 templates up to transposition. The smallest right-minus-left margin in (5) is **6**. The smallest left-minus-right margin in (8) is **14**.
+
+## 5. Summation and consequences
+
+The right side of (6) is a sum over nonedges of $x\delta_T+y\delta_U$. Apply (7), then (8). Since $\sum_p e_p=9g$,
+
+$$
+QD>9g\alpha+99\beta=Q(74g-7000),\qquad n>28g-1421. \tag{9}
+$$
+
+If $g\le94$, (2) gives $n\ge2079-9g\ge1233$. If $g\ge95$, (9) gives $n>1239$, hence $n\ge1242$ by divisibility. Thus equality at 1,233 would require $g=94$ and zero excess at every nonedge.
+
+There are $99\cdot84/4=2079$ squares because each nonadjacent pair determines one square and each square has two diagonals. Completing opposite sides to lines counts each pair in $n$ once and each triangular prism three times. The prism count is $(4158-n)/3\le975$. Finally, in [R. Reimbayev, *The Subgraphs of Order Six of the Family of Strongly Regular Graphs with Parameters $\lambda=1$ and $\mu=2$*, pp. 3, 6](https://arxiv.org/pdf/2508.03377v2#page=6), the counts $n_3,n_{12}$ are our $n$ and the induced hexagon count. Substituting 99 and 14 in the formula for $n_{12}$ gives $209286+n\ge210519$.
+
+The certificate is a finite computation with a written reduction. It has not been checked by a proof assistant or independently peer reviewed.
