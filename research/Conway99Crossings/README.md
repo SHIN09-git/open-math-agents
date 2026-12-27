@@ -3,16 +3,16 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge1245.
+n\ge1248.
 $$
 
-This implies at least **210,531 induced hexagons** and at most **971 induced triangular prisms**. It does not decide existence of the graph. No symmetry or prescribed subgraph is assumed.
+This implies at least **210,534 induced hexagons** and at most **970 induced triangular prisms**. It does not decide existence of the graph. No symmetry or prescribed subgraph is assumed.
 
-[中文说明](README.zh.md) · [Proof of 1,245](incidence.md) · [Python verifier](incidence.py) · [Independent C++20 check](incidence/audit.cpp) · [Integer tables](incidence/)
+[中文说明](README.zh.md) · [Proof of 1,248](ruling.md) · [Colouring lemma](colour.md) · [Python verifier](ruling.py) · [Independent C++20 check](incidence/audit.cpp) · [Integer tables](ruling/)
 
-Read §1–3 below, the local reductions in [the excess argument](excess.md) and the [red-line identity](incidence.md). Run `python -B incidence.py` here with Python 3.10 or later. No external packages or network access are needed. The program checks finite inequalities. The graph reductions are mathematical arguments.
+Read §1–3 below, the local reductions in [the excess argument](excess.md) and the [ruling argument](ruling.md) including its [colouring lemma](colour.md). Run `python -B ruling.py` here with Python 3.10 or later. No external packages or network access are needed. The program checks finite inequalities. The graph reductions are mathematical arguments.
 
-The earlier certificates can be run separately. Use `python -B verify.py` for §4–5 and the high-grid bound, `python -B zero.py` for [zero excess](zero.md), and `python -B excess.py` for [the bound $n>g+1146$](excess.md).
+The earlier certificates can be run separately. Use `python -B verify.py` for §4–5 and the high-grid bound, `python -B zero.py` for [zero excess](zero.md), `python -B excess.py` for [the bound $n>g+1146$](excess.md), and `python -B incidence.py` for [the bound 1,245](incidence.md).
 
 ## Context
 
@@ -235,6 +235,8 @@ The [line-by-line excess argument](excess.md) gives $n>g+1146$. This uses a case
 
 The [red-line identity](incidence.md) uses the fact that the grids on a red line partition its external neighbors. It rules out $n\le1242$ in two cases, $g=93$ and $g\ge94$. Smaller grid counts already give $n\ge1251$ by (2). Thus **$n\ge1245$**.
 
-There are $99\cdot84/4=2079$ squares because each nonadjacent pair determines one square and each square has two diagonals. Completing opposite sides to lines counts each pair in $n$ once and each triangular prism three times. The prism count is $(4158-n)/3\le971$. Finally, in [R. Reimbayev, *The Subgraphs of Order Six of the Family of Strongly Regular Graphs with Parameters $\lambda=1$ and $\mu=2$*, pp. 3, 6](https://arxiv.org/pdf/2508.03377v2#page=6), the counts $n_3,n_{12}$ are our $n$ and the induced hexagon count. Substituting 99 and 14 in the formula for $n_{12}$ gives $209286+n\ge210531$.
+The [colouring lemma](colour.md) shows that a red line can be parallel to another red line in at most one grid. The [ruling certificate](ruling.md) uses this to prove $n>1061+2g$. Together with (2) it gives **$n\ge1248$**. Equality requires $g=93$ and $D=12$.
+
+There are $99\cdot84/4=2079$ squares because each nonadjacent pair determines one square and each square has two diagonals. Completing opposite sides to lines counts each pair in $n$ once and each triangular prism three times. The prism count is $(4158-n)/3\le970$. Finally, in [R. Reimbayev, *The Subgraphs of Order Six of the Family of Strongly Regular Graphs with Parameters $\lambda=1$ and $\mu=2$*, pp. 3, 6](https://arxiv.org/pdf/2508.03377v2#page=6), the counts $n_3,n_{12}$ are our $n$ and the induced hexagon count. Substituting 99 and 14 in the formula for $n_{12}$ gives $209286+n\ge210534$.
 
 The certificates are finite computations with written reductions. They have not been checked by a proof assistant or independently peer reviewed.

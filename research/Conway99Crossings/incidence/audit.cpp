@@ -1,4 +1,5 @@
-// Independent exhaustive check of both incidence certificates.
+// Independent verification. Use ./audit for the incidence certificates and
+// ./audit --ruling for the parallel-line certificate.
 // Compile with g++ -O3 -std=c++20 audit.cpp -o audit, then run ./audit in this directory.
 #include <algorithm>
 #include <array>
@@ -37,18 +38,25 @@ void finish(istream &file) {
 
 struct Cert {
     int g;
-    I alpha, beta, b, eta, tau, gamma, bonus[5]{}, u[8]{}, f[8][8]{};
+    I alpha, beta, b, eta, tau, gamma = 0, mu = 0, bonus[5]{}, u[8]{}, f[8][8]{};
     I weight[8][8][11][3];
     using Prices = array<array<array<I, 8>, 8>, 2>;
     map<string, Prices> prices;
     I point_min = none, grid_min = none;
 
     explicit Cert(int target) : g(target) {
-        const string prefix = to_string(g) + "_";
+        const string prefix = g ? to_string(g) + "_" : "../ruling/bound_";
         ifstream cf(prefix + "coefficients.txt");
-        check(read_value(cf) == g, "wrong target");
-        for (auto ptr : {&alpha, &beta, &b, &eta, &tau, &gamma})
+        if (g)
+            check(read_value(cf) == g, "wrong target");
+        for (auto ptr : {&alpha, &beta, &b, &eta, &tau})
             *ptr = read_value(cf);
+        if (g)
+            gamma = read_value(cf);
+        else {
+            mu = read_value(cf);
+            check(mu > 0, "ruling multiplier");
+        }
         check(b >= 0 && eta >= 0 && tau >= 0 && gamma >= 0, "negative multiplier");
         for (int i = 1; i <= 4; i++)
             bonus[i] = read_value(cf);
@@ -123,7 +131,29 @@ struct Cert {
                     const auto &rate = prices[key];
                     int red = int(std::count(key.begin(), key.end(), '6'));
                     I slack = 0;
+                    bool forced[2] = {}, possible = true;
+                    if (mu) {
+                        for (int s = 0; s < 2; s++) {
+                            int zeros = 0, reds = 0, low = 0;
+                            for (int l = 3 * s; l < 3 * s + 3; l++) {
+                                const int d = key[l] - '0';
+                                zeros += hi[d] == 0;
+                                reds += d == 6;
+                                low += lo[d];
+                            }
+                            if (zeros >= 2) {
+                                forced[s] = true;
+                                if (low > 0)
+                                    possible = false;
+                                slack += 9 * mu * reds;
+                            }
+                        }
+                        if (!possible)
+                            continue;
+                    }
                     for (int l = 0; l < 6; l++) {
+                        if (forced[l / 3])
+                            continue;
                         int d = key[l] - '0', s = l / 3;
                         I h = 0;
                         for (int m = 3 * (1 - s); m < 3 * (2 - s); m++) {
@@ -167,12 +197,13 @@ struct Cert {
                     grid_min = min(grid_min, slack);
                     count++;
                 }
-        check(count == 3570, "grid template count");
-        cout << g << " grids: " << count << " templates, exact minimum margin " << grid_min << endl;
+        check(count == (mu ? 3081 : 3570), "grid template count");
+        cout << (mu ? "ruling" : to_string(g)) << " grids: " << count
+             << " templates, exact minimum margin " << grid_min << endl;
     }
 };
 
-Cert certs[] = {Cert(93), Cert(94)};
+vector<Cert> certs;
 constexpr U bit(int i) { return 1u << i; }
 int edge_id[7][7]{};
 int graphs = 0, ordered = 0;
@@ -189,10 +220,10 @@ struct AxisGraph {
     int cost[7][13]{};
 
     void prepare(U tag) {
-        for (int t = 0; t < 2; t++) {
+        for (size_t t = 0; t < certs.size(); t++) {
             const Cert &p = certs[t];
             Terms &z = cache[tag][t];
-            z.fixed = 4 * p.b * m - p.alpha * e - p.beta - p.gamma * (p.g + e) * red;
+            z.fixed = 4 * p.b * m - p.alpha * e - p.beta - (p.gamma * (p.g + e) + 3 * p.mu) * red;
             for (int i = 0; i < 7; i++) {
                 int s = label[i];
                 z.coefficient[i] = -(2 * p.b * (d[i] > 0) + min(d[i], 2) * p.u[s]);
@@ -263,7 +294,7 @@ struct AxisGraph {
             prepare(tag);
         int diff = sum - 2 * (21 - e);
         int extra = small ? additional(small, exempt) : 0;
-        for (int t = 0; t < 2; t++) {
+        for (size_t t = 0; t < certs.size(); t++) {
             Cert &p = certs[t];
             const Terms &z = cache[tag][t];
             I plus = 0;
@@ -346,7 +377,15 @@ struct AxisGraph {
     }
 };
 
-int main() {
+int main(int argc, char **argv) {
+    const bool ruling = argc == 2 && string(argv[1]) == "--ruling";
+    check(ruling || argc == 1, "usage: audit [--ruling]");
+    if (ruling)
+        certs.emplace_back(0);
+    else {
+        certs.emplace_back(93);
+        certs.emplace_back(94);
+    }
     int count = 0;
     for (int i = 0; i < 7; i++)
         for (int j = 0; j < i; j++)
@@ -397,7 +436,15 @@ int main() {
     cout << graphs << " representatives, " << assignments << " assignments" << endl;
     for (auto &p : certs) {
         p.grids();
-        cout << p.g << " point minimum " << p.point_min << endl;
+        cout << (p.mu ? "ruling" : to_string(p.g)) << " point minimum " << p.point_min << endl;
+    }
+    if (ruling) {
+        const auto &p = certs.front();
+        const I Q = p.eta + 6 * p.tau;
+        check(Q > 0 && 9 * p.alpha == 22 * Q && 99 * p.beta == -2036 * Q, "summation");
+        check(2079 - 9 * 92 == 1251 && 1061 + 2 * 93 == 1247 && 1061 + 2 * 94 > 1248, "case split");
+        cout << "D > 22g - 2036, n > 1061 + 2g, n >= 1248." << endl;
+        return 0;
     }
     // The pointwise red estimate checked above and M <= n give the bound
     // on R when n <= 1242 and g >= 94. The remaining gap is affine in g.

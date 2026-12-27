@@ -52,10 +52,15 @@ class Parameters:
     bonus: tuple
     u: dict
     f: dict
-    # Only the incidence certificates use a reference grid count, the
-    # corresponding red-line identity and the two strengthened point tests.
+    # The incidence certificates use a reference grid count. The ruling
+    # certificate instead uses the colouring lemma and its multiplier mu.
     reference: int | None = None
     gamma: int = 0
+    mu: int = 0
+
+    @property
+    def refined(self):
+        return self.reference is not None or self.mu > 0
 
 
 def extra(par, deg, ng, values):
@@ -75,7 +80,7 @@ def extra(par, deg, ng, values):
         i for i in range(7) if 0 < values[i] < 12 - 2 * deg[i]
         and (values[i] != 4 or deg[i] <= 1)
     }
-    if par.reference is not None:
+    if par.refined:
         # Two candidates force both nonedges to be mixed. If a zero-charge
         # partner is used, its m <= h - 2 since z >= 1.
         required = [0] * 7
@@ -137,6 +142,7 @@ def trials(par, deg, edges, weights, keys):
             coeff = [par.eta - 2 * par.b * (d > 0) - min(2, d) * par.u.get(t, 0)
                      for d, t in zip(deg, labels)]
             fixed = 4 * par.b * m - par.alpha * e - par.beta - par.eta * need[-1]
+            fixed -= 3 * par.mu * deg.count(6)
             if par.reference is not None:
                 fixed -= par.gamma * deg.count(6) * (par.reference + e)
             for i, j in edges:
@@ -195,7 +201,7 @@ def point_bound(par, deg, labels, ng, need, fixed, coeff):
             cost = extra(par, deg, ng, values)
             if cost is None:
                 return empty
-            if par.reference is not None:
+            if par.refined:
                 # The base cost already includes tau * sum(C). Here -remaining
                 # equals the local excess D_p^*.
                 charges = sum(charge(6 - d, a) for d, a in zip(deg, values))
@@ -221,7 +227,15 @@ def grid_bound(par, grid, weights, prices, keys):
     """Use separate minima over the possible types and directions in each cell."""
     surplus = 0
     for side in (0, 1):
-        for d in grid[side]:
+        lines = grid[side]
+        if par.mu and sum(CAP[t] == 0 for t in lines) >= 2:
+            # Two zero counts force all three to be zero. Each red line
+            # in such a ruling can be charged in at most one grid.
+            if any(LOW[t] for t in lines):
+                return None
+            surplus += 9 * par.mu * lines.count(6)
+            continue
+        for d in lines:
             h = sum(prices.get((side, d, t), 0) - par.f[d, t] for t in grid[1 - side])
             surplus -= max(CAP[d] * h, LOW[d] * h)
     for i, j in product(*grid):
@@ -248,7 +262,7 @@ def grid_bound(par, grid, weights, prices, keys):
 def check_local(par, prefix):
     """Check every point and grid inequality for this set of multipliers."""
     weights, prices = read_tables(prefix)
-    ensure(min(par.b, par.eta, par.tau, par.gamma, *par.u.values(), *par.bonus) >= 0,
+    ensure(min(par.b, par.eta, par.tau, par.gamma, par.mu, *par.u.values(), *par.bonus) >= 0,
            "negative multiplier")
     ensure(par.reference is not None or par.gamma == 0, "missing reference")
     ensure(max(par.bonus) <= 2 * par.tau and par.bonus[4] <= 4 * par.b, "triple charge")
