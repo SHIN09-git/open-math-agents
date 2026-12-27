@@ -1,0 +1,421 @@
+// Independent exhaustive check of both incidence certificates.
+// Compile with g++ -O3 -std=c++20 audit.cpp -o audit, then run ./audit in this directory.
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <limits>
+#include <map>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+using namespace std;
+using I = int64_t;
+using U = unsigned;
+constexpr int degree[8] = {0, 1, 2, 3, 4, 1, 6, 2};
+constexpr int lo[8] = {0, 2, 0, 0, 0, 0, 0, 5};
+constexpr int hi[8] = {12, 10, 4, 6, 4, 0, 0, 8};
+constexpr I none = numeric_limits<I>::max() / 4;
+
+void check(bool ok, const string &why) {
+    if (!ok)
+        throw runtime_error(why);
+}
+I read_value(istream &file) {
+    I x = 0;
+    check(bool(file >> x) && -2000000000LL <= x && x <= 2000000000LL, "invalid coefficient");
+    return x;
+}
+void finish(istream &file) {
+    file >> ws;
+    check(file.eof(), "unconsumed table data");
+}
+
+struct Cert {
+    int g;
+    I alpha, beta, b, eta, tau, gamma, bonus[5]{}, u[8]{}, f[8][8]{};
+    I weight[8][8][11][3];
+    using Prices = array<array<array<I, 8>, 8>, 2>;
+    map<string, Prices> prices;
+    I point_min = none, grid_min = none;
+
+    explicit Cert(int target) : g(target) {
+        const string prefix = to_string(g) + "_";
+        ifstream cf(prefix + "coefficients.txt");
+        check(read_value(cf) == g, "wrong target");
+        for (auto ptr : {&alpha, &beta, &b, &eta, &tau, &gamma})
+            *ptr = read_value(cf);
+        check(b >= 0 && eta >= 0 && tau >= 0 && gamma >= 0, "negative multiplier");
+        for (int i = 1; i <= 4; i++)
+            bonus[i] = read_value(cf);
+        for (int i = 1; i <= 7; i++) {
+            u[i] = read_value(cf);
+            check(u[i] >= 0, "negative hit price");
+        }
+        for (int i = 1; i <= 7; i++)
+            for (int j = 1; j <= 7; j++)
+                f[i][j] = read_value(cf);
+        finish(cf);
+        for (int i = 1; i <= 4; i++) {
+            I spare = i == 4 ? 4 * b : 2 * b + min(i, 2) * u[i];
+            check(0 <= bonus[i] && bonus[i] <= min(2 * tau, spare), "invalid bonus");
+        }
+        for (auto &a : weight)
+            for (auto &d : a)
+                for (auto &k : d)
+                    fill_n(k, 3, none);
+        ifstream cells(prefix + "cells.txt");
+        int i, j, k, r, entries = 0;
+        while (cells >> ws && cells.peek() != EOF) {
+            check(bool(cells >> i >> j >> k >> r) && 1 <= i && i <= j && j <= 7 && 0 <= k &&
+                      k <= 10 && 0 <= r && r <= 2,
+                  "invalid cell key");
+            check(weight[i][j][k][r] == none, "repeated cell key");
+            weight[i][j][k][r] = weight[j][i][k][r] = read_value(cells);
+            entries++;
+        }
+        finish(cells);
+        check(entries == 350, "unexpected number of cell types");
+        ifstream tf(prefix + "tips.txt");
+        check(bool(tf), "missing tips");
+        string row;
+        while (getline(tf, row)) {
+            istringstream ln(row);
+            string a, c, t;
+            check(bool(ln >> a >> c) && a.size() == 3 && c.size() == 3 && a <= c &&
+                      is_sorted(a.begin(), a.end()) && is_sorted(c.begin(), c.end()) &&
+                      (a + c).find_first_not_of("1234567") == string::npos,
+                  "grid code");
+            auto &ps = prices[a + c];
+            while (ln >> t) {
+                check(t.size() >= 5 && t[3] == '=' && (t[0] == '0' || t[0] == '1'), "bad tip");
+                int side = t[0] - '0';
+                check((side ? c : a).find(t[1]) != string::npos &&
+                          (side ? a : c).find(t[2]) != string::npos,
+                      "wrong tip labels");
+                I &rate = ps[side][t[1] - '0'][t[2] - '0'];
+                istringstream rn(t.substr(4));
+                check(!rate, "duplicate tip");
+                rate = read_value(rn);
+                finish(rn);
+                check(rate > 0, "nonpositive price");
+            }
+        }
+    }
+
+    // Check every template against every recorded cell type. No point code
+    // is used to decide which cell types to try in the grid check.
+    void grids() {
+        vector<string> list;
+        for (char i = '1'; i <= '7'; i++)
+            for (char j = i; j <= '7'; j++)
+                for (char k = j; k <= '7'; k++)
+                    list.push_back(string{i, j, k});
+        int count = 0;
+        for (const auto &a : list)
+            for (const auto &c : list)
+                if (a <= c) {
+                    const string key = a + c;
+                    const auto &rate = prices[key];
+                    int red = int(std::count(key.begin(), key.end(), '6'));
+                    I slack = 0;
+                    for (int l = 0; l < 6; l++) {
+                        int d = key[l] - '0', s = l / 3;
+                        I h = 0;
+                        for (int m = 3 * (1 - s); m < 3 * (2 - s); m++) {
+                            int t = key[m] - '0';
+                            h += rate[s][d][t] - f[d][t];
+                        }
+                        slack -= h * (h >= 0 ? hi[d] : lo[d]);
+                    }
+                    for (int x = 0; x < 3; x++)
+                        for (int y = 3; y < 6; y++) {
+                            int i = key[x] - '0', j = key[y] - '0';
+                            int off = red - (i == 6) - (j == 6);
+                            I best = none;
+                            for (int r = 0; r <= 2; r++)
+                                for (int k = 0; k <= 10; k++) {
+                                    I w = weight[i][j][k][r];
+                                    if (w == none)
+                                        continue;
+                                    int e = k + degree[i] + degree[j] - 1;
+                                    int t = r == 1 ? 2 * (i == 6 || j == 6) : 1;
+                                    for (int endpoint : {x, y}) {
+                                        int s = endpoint / 3, tip = endpoint == x ? j : i;
+                                        bool can = true;
+                                        I val = gamma * off * e - w;
+                                        for (int m = 3 * s; m < 3 * s + 3; m++)
+                                            if (m != endpoint) {
+                                                int d = key[m] - '0';
+                                                if (k && hi[d] == 0)
+                                                    can = false;
+                                                val += k * (u[d] + rate[s][d][tip] +
+                                                            (degree[d] == 1) * b * t);
+                                            }
+                                        if (can)
+                                            best = min(best, val);
+                                    }
+                                }
+                            check(best != none, "empty cell");
+                            slack += best;
+                        }
+                    check(slack > 0, "grid inequality at " + key);
+                    grid_min = min(grid_min, slack);
+                    count++;
+                }
+        check(count == 3570, "grid template count");
+        cout << g << " grids: " << count << " templates, exact minimum margin " << grid_min << endl;
+    }
+};
+
+Cert certs[] = {Cert(93), Cert(94)};
+constexpr U bit(int i) { return 1u << i; }
+int edge_id[7][7]{};
+int graphs = 0, ordered = 0;
+I assignments = 0;
+struct AxisGraph {
+    U miss[7]{};
+    int d[7]{}, label[7]{}, a[7]{}, active[7]{};
+    int need[128]{}, total[128]{};
+    int e = 0, m = 0, red = 0;
+    struct Terms {
+        I fixed = 0, coefficient[7]{};
+    } cache[128][2];
+    bool seen[128]{};
+    int cost[7][13]{};
+
+    void prepare(U tag) {
+        for (int t = 0; t < 2; t++) {
+            const Cert &p = certs[t];
+            Terms &z = cache[tag][t];
+            z.fixed = 4 * p.b * m - p.alpha * e - p.beta - p.gamma * (p.g + e) * red;
+            for (int i = 0; i < 7; i++) {
+                int s = label[i];
+                z.coefficient[i] = -(2 * p.b * (d[i] > 0) + min(d[i], 2) * p.u[s]);
+                for (int j = 0; j < 7; j++)
+                    if (i != j && !(miss[i] & bit(j))) {
+                        z.coefficient[i] -= p.f[s][label[j]];
+                        if (i < j) {
+                            int k = e + 1 - d[i] - d[j];
+                            check(0 <= k && k <= 10, "crossing count");
+                            I w = p.weight[s][label[j]][k][min(red, 2)];
+                            check(w != none, "unlisted cell type");
+                            z.fixed += w;
+                        }
+                    }
+            }
+        }
+        seen[tag] = true;
+    }
+
+    int additional(U small, U exempt) const {
+        // Return -1 if we can charge two units of unused excess.
+        // Otherwise return a bit mask of all available triple types.
+        U present = exempt;
+        for (int i = 0; i < 7; i++)
+            if (a[i] > 0 && active[i] > 0 && (a[i] != 4 || d[i] <= 1))
+                present |= bit(i);
+        int required[7]{};
+        for (U x = small; x; x &= x - 1) {
+            U y = present & miss[countr_zero(x)];
+            if (popcount(y) == 2)
+                for (; y; y &= y - 1)
+                    required[countr_zero(y)]++;
+        }
+        for (int i = 0; i < 7; i++)
+            if (required[i] > 0 && !(exempt & bit(i)) && required[i] + 2 > active[i])
+                return -1;
+        bool changed;
+        do {
+            changed = false;
+            for (int i = 0; i < 7; i++)
+                if (((present & ~exempt) & bit(i)) &&
+                    popcount(miss[i] & present) < (a[i] == 4 ? 4 : 2)) {
+                    present ^= bit(i);
+                    changed = true;
+                }
+        } while (changed);
+        if (small & ~present)
+            return -1;
+        int types = 0;
+        for (U x = small; x; x &= x - 1) {
+            int i = countr_zero(x);
+            for (U y = (x & (x - 1)) & miss[i]; y; y &= y - 1) {
+                int j = countr_zero(y);
+                for (U z = (y & (y - 1)) & miss[j]; z; z &= z - 1) {
+                    int k = countr_zero(z);
+                    int n = (d[i] > 0) + (d[j] > 0) + (d[k] > 0);
+                    if (n)
+                        types |= bit(n == 1 ? d[i] + d[j] + d[k] : 4);
+                }
+            }
+        }
+        return types;
+    }
+
+    void evaluate(U tag, int sum, int c, U exempt, U small) {
+        assignments++;
+        if (!seen[tag])
+            prepare(tag);
+        int diff = sum - 2 * (21 - e);
+        int extra = small ? additional(small, exempt) : 0;
+        for (int t = 0; t < 2; t++) {
+            Cert &p = certs[t];
+            const Terms &z = cache[tag][t];
+            I plus = 0;
+            if (extra < 0)
+                plus = 2 * p.tau;
+            else
+                for (int i = 1; i <= 4; i++)
+                    if (extra & bit(i))
+                        plus = max(plus, p.bonus[i]);
+            I margin = z.fixed + p.eta * diff + max(2 * p.tau * diff, c * p.tau + plus);
+            for (int i = 0; i < 7; i++)
+                margin += a[i] * z.coefficient[i];
+            if (margin <= 0)
+                throw runtime_error("point inequality");
+            p.point_min = min(p.point_min, margin);
+        }
+    }
+    // Enumerate a directly in reverse order. There is no objective-dependent
+    // pruning, no dynamic program and no prescribed cap on the point excess.
+    void assign(int i, U tag, U low, U zero, int c, U exempt, U small) {
+        if (i < 0) {
+            evaluate(tag, total[127], c, exempt, small);
+            return;
+        }
+        U chosen = 127u ^ (bit(i + 1) - 1);
+        int low_bound = 0;
+        for (U s = chosen;; s = (s - 1) & chosen) {
+            low_bound = max(low_bound, need[s | bit(i)] - total[s]);
+            if (!s)
+                break;
+        }
+        low_bound = max(low_bound, popcount(miss[i] & low) + popcount(miss[i] & zero));
+        bool low_ok = true, zero_ok = true;
+        for (U x = miss[i] & chosen; x; x &= x - 1) {
+            int j = countr_zero(x);
+            int rem = a[j] - popcount(miss[j] & low) - popcount(miss[j] & zero);
+            if (rem < 1)
+                low_ok = false;
+            if (rem < 2)
+                zero_ok = false;
+        }
+        for (int v = low_bound; v <= 12 - 2 * d[i]; v++) {
+            if (v == 1 || (v < 4 && !low_ok) || (!v && !zero_ok))
+                continue;
+            a[i] = v;
+            active[i] = 12 - 2 * d[i] - v;
+            label[i] = d[i] == 1 && !v ? 5 : d[i] == 2 && v >= 5 ? 7 : d[i];
+            if (i) {
+                for (U s = chosen;; s = (s - 1) & chosen) {
+                    total[s | bit(i)] = total[s] + v;
+                    if (!s)
+                        break;
+                }
+            } else
+                total[127] = total[126] + v;
+            int fee = cost[i][v];
+            assign(i - 1, tag | (label[i] != d[i] ? bit(i) : 0), low | (v < 4 ? bit(i) : 0),
+                   zero | (!v ? bit(i) : 0), c + fee, exempt | (fee ? bit(i) : 0),
+                   small | (v == 2 && d[i] <= 3 ? bit(i) : 0));
+        }
+    }
+    void verify() {
+        m = e * (e - 1) / 2;
+        for (int i = 0; i < 7; i++) {
+            m -= d[i] * (d[i] - 1) / 2;
+            red += (d[i] == 6);
+            for (int v = 0; v <= 12 - 2 * d[i]; v++) {
+                int h = 12 - 2 * d[i] - v;
+                cost[i][v] = (h == 1 || h == 3) ? 3 : h == 2 ? 2 : h % 2;
+            }
+        }
+        check(2 * m >= 30 * (red - 1) + 2 * (e - 6), "red estimate");
+        for (U s = 1; s < 128; s++) {
+            int count = 0;
+            for (U x = s; x; x &= x - 1)
+                count += popcount(miss[countr_zero(x)] & s);
+            need[s] = count;
+        }
+        assign(6, 0, 0, 0, 0, 0, 0);
+    }
+};
+
+int main() {
+    int count = 0;
+    for (int i = 0; i < 7; i++)
+        for (int j = 0; j < i; j++)
+            edge_id[i][j] = edge_id[j][i] = count++;
+    vector<bool> done(bit(21), false);
+    for (U code = 0; code < bit(21); code++) {
+        if (done[code])
+            continue;
+        AxisGraph h;
+        for (int i = 0; i < 7; i++)
+            for (int j = 0; j < i; j++) {
+                if (code & bit(edge_id[i][j])) {
+                    h.d[i]++;
+                    h.d[j]++;
+                    h.e++;
+                } else {
+                    h.miss[i] |= bit(j);
+                    h.miss[j] |= bit(i);
+                }
+            }
+        if (!is_sorted(h.d, h.d + 7) || find(h.d, h.d + 7, 5) != h.d + 7)
+            continue;
+        if (h.d[1] == 0 && h.d[2] == 4 && h.d[6] == 4)
+            continue;
+        array<int, 7> perm = {0, 1, 2, 3, 4, 5, 6};
+        do {
+            bool preserves = true;
+            for (int i = 0; i < 7; i++)
+                if (h.d[i] != h.d[perm[i]])
+                    preserves = false;
+            if (!preserves)
+                continue;
+            U other = 0;
+            for (int i = 0; i < 7; i++)
+                for (int j = 0; j < i; j++)
+                    if (code & bit(edge_id[i][j]))
+                        other |= bit(edge_id[perm[i]][perm[j]]);
+            if (!done[other])
+                ordered++;
+            done[other] = true;
+        } while (next_permutation(perm.begin(), perm.end()));
+        graphs++;
+        h.verify();
+        if (graphs % 100 == 0)
+            cout << graphs << " graphs, " << assignments << " assignments" << endl;
+    }
+    check(ordered == 12417 && graphs == 587, "graph count");
+    cout << graphs << " representatives, " << assignments << " assignments" << endl;
+    for (auto &p : certs) {
+        p.grids();
+        cout << p.g << " point minimum " << p.point_min << endl;
+    }
+    // The pointwise red estimate checked above and M <= n give the bound
+    // on R when n <= 1242 and g >= 94. The remaining gap is affine in g.
+    const I limit = 1242;
+    I maxred = (2 * limit + 42 * 99 - 18 * 94) / 90;
+    check(maxred == 55 && limit == 2079 - 9 * 93, "global bounds");
+    for (auto &p : certs) {
+        I g = p.g;
+        I D = 2 * (limit - 2079 + 9 * g);
+        I Q = p.eta + 6 * p.tau;
+        I gap = 9 * g * p.alpha + 99 * p.beta - Q * D;
+        check(gap > 0, "case not excluded");
+        cout << "g = " << g << ", D <= " << D << ", gap " << gap << endl;
+        if (g == 94) {
+            I slope = 9 * p.alpha - 3 * maxred * p.gamma - 18 * Q;
+            check(slope >= 0, "negative slope");
+            cout << "gap grows by at least " << slope << " per additional grid" << endl;
+        }
+    }
+    cout << "With 3 | n, this proves n >= 1245." << endl;
+}

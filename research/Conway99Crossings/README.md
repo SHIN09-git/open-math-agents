@@ -3,20 +3,20 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge 1242.
+n\ge1245.
 $$
 
-This implies at least **210,528 induced hexagons** and at most **972 induced triangular prisms**. It does not decide existence of the graph. No symmetry or prescribed subgraph is assumed.
+This implies at least **210,531 induced hexagons** and at most **971 induced triangular prisms**. It does not decide existence of the graph. No symmetry or prescribed subgraph is assumed.
 
-[中文说明](README.zh.md) · [Proof of 1,242](excess.md) · [Integer verifier](excess.py) · [Cell weights](excess_cells.txt) · [Tip weights](excess_tips.txt)
+[中文说明](README.zh.md) · [Proof of 1,245](incidence.md) · [Python verifier](incidence.py) · [Independent C++20 check](incidence/audit.cpp) · [Integer tables](incidence/)
 
-For the bound 1,242, read §§1–3 below and the [line-by-line excess argument](excess.md), then run `python -B excess.py` here with Python 3.10 or later. No external packages or network access are needed. The program checks finite inequalities. The graph reductions are mathematical arguments.
+Read §1–3 below, the local reductions in [the excess argument](excess.md) and the [red-line identity](incidence.md). Run `python -B incidence.py` here with Python 3.10 or later. No external packages or network access are needed. The program checks finite inequalities. The graph reductions are mathematical arguments.
 
-The earlier certificates give a steeper bound when the grid count is high and analyze the zero-excess case. Run `python -B verify.py` for §§4–5, and `python -B zero.py` for [zero excess](zero.md).
+The earlier certificates can be run separately. Use `python -B verify.py` for §4–5 and the high-grid bound, `python -B zero.py` for [zero excess](zero.md), and `python -B excess.py` for [the bound $n>g+1146$](excess.md).
 
 ## Context
 
-We use the grid and crossing method of [Cinna Davis](https://github.com/1337isnot1337/conway-99/blob/483b97d5f3799a25b64244ab7a628b11eacfd485/grid_intersections.md) and the subsequent notes [on the first crossing count](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/proof/), [red lines](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/refinement/) and [the lower bound 1,224](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/crossings/). These sources give the main definitions and several of the reductions in §§1–3. We give details so the finite verification can be read on its own.
+We use the grid and crossing method of [Cinna Davis](https://github.com/1337isnot1337/conway-99/blob/483b97d5f3799a25b64244ab7a628b11eacfd485/grid_intersections.md) and the subsequent notes [on the first crossing count](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/proof/), [red lines](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/refinement/) and [the lower bound 1,224](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/crossings/). These sources give the main definitions and several of the reductions in `1–3. We give details so the finite verification can be read on its own.
 
 Two changes matter here. A three-common-neighbor obstruction removes the exceptional loss for a pair of low-degree lines. Also, at each of the three tips of a line in a grid, the number of usable crossings has its own upper bound. We combine these bounds with weights that depend on the degree of the transverse line. Linear programming helped find the weights. Only integer inequalities enter the proof.
 
@@ -229,10 +229,12 @@ If $g\le94$, (2) gives $n\ge2079-9g\ge1233$. If $g\ge95$, (9) gives $n>1239$, he
 
 The [zero-excess argument](zero.md) proves that $D=0$ forces $g\le93$. This excludes 1,233, so $3\mid n$ gives **$n\ge1236$**. The second certificate uses parity of the number of mixed mate pairs and separates two types of degree-two line.
 
-## 6. The stronger lower bound
+## 6. Refinements and six-vertex counts
 
 The [line-by-line excess argument](excess.md) gives $n>g+1146$. This uses a case in which three small lines force pairs that cannot be used at a crossing. If $g\ge94$ this gives $n>1240$, hence $n\ge1242$ by divisibility. If $g\le93$, (2) already gives $n\ge1242$. Equality at 1,242 requires $93\le g\le95$.
 
-There are $99\cdot84/4=2079$ squares because each nonadjacent pair determines one square and each square has two diagonals. Completing opposite sides to lines counts each pair in $n$ once and each triangular prism three times. The prism count is $(4158-n)/3\le972$. Finally, in [R. Reimbayev, *The Subgraphs of Order Six of the Family of Strongly Regular Graphs with Parameters $\lambda=1$ and $\mu=2$*, pp. 3, 6](https://arxiv.org/pdf/2508.03377v2#page=6), the counts $n_3,n_{12}$ are our $n$ and the induced hexagon count. Substituting 99 and 14 in the formula for $n_{12}$ gives $209286+n\ge210528$.
+The [red-line identity](incidence.md) uses the fact that the grids on a red line partition its external neighbors. It rules out $n\le1242$ in two cases, $g=93$ and $g\ge94$. Smaller grid counts already give $n\ge1251$ by (2). Thus **$n\ge1245$**.
+
+There are $99\cdot84/4=2079$ squares because each nonadjacent pair determines one square and each square has two diagonals. Completing opposite sides to lines counts each pair in $n$ once and each triangular prism three times. The prism count is $(4158-n)/3\le971$. Finally, in [R. Reimbayev, *The Subgraphs of Order Six of the Family of Strongly Regular Graphs with Parameters $\lambda=1$ and $\mu=2$*, pp. 3, 6](https://arxiv.org/pdf/2508.03377v2#page=6), the counts $n_3,n_{12}$ are our $n$ and the induced hexagon count. Substituting 99 and 14 in the formula for $n_{12}$ gives $209286+n\ge210531$.
 
 The certificates are finite computations with written reductions. They have not been checked by a proof assistant or independently peer reviewed.

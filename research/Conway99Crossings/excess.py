@@ -1,6 +1,7 @@
 """Integer verification of n > g + 1146. See excess.md for the graph reductions."""
 
 from collections import defaultdict
+from dataclasses import dataclass
 from itertools import combinations, combinations_with_replacement, product
 from math import comb
 
@@ -41,7 +42,23 @@ def charge(r, a):
     return active % 2
 
 
-def extra(deg, ng, values):
+@dataclass(frozen=True)
+class Parameters:
+    alpha: int
+    beta: int
+    b: int
+    eta: int
+    tau: int
+    bonus: tuple
+    u: dict
+    f: dict
+    # Only the incidence certificates use a reference grid count, the
+    # corresponding red-line identity and the two strengthened point tests.
+    reference: int | None = None
+    gamma: int = 0
+
+
+def extra(par, deg, ng, values):
     # On a nonedge, an opposite inactive count below four requires at least
     # one unit of deficit here. An opposite zero requires two.
     for i in range(7):
@@ -58,13 +75,26 @@ def extra(deg, ng, values):
         i for i in range(7) if 0 < values[i] < 12 - 2 * deg[i]
         and (values[i] != 4 or deg[i] <= 1)
     }
+    if par.reference is not None:
+        # Two candidates force both nonedges to be mixed. If a zero-charge
+        # partner is used, its m <= h - 2 since z >= 1.
+        required = [0] * 7
+        for i in small:
+            candidates = available & ng[i]
+            if len(candidates) == 2:
+                for j in candidates:
+                    required[j] += 1
+        for j, count in enumerate(required):
+            if count and j not in exempt and count + 2 > 12 - 2 * deg[j] - values[j]:
+                return 2 * par.tau
+
     while True:
         keep = exempt | {
             i for i in available
             if len(available & ng[i]) >= (4 if values[i] == 4 else 2)
         }
         if any(i not in keep for i in small):
-            return 2 * TAU
+            return 2 * par.tau
         if keep == available:
             break
         available = keep
@@ -75,11 +105,11 @@ def extra(deg, ng, values):
         if i in ng[j] and j in ng[k] and k in ng[i]:
             positive = [deg[t] for t in (i, j, k) if deg[t]]
             if positive:
-                gain = max(gain, BONUS[4 if len(positive) > 1 else positive[0]])
+                gain = max(gain, par.bonus[4 if len(positive) > 1 else positive[0]])
     return gain
 
 
-def trials(deg, edges, weights, keys):
+def trials(par, deg, edges, weights, keys):
     """Try every label vector. Record the cell types before testing any scores."""
     if deg == (0, 0, 4, 4, 4, 4, 4):
         return  # Excluded by the incidence identity in excess.md.
@@ -104,27 +134,29 @@ def trials(deg, edges, weights, keys):
             if upper[s] < need[s]:
                 break
         else:
-            coeff = [ETA - 2 * B * (d > 0) - min(2, d) * U.get(t, 0)
+            coeff = [par.eta - 2 * par.b * (d > 0) - min(2, d) * par.u.get(t, 0)
                      for d, t in zip(deg, labels)]
-            fixed = 4 * B * m - ALPHA * e - BETA - ETA * need[-1]
+            fixed = 4 * par.b * m - par.alpha * e - par.beta - par.eta * need[-1]
+            if par.reference is not None:
+                fixed -= par.gamma * deg.count(6) * (par.reference + e)
             for i, j in edges:
                 s, t = labels[i], labels[j]
                 pair = tuple(sorted((s, t)))
                 k = e + 1 - deg[i] - deg[j]
                 keys[pair].add((k, r))
                 fixed += weights[pair + (k, r)]
-                coeff[i] -= F[s, t]
-                coeff[j] -= F[t, s]
+                coeff[i] -= par.f[s, t]
+                coeff[j] -= par.f[t, s]
             yield labels, ng, need, fixed, coeff
 
 
-def point_bound(deg, labels, ng, need, fixed, coeff):
+def point_bound(par, deg, labels, ng, need, fixed, coeff):
     """Return a lower bound on the point margin by an integer branch and bound."""
     cap = [CAP[t] for t in labels]
     choices = []
     for i, t in enumerate(labels):
         low = max(LOW[t], sum(2 for j in ng[i] if cap[j] == 0))
-        choices.append([(a, coeff[i] * a + TAU * charge(6 - deg[i], a))
+        choices.append([(a, coeff[i] * a + par.tau * charge(6 - deg[i], a))
                         for a in range(low, cap[i] + 1) if a != 1])
     order = sorted(range(7), key=lambda i: (-coeff[i], len(choices[i])))
     target = need[-1]
@@ -160,8 +192,15 @@ def point_bound(deg, labels, ng, need, fixed, coeff):
         if margin > 0:
             return margin
         if k == 7:
-            cost = extra(deg, ng, values)
-            return empty if cost is None else total + cost
+            cost = extra(par, deg, ng, values)
+            if cost is None:
+                return empty
+            if par.reference is not None:
+                # The base cost already includes tau * sum(C). Here -remaining
+                # equals the local excess D_p^*.
+                charges = sum(charge(6 - d, a) for d, a in zip(deg, values))
+                cost = max(cost, par.tau * (-2 * remaining - charges))
+            return total + cost
         i = order[k]
         bit = 1 << i
         local = empty
@@ -178,15 +217,16 @@ def point_bound(deg, labels, ng, need, fixed, coeff):
     return visit(0, fixed, target)
 
 
-def grid_bound(grid, weights, prices, keys):
+def grid_bound(par, grid, weights, prices, keys):
     """Use separate minima over the possible types and directions in each cell."""
     surplus = 0
     for side in (0, 1):
         for d in grid[side]:
-            h = sum(prices.get((side, d, t), 0) - F[d, t] for t in grid[1 - side])
+            h = sum(prices.get((side, d, t), 0) - par.f[d, t] for t in grid[1 - side])
             surplus -= max(CAP[d] * h, LOW[d] * h)
     for i, j in product(*grid):
         a, b = sorted((i, j))
+        off = sum(side.count(6) for side in grid) - (i == 6) - (j == 6)
         scores = []
         for k, r in keys[a, b]:
             bonus = 1 if r != 1 else 2 * (6 in (i, j))
@@ -195,21 +235,25 @@ def grid_bound(grid, weights, prices, keys):
                 hit.remove(through)
                 if k and any(CAP[s] == 0 for s in hit):
                     continue
-                cost = sum(U[d] + (DEG[d] == 1) * B * bonus + prices.get((side, d, tip), 0)
+                cost = sum(par.u[d] + (DEG[d] == 1) * par.b * bonus + prices.get((side, d, tip), 0)
                            for d in hit)
-                scores.append(k * cost - weights[a, b, k, r])
+                e = k + DEG[i] + DEG[j] - 1
+                scores.append(k * cost - weights[a, b, k, r] + par.gamma * e * off)
         if not scores:
             return None
         surplus += min(scores)
     return surplus
 
 
-def main():
-    weights, prices = read_tables("excess_")
-    ensure(min(B, ETA, TAU, *U.values(), *BONUS) >= 0, "negative multiplier")
-    ensure(max(BONUS) <= 2 * TAU and BONUS[4] <= 4 * B, "triple charge")
+def check_local(par, prefix):
+    """Check every point and grid inequality for this set of multipliers."""
+    weights, prices = read_tables(prefix)
+    ensure(min(par.b, par.eta, par.tau, par.gamma, *par.u.values(), *par.bonus) >= 0,
+           "negative multiplier")
+    ensure(par.reference is not None or par.gamma == 0, "missing reference")
+    ensure(max(par.bonus) <= 2 * par.tau and par.bonus[4] <= 4 * par.b, "triple charge")
     for d in (1, 2, 3):
-        ensure(BONUS[d] <= 2 * B + min(2, d) * U[d], "single positive line", d)
+        ensure(par.bonus[d] <= 2 * par.b + min(2, d) * par.u[d], "single positive line", d)
 
     keys = defaultdict(set)
     count = 0
@@ -217,8 +261,8 @@ def main():
     for deg, edges in representatives():
         if deg != (0, 0, 4, 4, 4, 4, 4):
             count += 1
-        for test in trials(deg, edges, weights, keys):
-            value = point_bound(deg, *test)
+        for test in trials(par, deg, edges, weights, keys):
+            value = point_bound(par, deg, *test)
             ensure(value > 0, "point test", deg, edges, test[0], value)
             bounds.append(value)
     ensure(sum(map(len, keys.values())) == len(weights), "unused cell weight")
@@ -226,11 +270,15 @@ def main():
     print(f"Every point margin is at least {min(bounds)}")
     grids = list(combinations_with_replacement(combinations_with_replacement(LABELS, 3), 2))
     ensure(set(prices) <= set(grids), "unknown grid")
-    slacks = [grid_bound(g, weights, prices[g], keys) for g in grids]
+    slacks = [grid_bound(par, g, weights, prices[g], keys) for g in grids]
     possible = [s for s in slacks if s is not None]
     ensure(min(possible) > 0, "grid test", min(possible))
     print(f"{len(grids):,} grid templates, {len(possible):,} pass the cell test")
     print(f"Minimum grid margin = {min(possible)}")
+
+
+def main():
+    check_local(Parameters(ALPHA, BETA, B, ETA, TAU, BONUS, U, F), "excess_")
     q = ETA + 6 * TAU
     ensure(q > 0 and 9 * ALPHA == 20 * q and 99 * BETA == -1866 * q, "summation")
     print(f"Q = {q}. Summation gives D > 20g - 1866, hence n > g + 1146.")
