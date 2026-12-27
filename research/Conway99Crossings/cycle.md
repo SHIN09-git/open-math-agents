@@ -10,6 +10,8 @@ $$
 \|v_{ij}\|^2=7h_{ij}^\top Ph_{ij}=7(27+9-32)=28. \tag{24}
 $$
 
+The [four-bit proof](alternation.md) rules out every alternating cycle below in a single argument. It can replace the separate analyses of the remaining three labels.
+
 ## 1. Alternating signs
 
 Suppose four different lines $a,b,c,d$ through $p$ have oriented pairs $ab,bc,cd,da$ with
