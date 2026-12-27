@@ -26,6 +26,8 @@ void check(bool ok, const string &why) {
     if (!ok)
         throw runtime_error(why);
 }
+#include "resolution.hpp"
+
 I read_value(istream &file) {
     I x = 0;
     check(bool(file >> x) && -2000000000LL <= x && x <= 2000000000LL, "invalid coefficient");
@@ -248,7 +250,6 @@ struct Cert {
 
 vector<Cert> certs;
 bool cycles = false;
-constexpr I omega = 210330;
 constexpr U bit(int i) { return 1u << i; }
 int edge_id[7][7]{};
 int graphs = 0, ordered = 0;
@@ -333,9 +334,8 @@ struct AxisGraph {
         return types;
     }
 
-    // The masks are small enough to try all choices of the outside lines.
-    // Precompute -1 for an impossible triple, 1 for a failed assignment.
-    int test[128]{};
+    // Mark every superset of a forbidden triple of lines with a = 2.
+    bool rejected[128]{};
     U mixed[7]{};
     void prepare_triples() {
         for (int i = 0; i < 7; i++)
@@ -344,10 +344,8 @@ struct AxisGraph {
             if (popcount(x) != 3)
                 continue;
             bool triple = true, invalid = false;
-            int members[3]{}, n = 0;
             for (int j = 0; j < 7; j++)
                 if (x & bit(j)) {
-                    members[n++] = j;
                     if (popcount(miss[j] & x) != 2)
                         triple = false;
                     if (d[j] > 2)
@@ -355,32 +353,16 @@ struct AxisGraph {
                 }
             if (!triple)
                 continue;
-            bool can = false;
-            if (!invalid) {
-                for (int code = 0; code < 343 && !can; code++) {
-                    int z = code;
-                    U used = 0;
-                    bool ok = true;
-                    for (int m : members) {
-                        int w = z % 7;
-                        z /= 7;
-                        if ((x & bit(w)) || !(miss[w] & bit(m)) || ((used & bit(w)) && d[w] > 2)) {
-                            ok = false;
-                            break;
-                        }
-                        used |= bit(w);
-                        for (int j : members)
-                            if (j != m && !(miss[w] & ~(bit(m) | bit(j))))
-                                ok = false;
-                    }
-                    can = ok;
-                }
-            }
-            if (can)
-                continue;
-            for (U t = x; t < 128; t++)
-                if ((t & x) == x && test[t] != -1)
-                    test[t] = invalid ? -1 : 1;
+            int outside_misses = 0;
+            for (int j = 0; j < 7; j++)
+                if (!(x & bit(j)))
+                    outside_misses += popcount(miss[j] & ~x);
+            if (outside_misses < 4)
+                invalid = true;
+            if (invalid)
+                for (U t = x; t < 128; t++)
+                    if ((t & x) == x)
+                        rejected[t] = true;
         }
     }
     bool fails(U required, U positive, U small, U type34) const {
@@ -439,6 +421,20 @@ struct AxisGraph {
             min(a[0], a[1]) == 0 && max(a[0], a[1]) == 4 && count(a + 2, a + 5, 8) == 1 &&
             count(a + 2, a + 5, 4) == 2 && a[5] == 4 && a[6] == 4)
             return 6;
+        // The two five-vertex patterns of neighbors.md, section 3.
+        if (d[2] == 2 && d[4] == 2 && d[5] == 4 && a[0] == 2 && a[1] == 2 &&
+            count(a + 2, a + 5, 4) == 2 && count(a + 2, a + 5, 8) == 1 && a[5] == 4 &&
+            ((d[0] == 0 && d[1] == 0 && d[6] == 4 && a[6] == 4) ||
+             (d[0] == 1 && d[1] == 1 && d[6] == 6 && a[6] == 0)))
+            return 4;
+        // Sections 4 and 5 (first list).
+        if (d[0] == 0 && d[1] == 1 && d[2] == 2 && d[3] == 3 && d[4] == 4 && d[6] == 4 &&
+            a[0] == 0 && count(a + 1, a + 7, 4) == 6)
+            return 6;
+        if (d[0] == 0 && d[1] == 0 && d[2] == 2 && d[3] == 2 && d[4] == 3 && d[5] == 3 &&
+            d[6] == 4 && min(a[0], a[1]) == 0 && max(a[0], a[1]) == 4 && a[2] == 4 && a[3] == 4 &&
+            a[4] == 6 && a[5] == 6 && a[6] == 4)
+            return 6;
         if (diff && type34 && popcount(positive) == 1)
             return 4;
         U required = small | type34 | (diff ? 0u : two_active);
@@ -446,7 +442,7 @@ struct AxisGraph {
     }
     void evaluate(U tag, int sum, int c, U exempt, U small) {
         int diff = sum - 2 * (21 - e);
-        int units = 0, correction = 0;
+        int units = 0;
         if (cycles) {
             U twos = small, type34 = 0, two_active = 0;
             for (int i = 0; i < 7; i++) {
@@ -465,29 +461,12 @@ struct AxisGraph {
                     a[4] == 4 && a[5] == 4 && a[6] == 4)
                     return;
             }
-            if (test[twos] < 0)
+            if (d[0] == 0 && d[1] == 0 && d[2] == 2 && d[3] == 3 && d[4] == 3 && d[5] == 4 &&
+                d[6] == 4 && a[0] == 2 && a[1] == 2 && a[2] == 3)
+                return;
+            if (rejected[twos])
                 return;
             units = cycle_gain(small, exempt, diff, type34, two_active);
-            if (test[twos])
-                units = max(units, 2);
-            int cap = 0;
-            for (U x = twos; diff && x; x &= x - 1) {
-                int i = countr_zero(x);
-                if (d[i] > 2)
-                    continue;
-                int spare = 2;
-                for (U y = miss[i]; y; y &= y - 1) {
-                    int j = countr_zero(y);
-                    if (a[j] == 0) {
-                        spare = 0;
-                        break;
-                    }
-                    if (a[j] < 4)
-                        spare--;
-                }
-                cap += spare;
-            }
-            correction = 2 * test[twos] - min(diff, cap);
         }
         assignments++;
         if (!seen[tag])
@@ -516,8 +495,7 @@ struct AxisGraph {
                     if (extra & bit(i))
                         plus = max(plus, p.bonus[i]);
             plus = max(plus, units * p.tau);
-            I margin = z.fixed + p.eta * diff + max(2 * p.tau * diff, c * p.tau + plus) +
-                       omega * correction;
+            I margin = z.fixed + p.eta * diff + max(2 * p.tau * diff, c * p.tau + plus);
             for (int i = 0; i < 7; i++)
                 margin += a[i] * z.coefficient[i];
             if (margin <= 0)
@@ -618,6 +596,8 @@ int main(int argc, char **argv) {
     const bool patch = argc == 2 && string(argv[1]) == "--patch";
     cycles = argc == 2 && string(argv[1]) == "--cycle";
     check(ruling || patch || cycles || argc == 1, "usage: audit [--ruling|--patch|--cycle]");
+    if (cycles)
+        resolution::verify();
     if (patch || cycles) {
         certs.emplace_back(0, true, cycles ? "cycle" : "patch");
     } else if (ruling) {
@@ -682,10 +662,9 @@ int main(int argc, char **argv) {
     if (cycles) {
         const auto &p = certs.front();
         I Q = p.eta + 6 * p.tau;
-        check(omega > 0 && Q > 0 && 9 * p.alpha == 18 * Q && 99 * p.beta == -1626 * Q,
-              "cycle summation");
-        check(2 * 2079 - 1626 == 2 * 1266 && 1266 % 3 == 0, "cycle split");
-        cout << "D > 18g - 1626, n > 1266, 3 | n, n >= 1269." << endl;
+        check(Q > 0 && 9 * p.alpha == 18 * Q && 99 * p.beta == -1620 * Q, "cycle summation");
+        check(2 * 2079 - 1620 == 2 * 1269 && 1269 % 3 == 0, "cycle split");
+        cout << "D > 18g - 1620, n > 1269, 3 | n, n >= 1272." << endl;
         return 0;
     }
     if (patch) {

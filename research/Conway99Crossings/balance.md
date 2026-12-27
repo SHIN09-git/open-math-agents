@@ -3,12 +3,12 @@
 In a putative $\operatorname{srg}(99,14,1,2)$, let $n$ count unordered pairs of disjoint triangles with exactly two joining edges, and $g$ count induced $3\times3$ rook graphs. We obtain
 
 $$
-\boxed{D>18g-1626,\qquad n\ge1269.}
+\boxed{D>18g-1620,\qquad n\ge1272.}
 $$
 
 Here $D=2(n-2079+9g)$. [中文证明](balance.zh.md)
 
-We use the [geometric reductions](README.md#1-lines-grids-and-deficits), [line excess and weighted count](excess.md), [two local improvements](incidence.md#2-two-local-improvements), [ruling corrections](ruling.md) and [patch and projection tests](patch.md). Two new structural inputs are the [nineteen-point configuration](triple.md) and the [four-patch obstruction](cycle.md). We need only the tables in [cycle/](cycle/).
+We use the [geometric reductions](README.md#1-lines-grids-and-deficits), [line excess and weighted count](excess.md), [two local improvements](incidence.md#2-two-local-improvements), [ruling corrections](ruling.md) and [patch and projection tests](patch.md). The final reductions use [nineteen points](triple.md), [twelve corners](resolution.md), [alternating patch vectors](cycle.md) and [mate matchings](neighbors.md). We need only the tables in [cycle/](cycle/).
 
 ## 1. Two active triangles
 
@@ -65,27 +65,24 @@ Relative to $T$, the two mixed pairs over $p$ link to the other X. The isolated 
 
 ## 3. From local losses to one inequality
 
-Exclude the two impossible families in [(31)](cycle.md#7-two-impossible-families). For each point, reject a triple of pairwise nonadjacent lines with $a=2$ if any has degree above two, by [the triple lemma](triple.md#1-the-forced-edges). Put $I_p=1$ if some such triple fails the assignment test in [§2 of that lemma](triple.md), and zero otherwise. Define
+Exclude the [two families in (31)](cycle.md#7-two-impossible-families) and the [impossible assignment of §1](neighbors.md#1-one-impossible-assignment). For every triple of pairwise nonadjacent lines with $a=2$ use
 
 $$
-K_p=\sum_{\substack{T\ni p\\a_T=2,\ d_T\le2}}b_p(T).
+\max_{T\text{ in triple}}d_T\le2,\qquad
+\text{at most four grid edges among the remaining four labels}. \tag{29}
 $$
 
-Since $\sum I_p\le N$, [(23)](triple.md#4-global-count) gives
-
-$$
-\sum_p\left(2I_p-\min(D_p^*,K_p)\right)\le0. \tag{29}
-$$
+The first part is [the triple lemma](triple.md#1-the-forced-edges) and the second is the [twelve-corner obstruction](resolution.md). This certificate does not need the global assignment estimate (23).
 
 Take the largest applicable $J_p$ among zero, the earlier [triple bonuses](incidence.md#2-two-local-improvements) and the following amounts.
 
 | Condition | Amount |
 | --- | ---: |
-| The test in §2 fails, $I_p=1$, or the [positive-charge clique test](ruling.md#3-positive-excess-on-a-nonedge) applies | $2\tau$ |
-| (28) applies | $4\tau$ |
-| Any of the three multisets with [bound (26) in §§3–6](cycle.md#3-a-seven-line-consequence) occurs | $6\tau$ |
+| The test in §2 fails or the [positive-charge clique test](ruling.md#3-positive-excess-on-a-nonedge) applies | $2\tau$ |
+| (28) applies or one of the [two five-label patterns](neighbors.md#3-two-small-lines-in-a-five-vertex-clique-of-nonedges) occurs | $4\tau$ |
+| Any of the three multisets with [bound (26) in §§3–6](cycle.md#3-a-seven-line-consequence) occurs, or [§4 or the first list in §5](neighbors.md) applies | $6\tau$ |
 
-Each amount is bounded by $\tau\sum_{T\ni p}(E_T-C_T)$ except that a triple bonus may use spare crossing capacity. In particular $I_p=1$ forces positive excess on a zero-charge line. As before set
+Each amount is bounded by $\tau\sum_{T\ni p}(E_T-C_T)$ except that a triple bonus may use spare crossing capacity. As before set
 
 $$
 L_p=\max\left(\tau\sum_{T\ni p}C_T+J_p,\ 2\tau D_p^*\right).
@@ -96,27 +93,26 @@ Use exactly the [grid test with projection prices](patch.md#3-inserting-the-boun
 $$
 \begin{aligned}
 4Bm_p+\sum_{G\ni p}W(G,p)-\sum_{T\ni p}\theta_p(T)a_T
-+\eta D_p^*+L_p-3\mu r_p\\
-{}+\omega\big(2I_p-\min(D_p^*,K_p)\big)>\alpha e_p+\beta .
++\eta D_p^*+L_p-3\mu r_p>\alpha e_p+\beta .
 \end{aligned} \tag{30}
 $$
 
-Here $r_p$ counts red lines at $p$. The [coefficients](cycle/bound_coefficients.txt), [cell weights](cycle/bound_cells.txt), [tip prices](cycle/bound_tips.txt) and [projection prices](cycle/bound_axes.txt) use the formats in [the patch argument](patch.md#4-certificate-and-summation). The additional multiplier $\omega$ is in both programs.
+Here $r_p$ counts red lines at $p$. The [coefficients](cycle/bound_coefficients.txt), [cell weights](cycle/bound_cells.txt), [tip prices](cycle/bound_tips.txt) and [projection prices](cycle/bound_axes.txt) use the formats in [the patch argument](patch.md#4-certificate-and-summation).
 
 $$
 \begin{aligned}
-\alpha&=6600000,&\beta&=-54200000,&B&=112729,\\
-\eta&=710268,&\tau&=431622,&\mu&=238270,&\omega&=210330.
+\alpha&=6600000,&\beta&=-54000000,&B&=89887,\\
+\eta&=850206,&\tau&=408299,&\mu&=275571.
 \end{aligned}
 $$
 
-Set $Q=\eta+6\tau=3300000$. Sum (30) as in [the ruling argument](ruling.md#2-local-tests-and-summation). The grid terms and the red-line correction leave at most the negative of the spare capacity used by the triple bonuses. The sum of $L_p$ is at most $6\tau D$ plus that capacity. The last correction sums to at most zero by (29). Hence
+Set $Q=\eta+6\tau=3300000$. Sum (30) as in [the ruling argument](ruling.md#2-local-tests-and-summation). The grid terms and the red-line correction leave at most the negative of the spare capacity used by the triple bonuses. The sum of $L_p$ is at most $6\tau D$ plus that capacity. Hence
 
 $$
-QD>9g\alpha+99\beta=Q(18g-1626).
+QD>9g\alpha+99\beta=Q(18g-1620).
 $$
 
-Substitution of $D=2n-4158+18g$ cancels the grid count. We obtain $2n>2532$. Since $3\mid n$, it follows that $n\ge1269$.
+Substitution of $D=2n-4158+18g$ cancels the grid count. We obtain $2n>2538$. Since $3\mid n$, it follows that $n\ge1272$.
 
 ## 4. Reproduction
 
@@ -129,4 +125,4 @@ g++ -O3 -std=c++20 audit.cpp -o audit
 ./audit --cycle
 ```
 
-The [Python check](cycle.py) uses $\eta-\omega$ on $D_p^*$ and restores $\omega(2I_p+\max(0,D_p^*-K_p))$ on completed assignments. This remainder is nonnegative, so pruning with the reduced coefficient is valid. It covers 587 point graphs, 6,910 label assignments and 350 cell types, with point margin at least **9**. The [C++20 check](incidence/audit.cpp) directly evaluates the correction. It tests 325,199,397 assignments and finds exact minimum point margin **1,009**. Of the 3,570 grid templates, 489 fail the forced-zero condition. Both programs find minimum margin **537** on the remaining 3,081.
+Both programs first reproduce the [partition table](resolution.md#3-enumerating-the-candidates). The [Python check](cycle.py) uses lower bounds on partial assignments. It covers 587 point graphs, 6,910 label assignments and 350 cell types, with point margin at least **78**. The [C++20 check](incidence/audit.cpp) evaluates the point inequality on 325,199,033 assignments and finds exact minimum point margin **8,811**. Of the 3,570 grid templates, 489 fail the forced-zero condition. Both programs find minimum margin **555** on the remaining 3,081.

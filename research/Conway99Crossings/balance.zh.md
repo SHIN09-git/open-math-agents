@@ -1,12 +1,12 @@
-# 用线上的超额和三元组限制得到下界 1,269
+# 用线上的超额和三元组限制得到下界 1,272
 
 假设存在强正则图 $\operatorname{srg}(99,14,1,2)$。记 $n$ 为互不相交且恰好由两条边相连的无序三角形对数，$g$ 为诱导的 $3\times3$ 车图数，$D=2(n-2079+9g)$。这里证明
 
 $$
-\boxed{D>18g-1626,\qquad n\ge1269.}
+\boxed{D>18g-1620,\qquad n\ge1272.}
 $$
 
-沿用[局部图与交叉计数](README.zh.md)、[线上的超额](excess.zh.md)、[两项加强的点检查](incidence.zh.md)、[平行线修正](ruling.zh.md)及[九点子图和投影](patch.zh.md)中的推导。另需[十九点构型](triple.zh.md)和[四个向量交替变号的限制](cycle.zh.md)。数值部分只需要 [cycle 目录](cycle/)中的四份表。[英文版](balance.md)
+沿用[局部图与交叉计数](README.zh.md)、[线上的超额](excess.zh.md)、[两项加强的点检查](incidence.zh.md)、[平行线修正](ruling.zh.md)及[九点子图和投影](patch.zh.md)中的推导。另需[十九点构型](triple.zh.md)、[十二角点](resolution.zh.md)、[四个向量交替变号的限制](cycle.zh.md)和[配偶匹配](neighbors.zh.md)。数值部分只需要 [cycle 目录](cycle/)中的四份表。[英文版](balance.md)
 
 ## 一、恰有两个活跃三角形时
 
@@ -69,27 +69,24 @@ $$
 
 ## 三、汇总局部损失
 
-先排除[式 (31) 中的两类组合](cycle.zh.md)。对三条两两不相邻、各有 $a=2$ 的线，若某条度数超过二，直接由[十九点构型第一节](triple.zh.md)排除。若在 $p$ 处至少有一个这样的三元组无法通过该文第二节的选取条件，令 $I_p=1$，否则为零。令
+先排除[式 (31) 的两类组合](cycle.zh.md)和[配偶匹配第一节中的赋值](neighbors.zh.md)。对每个由三条两两不共网格且 $a=2$ 的线组成的三元组，用到两条限制。
 
 $$
-K_p=\sum_{\substack{T\ni p\\a_T=2,\ d_T\le2}}b_p(T).
+\max_{T\text{ in triple}}d_T\le2,\qquad
+|E(D_p[\text{other four labels}])|\le4. \tag{29}
 $$
 
-由于 $\sum_p I_p$ 不超过选取失败的三元组总数，由[式 (23)](triple.zh.md)得
-
-$$
-\sum_p\left(2I_p-\min(D_p^*,K_p)\right)\le0. \tag{29}
-$$
+第一条来自[十九点构型](triple.zh.md)第一节，第二条表示其余四条线之间至多有四条网格边，见[十二角点引理](resolution.zh.md)。这次无需使用全图选取估计 (23)。
 
 在零、此前的[三元组奖励](incidence.zh.md)和下表中适用的各项之间取最大值，记为 $J_p$。
 
 | 条件 | 可用值 |
 | --- | ---: |
-| 第二节检查失败，或 $I_p=1$，或满足[正超额条件](ruling.zh.md) | $2\tau$ |
-| 满足式 (28) 的条件 | $4\tau$ |
-| 出现[第三至六节](cycle.zh.md)中满足式 (26) 的三种组合之一 | $6\tau$ |
+| 第二节检查失败，或满足[正超额条件](ruling.zh.md) | $2\tau$ |
+| 满足式 (28) 的条件或[配偶匹配第三节](neighbors.zh.md)的条件 | $4\tau$ |
+| 出现[第三至六节](cycle.zh.md)中满足式 (26) 的三种组合之一，或满足[配偶匹配第四节或第五节第一类](neighbors.zh.md)的条件 | $6\tau$ |
 
-除三元组奖励可以占用未使用的交叉容量外，各项都不超过 $\tau\sum_{T\ni p}(E_T-C_T)$。其中 $I_p=1$ 意味着至少有一条 $C_T=0$ 的线有正超额。仍取
+除三元组奖励可以占用未使用的交叉容量外，各项都不超过 $\tau\sum_{T\ni p}(E_T-C_T)$。仍取
 
 $$
 L_p=\max\left(\tau\sum_{T\ni p}C_T+J_p,\ 2\tau D_p^*\right).
@@ -100,27 +97,26 @@ $$
 $$
 \begin{aligned}
 4Bm_p+\sum_{G\ni p}W(G,p)-\sum_{T\ni p}\theta_p(T)a_T
-+\eta D_p^*+L_p-3\mu r_p\\
-{}+\omega\big(2I_p-\min(D_p^*,K_p)\big)>\alpha e_p+\beta .
++\eta D_p^*+L_p-3\mu r_p>\alpha e_p+\beta .
 \end{aligned} \tag{30}
 $$
 
-$r_p$ 为过 $p$ 的红线数。[系数](cycle/bound_coefficients.txt)、[格点权重](cycle/bound_cells.txt)、[尖点价格](cycle/bound_tips.txt)和[投影价格](cycle/bound_axes.txt)的格式见[九点子图与投影](patch.zh.md)。新增的 $\omega$ 直接写在两份程序中。
+$r_p$ 为过 $p$ 的红线数。[系数](cycle/bound_coefficients.txt)、[格点权重](cycle/bound_cells.txt)、[尖点价格](cycle/bound_tips.txt)和[投影价格](cycle/bound_axes.txt)的格式见[九点子图与投影](patch.zh.md)。
 
 $$
 \begin{aligned}
-\alpha&=6600000,&\beta&=-54200000,&B&=112729,\\
-\eta&=710268,&\tau&=431622,&\mu&=238270,&\omega&=210330.
+\alpha&=6600000,&\beta&=-54000000,&B&=89887,\\
+\eta&=850206,&\tau&=408299,&\mu&=275571.
 \end{aligned}
 $$
 
-令 $Q=\eta+6\tau=3300000$。按[平行线计数第二节](ruling.zh.md)对式 (30) 求和。网格项和红线修正抵消三元组奖励所用的剩余容量，$L_p$ 的总和至多是 $6\tau D$ 加上这部分容量。最后一项的和由式 (29) 得知非正。于是
+令 $Q=\eta+6\tau=3300000$。按[平行线计数第二节](ruling.zh.md)对式 (30) 求和。网格项和红线修正抵消三元组奖励所用的剩余容量，$L_p$ 的总和至多是 $6\tau D$ 加上这部分容量。于是
 
 $$
-QD>9g\alpha+99\beta=Q(18g-1626).
+QD>9g\alpha+99\beta=Q(18g-1620).
 $$
 
-代入 $D=2n-4158+18g$，两边的网格数恰好消去，得到 $2n>2532$。再由 $3\mid n$ 得 $n\ge1269$。
+代入 $D=2n-4158+18g$，两边的网格数恰好消去，得到 $2n>2538$。再由 $3\mid n$ 得 $n\ge1272$。
 
 ## 四、复算
 
@@ -133,4 +129,4 @@ g++ -O3 -std=c++20 audit.cpp -o audit
 ./audit --cycle
 ```
 
-[Python 程序](cycle.py)在部分赋值时把 $D_p^*$ 的系数降为 $\eta-\omega$，在完整赋值时加回非负的 $\omega(2I_p+\max(0,D_p^*-K_p))$。检查覆盖 587 种局部图、6,910 种标签赋值和 350 种格点类型，点不等式的余量至少为 **9**。[C++20 程序](incidence/audit.cpp)直接计算修正项，检查 325,199,397 种赋值，点不等式的最小余量为 **1,009**。3,570 种网格模板中有 489 种违反强制为零的条件。两套检查在其余 3,081 种模板上得到的最小余量均为 **537**。
+两套程序都先核查[十二个角点的分组表](resolution.zh.md)。[Python 程序](cycle.py)用部分赋值的下界剪枝。检查覆盖 587 种局部图、6,910 种标签赋值和 350 种格点类型，点不等式的余量至少为 **78**。[C++20 程序](incidence/audit.cpp)直接检查 325,199,033 种赋值，点不等式的最小余量为 **8,811**。3,570 种网格模板中有 489 种违反强制为零的条件。两套检查在其余 3,081 种模板上得到的最小余量均为 **555**。
