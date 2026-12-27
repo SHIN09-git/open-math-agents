@@ -38,14 +38,17 @@ void finish(istream &file) {
 
 struct Cert {
     int g;
+    bool use_clique;
+    string title;
     I alpha, beta, b, eta, tau, gamma = 0, mu = 0, bonus[5]{}, u[8]{}, f[8][8]{};
     I weight[8][8][11][3];
     using Prices = array<array<array<I, 8>, 8>, 2>;
     map<string, Prices> prices;
     I point_min = none, grid_min = none;
 
-    explicit Cert(int target) : g(target) {
-        const string prefix = g ? to_string(g) + "_" : "../ruling/bound_";
+    explicit Cert(int target, bool clique = false) : g(target), use_clique(clique) {
+        title = g ? to_string(g) : (clique ? "clique" : "bound");
+        const string prefix = (g ? "" : "../ruling/") + title + "_";
         ifstream cf(prefix + "coefficients.txt");
         if (g)
             check(read_value(cf) == g, "wrong target");
@@ -198,8 +201,8 @@ struct Cert {
                     count++;
                 }
         check(count == (mu ? 3081 : 3570), "grid template count");
-        cout << (mu ? "ruling" : to_string(g)) << " grids: " << count
-             << " templates, exact minimum margin " << grid_min << endl;
+        cout << title << " grids: " << count << " templates, exact minimum margin " << grid_min
+             << endl;
     }
 };
 
@@ -298,7 +301,19 @@ struct AxisGraph {
             Cert &p = certs[t];
             const Terms &z = cache[tag][t];
             I plus = 0;
-            if (extra < 0)
+            // If positive charges form a clique, every nonedge has at
+            // least one zero-charge endpoint. Positive local excess then
+            // forces at least two units of unused line excess.
+            bool clique = p.use_clique && diff > 0;
+            if (clique) {
+                for (U x = exempt; x; x &= x - 1) {
+                    if (miss[countr_zero(x)] & exempt) {
+                        clique = false;
+                        break;
+                    }
+                }
+            }
+            if (extra < 0 || clique)
                 plus = 2 * p.tau;
             else
                 for (int i = 1; i <= 4; i++)
@@ -380,9 +395,10 @@ struct AxisGraph {
 int main(int argc, char **argv) {
     const bool ruling = argc == 2 && string(argv[1]) == "--ruling";
     check(ruling || argc == 1, "usage: audit [--ruling]");
-    if (ruling)
+    if (ruling) {
         certs.emplace_back(0);
-    else {
+        certs.emplace_back(0, true);
+    } else {
         certs.emplace_back(93);
         certs.emplace_back(94);
     }
@@ -436,7 +452,7 @@ int main(int argc, char **argv) {
     cout << graphs << " representatives, " << assignments << " assignments" << endl;
     for (auto &p : certs) {
         p.grids();
-        cout << (p.mu ? "ruling" : to_string(p.g)) << " point minimum " << p.point_min << endl;
+        cout << p.title << " point minimum " << p.point_min << endl;
     }
     if (ruling) {
         const auto &p = certs.front();
@@ -444,6 +460,13 @@ int main(int argc, char **argv) {
         check(Q > 0 && 9 * p.alpha == 22 * Q && 99 * p.beta == -2036 * Q, "summation");
         check(2079 - 9 * 92 == 1251 && 1061 + 2 * 93 == 1247 && 1061 + 2 * 94 > 1248, "case split");
         cout << "D > 22g - 2036, n > 1061 + 2g, n >= 1248." << endl;
+        const auto &q = certs.back();
+        const I unit = q.eta + 6 * q.tau;
+        check(unit > 0 && 45 * q.alpha == 102 * unit &&
+                  5 * (9 * 93 * q.alpha + 99 * q.beta) == 60 * unit,
+              "clique summation");
+        check(2079 - 9 * 92 == 1251 && 1248 % 3 == 0, "final split");
+        cout << "5(n - 1248) > 6(g - 93), n >= 1251." << endl;
         return 0;
     }
     // The pointwise red estimate checked above and M <= n give the bound

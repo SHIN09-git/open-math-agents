@@ -3,12 +3,12 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge1248.
+n\ge1251.
 $$
 
-This implies at least **210,534 induced hexagons** and at most **970 induced triangular prisms**. It does not decide existence of the graph. No symmetry or prescribed subgraph is assumed.
+This implies at least **210,537 induced hexagons** and at most **969 induced triangular prisms**. It does not decide existence of the graph. No symmetry or prescribed subgraph is assumed.
 
-[中文说明](README.zh.md) · [Proof of 1,248](ruling.md) · [Colouring lemma](colour.md) · [Python verifier](ruling.py) · [Independent C++20 check](incidence/audit.cpp) · [Integer tables](ruling/)
+[中文说明](README.zh.md) · [Proof of 1,251](ruling.md) · [Colouring lemma](colour.md) · [Python verifier](ruling.py) · [Independent C++20 check](incidence/audit.cpp) · [Integer tables](ruling/)
 
 Read §1–3 below, the local reductions in [the excess argument](excess.md) and the [ruling argument](ruling.md) including its [colouring lemma](colour.md). Run `python -B ruling.py` here with Python 3.10 or later. No external packages or network access are needed. The program checks finite inequalities. The graph reductions are mathematical arguments.
 
@@ -235,8 +235,8 @@ The [line-by-line excess argument](excess.md) gives $n>g+1146$. This uses a case
 
 The [red-line identity](incidence.md) uses the fact that the grids on a red line partition its external neighbors. It rules out $n\le1242$ in two cases, $g=93$ and $g\ge94$. Smaller grid counts already give $n\ge1251$ by (2). Thus **$n\ge1245$**.
 
-The [colouring lemma](colour.md) shows that a red line can be parallel to another red line in at most one grid. The [ruling certificate](ruling.md) uses this to prove $n>1061+2g$. Together with (2) it gives **$n\ge1248$**. Equality requires $g=93$ and $D=12$.
+The [colouring lemma](colour.md) shows that a red line can be parallel to another red line in at most one grid. The [ruling certificate](ruling.md) uses this to prove $n>1061+2g$. A second set of weights uses the fact that any positive excess at a point occurs on a nonedge of $D_p$. It yields $5(n-1248)>6(g-93)$, hence **$n\ge1251$** by (2) and divisibility. Equality requires $92\le g\le94$.
 
-There are $99\cdot84/4=2079$ squares because each nonadjacent pair determines one square and each square has two diagonals. Completing opposite sides to lines counts each pair in $n$ once and each triangular prism three times. The prism count is $(4158-n)/3\le970$. Finally, in [R. Reimbayev, *The Subgraphs of Order Six of the Family of Strongly Regular Graphs with Parameters $\lambda=1$ and $\mu=2$*, pp. 3, 6](https://arxiv.org/pdf/2508.03377v2#page=6), the counts $n_3,n_{12}$ are our $n$ and the induced hexagon count. Substituting 99 and 14 in the formula for $n_{12}$ gives $209286+n\ge210534$.
+There are $99\cdot84/4=2079$ squares because each nonadjacent pair determines one square and each square has two diagonals. Completing opposite sides to lines counts each pair in $n$ once and each triangular prism three times. The prism count is $(4158-n)/3\le969$. Finally, in [R. Reimbayev, *The Subgraphs of Order Six of the Family of Strongly Regular Graphs with Parameters $\lambda=1$ and $\mu=2$*, pp. 3, 6](https://arxiv.org/pdf/2508.03377v2#page=6), the counts $n_3,n_{12}$ are our $n$ and the induced hexagon count. Substituting 99 and 14 in the formula for $n_{12}$ gives $209286+n\ge210537$.
 
 The certificates are finite computations with written reductions. They have not been checked by a proof assistant or independently peer reviewed.

@@ -3,10 +3,10 @@
 For a putative $\operatorname{srg}(99,14,1,2)$, let $n$ count unordered pairs of disjoint triangles with exactly two joining edges and $g$ the number of induced $3\times3$ rook grids. We obtain
 
 $$
-\boxed{n>1061+2g,\qquad n\ge1248.}
+\boxed{n>1061+2g,\qquad 5(n-1248)>6(g-93),\qquad n\ge1251.}
 $$
 
-Equality at 1,248 requires $g=93$ and $D=12$, where $D=2(n-2079+9g)$ is the excess. The proof uses the [geometry of crossings](README.md), the [charges on lines](excess.md) and the [two improvements to the point test](incidence.md#2-two-local-improvements). The new ingredient is the [ternary colouring lemma](colour.md). Earlier coefficient files are not needed. [中文说明](ruling.zh.md)
+Write $D=2(n-2079+9g)$ for the excess. The first inequality leaves only $g=93$, $D=12$ at $n=1248$. The second excludes that case and also gives the stated lower bound on its own. The proof uses the [geometry of crossings](README.md), the [charges on lines](excess.md) and the [two improvements to the point test](incidence.md#2-two-local-improvements). The new ingredient is the [ternary colouring lemma](colour.md). Earlier coefficient files are not needed. [中文说明](ruling.zh.md)
 
 ## 1. The grid correction
 
@@ -45,7 +45,32 @@ $$
 
 This is $D>22g-2036$, or $n>1061+2g$. If $g\le92$, then $D\ge0$ implies $n\ge1251$. If $g\ge93$, we have $n>1247$. At $g\ge94$ we even have $n>1249$, hence $n\ge1251$ by $3\mid n$. Thus $n=1248$ is possible under these bounds only when $g=93$.
 
-## 3. Reproduction
+## 3. Positive excess on a nonedge
+
+We can improve the local test with no new variables. At $p$ let $P$ be the set of lines through $p$ with $C_T>0$. If $D_p^*>0$ and $P$ is a clique in $D_p$ (including sets of size zero or one), then
+
+$$
+\sum_{T\ni p}(E_T-C_T)\ge2.
+$$
+
+Indeed some nonedge $\{T,U\}$ has $\epsilon_{TU}>0$. At least one endpoint is outside $P$. That line has $C=0$ and positive $E$, hence $E\ge2$ by parity. Under this condition take $J_p=2\tau$ in the definition of $L_p$. Use the maximum with $2\tau D_p^*$ as before. No triple bonus needs to be added.
+
+Use the [second coefficients](ruling/clique_coefficients.txt), [cell table](ruling/clique_cells.txt) and [tip table](ruling/clique_tips.txt). The parameters in the same order are
+
+$$
+\alpha=1870000,\quad\beta=-15710000,\quad B=63634,\quad
+\eta=151710,\quad\tau=112215,\quad\mu=47397.
+$$
+
+The proof of §2 applies with $Q=825000$. Here $9\alpha\cdot93+99\beta=12Q$ and $45\alpha=102Q$. Hence
+
+$$
+5(D-12)>102(g-93),\qquad 5(n-1248)>6(g-93).
+$$
+
+For $g\ge93$ this gives $n>1248$, hence $n\ge1251$ since $3\mid n$. For $g\le92$, $n\ge2079-9g\ge1251$. If $n=1251$ then $g\in\{92,93,94\}$ and $D\in\{0,18,36\}$ respectively.
+
+## 4. Reproduction
 
 From this directory run the [standard-library Python check](ruling.py), or compile the [separate C++20 check](incidence/audit.cpp).
 
@@ -56,9 +81,16 @@ g++ -O3 -std=c++20 audit.cpp -o audit
 ./audit --ruling
 ```
 
-Both implementations cover 587 seven-vertex graphs. Python uses 6,910 label assignments and proves point margins of at least 132 by lower bounds on partial assignments. C++ directly checks 325,484,332 assignments, with minimum point margin 1,783. There are 350 cell types. Of the 3,570 grid templates, 489 have a positive lower bound in a ruling forced to zero. For the remaining 3,081 templates both checks give minimum grid margin 461. The [colouring lemma](colour.md) and other graph reductions require no optimizer. Their use here has not been formalized in a proof assistant.
+Both implementations cover 587 seven-vertex graphs. Python uses 6,910 label assignments and lower bounds on partial assignments. C++ directly checks 325,484,332 assignments per certificate. There are 350 cell types. Of the 3,570 grid templates, 489 have a positive lower bound in a ruling forced to zero. Both checks cover the remaining 3,081 templates.
 
-## 4. Another bound by ruling
+| Certificate | Python point lower bound | C++ minimum point margin | Minimum grid margin in both |
+| --- | ---: | ---: | ---: |
+| First | 132 | 1,783 | 461 |
+| With the clique test | 3 | 698 | 386 |
+
+The [colouring lemma](colour.md) and other graph reductions require no optimizer. Their use here has not been formalized in a proof assistant.
+
+## 5. Another bound by ruling
 
 The row colour counts used in the colouring lemma also give a bound on hits. We record it separately, since it is not required for the certificate above. Let $T_i,T_j,T_k$ be the three rows of $G$. The number of hits on $T_k$ in $G$ is at most
 

@@ -57,6 +57,7 @@ class Parameters:
     reference: int | None = None
     gamma: int = 0
     mu: int = 0
+    use_clique: bool = False
 
     @property
     def refined(self):
@@ -204,8 +205,15 @@ def point_bound(par, deg, labels, ng, need, fixed, coeff):
             if par.refined:
                 # The base cost already includes tau * sum(C). Here -remaining
                 # equals the local excess D_p^*.
-                charges = sum(charge(6 - d, a) for d, a in zip(deg, values))
-                cost = max(cost, par.tau * (-2 * remaining - charges))
+                fees = [charge(6 - d, a) for d, a in zip(deg, values)]
+                cost = max(cost, par.tau * (-2 * remaining - sum(fees)))
+                if par.use_clique and remaining < 0:
+                    # Positive excess is carried by a nonedge. If the
+                    # positive-charge vertices form a clique, the other
+                    # endpoint must have E >= 2 and C = 0.
+                    paid = {j for j, fee in enumerate(fees) if fee}
+                    if all(not (ng[j] & paid) for j in paid):
+                        cost = max(cost, 2 * par.tau)
             return total + cost
         i = order[k]
         bit = 1 << i
