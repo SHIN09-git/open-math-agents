@@ -1,16 +1,20 @@
 # Conway 99 图中两条边相连的三角形对
 
-如果存在强正则图 $\operatorname{srg}(99,14,1,2)$，那么至少有 **1,236 对**互不相交、恰好由两条边相连的三角形。这里按无序对计数。由此可得，图里至少有 **210,522 个诱导六边形**，至多有 **974 个诱导三棱柱**。这些结论不要求图有对称性，也不要求事先存在某个棱柱。99 图是否存在仍未解决。
+如果存在强正则图 $\operatorname{srg}(99,14,1,2)$，那么至少有 **1,242 对**互不相交、恰好由两条边相连的三角形。这里按无序对计数。由此可得，图里至少有 **210,528 个诱导六边形**，至多有 **972 个诱导三棱柱**。这些结论不要求图有对称性，也不要求事先存在某个棱柱。99 图是否存在仍未解决。
 
-[英文完整证明](README.md) · [第一份检查程序](verify.py) · [等号情形的证明](zero.zh.md) · [第二份检查程序](zero.py) · [格点权重](cells.txt) · [尖点权重](tips.txt)
+[下界 1,242 的证明](excess.zh.md) · [整数检查程序](excess.py) · [格点权重](excess_cells.txt) · [尖点权重](excess_tips.txt) · [英文主文](README.md)
 
-在本目录用 Python 3.10 或更高版本依次运行 `python verify.py` 和 `python zero.py` 即可复算两份证明中的有限不等式，只用标准库。程序检查的是证明中的有限步骤。图论推导仍需阅读核对，尚未做完整的形式化验证。
+要复算 1,242 的下界，在本目录用 Python 3.10 或更高版本运行 `python -B excess.py`。程序只用标准库。它检查有限不等式，图论推导尚未完整形式化。前两份计数结果保留在下文，可分别用 `python -B verify.py` 和 `python -B zero.py` 复算。
 
 ## 结论怎样得出
 
 记上述三角形对数为 $n$，诱导的 $3\times3$ 车图数为 $g$。车图的九个点排成三行三列，两个不同的点恰在同一行或同一列时相邻。下文称它为网格，称图中的三角形为线。
 
-[Cinna Davis 的网格计数](https://github.com/1337isnot1337/conway-99/blob/483b97d5f3799a25b64244ab7a628b11eacfd485/grid_intersections.md)及其后续的[交叉计数](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/proof/)、[红线计数](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/refinement/)和[下界 1,224 的证明](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/crossings/)给出了第一条不等式。本次得到第二条。
+由 $n\ge2079-9g$ 和[按线分配超额得到的 $n>g+1146$](excess.zh.md)，可以直接分两种情况。若 $g\le93$，前者给出 $n\ge1242$。若 $g\ge94$，后者给出 $n>1240$，再用 $3\mid n$ 得 $n\ge1242$。等号要求 $93\le g\le95$。
+
+### 此前两份不等式的作用
+
+[Cinna Davis 的网格计数](https://github.com/1337isnot1337/conway-99/blob/483b97d5f3799a25b64244ab7a628b11eacfd485/grid_intersections.md)及其后续的[交叉计数](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/proof/)、[红线计数](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/refinement/)和[下界 1,224 的证明](https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/crossings/)给出了第一条不等式。第一份整数检查得到第二条，它在网格数较多时更强。
 
 $$
 n\ge 2079-9g,\qquad n>28g-1421.
@@ -105,4 +109,6 @@ $$
 
 代入 $D=2(n-2079+9g)$，即得 $n>28g-1421$。
 
-最后，图中每一对不相邻点都确定一个正方形，每个正方形有两条对角线，所以正方形共有 $99\times84/4=2079$ 个。补全两组对边上的三角形，计入 $n$ 的线对各出现一次，每个三棱柱出现三次。故三棱柱数为 $(4158-n)/3\le974$。再由 [Reimbayev 的六点诱导子图计数，第 3、6 页](https://arxiv.org/pdf/2508.03377v2#page=6)，诱导六边形数为 $209286+n\ge210522$。
+## 六点子图计数
+
+结合[下界 1,242](excess.zh.md)，还可以约束两类六点诱导子图。图中每一对不相邻点都确定一个正方形，每个正方形有两条对角线，所以正方形共有 $99\times84/4=2079$ 个。补全两组对边上的三角形，计入 $n$ 的线对各出现一次，每个三棱柱出现三次。故三棱柱数为 $(4158-n)/3\le972$。再由 [Reimbayev 的六点诱导子图计数，第 3、6 页](https://arxiv.org/pdf/2508.03377v2#page=6)，诱导六边形数为 $209286+n\ge210528$。

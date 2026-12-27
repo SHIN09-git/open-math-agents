@@ -3,14 +3,16 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge 1236.
+n\ge 1242.
 $$
 
-This implies at least **210,522 induced hexagons** and at most **974 induced triangular prisms**. It does not decide existence of the graph. No symmetry or prescribed subgraph is assumed.
+This implies at least **210,528 induced hexagons** and at most **972 induced triangular prisms**. It does not decide existence of the graph. No symmetry or prescribed subgraph is assumed.
 
-[中文说明](README.zh.md) · [First verifier](verify.py) · [Zero-excess argument](zero.md) · [Second verifier](zero.py) · [Cell weights](cells.txt) · [Tip prices](tips.txt)
+[中文说明](README.zh.md) · [Proof of 1,242](excess.md) · [Integer verifier](excess.py) · [Cell weights](excess_cells.txt) · [Tip weights](excess_tips.txt)
 
-From this directory run `python verify.py` and `python zero.py` with Python 3.10 or newer. No external packages or network access are needed. The program checks local inequalities used below. The reductions to those inequalities are mathematical arguments.
+For the bound 1,242, read §§1–3 below and the [line-by-line excess argument](excess.md), then run `python -B excess.py` here with Python 3.10 or later. No external packages or network access are needed. The program checks finite inequalities. The graph reductions are mathematical arguments.
+
+The earlier certificates give a steeper bound when the grid count is high and analyze the zero-excess case. Run `python -B verify.py` for §§4–5, and `python -B zero.py` for [zero excess](zero.md).
 
 ## Context
 
@@ -122,7 +124,7 @@ $$
 
 To check (4), give a pair counted by $n$ two units for each side of positive degree. A pair used at a crossing has two such sides. Two occurrences use four hits, and neither side can have degree one. For just one occurrence, the two hits have total bonus at most two, since at most one of the two grids can contain the unique red line at the center.
 
-## 4. The two finite inequalities
+## 4. The first certificate for a high grid count
 
 All coefficients below are integers. Define
 
@@ -227,6 +229,10 @@ If $g\le94$, (2) gives $n\ge2079-9g\ge1233$. If $g\ge95$, (9) gives $n>1239$, he
 
 The [zero-excess argument](zero.md) proves that $D=0$ forces $g\le93$. This excludes 1,233, so $3\mid n$ gives **$n\ge1236$**. The second certificate uses parity of the number of mixed mate pairs and separates two types of degree-two line.
 
-There are $99\cdot84/4=2079$ squares because each nonadjacent pair determines one square and each square has two diagonals. Completing opposite sides to lines counts each pair in $n$ once and each triangular prism three times. The prism count is $(4158-n)/3\le974$. Finally, in [R. Reimbayev, *The Subgraphs of Order Six of the Family of Strongly Regular Graphs with Parameters $\lambda=1$ and $\mu=2$*, pp. 3, 6](https://arxiv.org/pdf/2508.03377v2#page=6), the counts $n_3,n_{12}$ are our $n$ and the induced hexagon count. Substituting 99 and 14 in the formula for $n_{12}$ gives $209286+n\ge210522$.
+## 6. The stronger lower bound
 
-The two certificates are finite computations with written reductions. They have not been checked by a proof assistant or independently peer reviewed.
+The [line-by-line excess argument](excess.md) gives $n>g+1146$. This uses a case in which three small lines force pairs that cannot be used at a crossing. If $g\ge94$ this gives $n>1240$, hence $n\ge1242$ by divisibility. If $g\le93$, (2) already gives $n\ge1242$. Equality at 1,242 requires $93\le g\le95$.
+
+There are $99\cdot84/4=2079$ squares because each nonadjacent pair determines one square and each square has two diagonals. Completing opposite sides to lines counts each pair in $n$ once and each triangular prism three times. The prism count is $(4158-n)/3\le972$. Finally, in [R. Reimbayev, *The Subgraphs of Order Six of the Family of Strongly Regular Graphs with Parameters $\lambda=1$ and $\mu=2$*, pp. 3, 6](https://arxiv.org/pdf/2508.03377v2#page=6), the counts $n_3,n_{12}$ are our $n$ and the induced hexagon count. Substituting 99 and 14 in the formula for $n_{12}$ gives $209286+n\ge210528$.
+
+The certificates are finite computations with written reductions. They have not been checked by a proof assistant or independently peer reviewed.
