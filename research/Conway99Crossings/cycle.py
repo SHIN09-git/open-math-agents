@@ -1,4 +1,4 @@
-"""Verify the bound n >= 1263 using the reductions in balance.md."""
+"""Verify the bound n >= 1269 using the reductions in balance.md."""
 
 from collections import Counter
 from dataclasses import replace
@@ -9,9 +9,14 @@ from patch import read_axes
 from ruling import read_ruling
 from verify import ensure
 
-OMEGA = 18545
-SECOND = [(0, 0), (1, 4), (2, 4), (2, 4), (3, 6), (4, 4), (4, 4)]
-SPECIAL = [(0, 0)] + [(2, 4)] * 3 + [(4, 4)] * 3
+OMEGA = 210330
+# (degree, inactive count), sorted as a multiset. See cycle.md, (26) and (31).
+SIX_UNITS = [
+    [(0, 0)] + [(2, 4)] * 3 + [(4, 4)] * 3,
+    [(0, 0), (1, 4), (2, 4), (2, 4), (3, 6), (4, 4), (4, 4)],
+    [(0, 0), (0, 4), (2, 4), (2, 4), (2, 8), (4, 4), (4, 4)],
+]
+IMPOSSIBLE = [(0, 0), (0, 4), (3, 4), (3, 4)] + [(4, 4)] * 3
 
 
 def blocked(triple, deg, ng):
@@ -88,12 +93,12 @@ def correction(par, deg, ng, a):
             bad |= blocked(triple, deg, ng)
 
     shape = sorted(zip(deg, a))
-    if shape == SPECIAL:
+    if shape == IMPOSSIBLE:
+        return None
+    if sorted(deg) == [0, 0, 3, 3, 4, 4, 4] and shape[:2] == [(0, 2), (0, 2)]:
+        return None
+    if shape in SIX_UNITS:
         gain = max(gain, 6 * par.tau)
-    if shape == SECOND:
-        t = deg.index(1)
-        if any(deg[i] == 4 and i not in ng[t] for i in range(7)):
-            gain = max(gain, 6 * par.tau)
     if diff and len(paid) == 1 and special:
         gain = max(gain, 4 * par.tau)
     if diff and all(not (ng[i] & paid) for i in paid):
@@ -116,9 +121,9 @@ def main():
     par = replace(p, use_patch=True, axes=read_axes(prefix), eta=p.eta - OMEGA)
     check_local(par, prefix, point_rule=correction)
     q = p.eta + 6 * p.tau
-    ensure(q > 0 and 9 * p.alpha == 18 * q and 99 * p.beta == -1638 * q, "summation")
-    ensure(2 * 2079 - 1638 == 2 * 1260 and 1260 % 3 == 0, "conversion")
-    print(f"Q = {q}. Summation gives D > 18g - 1638. Hence n > 1260 and 3 | n give n >= 1263.")
+    ensure(q > 0 and 9 * p.alpha == 18 * q and 99 * p.beta == -1626 * q, "summation")
+    ensure(2 * 2079 - 1626 == 2 * 1266 and 1266 % 3 == 0, "conversion")
+    print(f"Q = {q}. Summation gives D > 18g - 1626. Hence n > 1266 and 3 | n give n >= 1269.")
 
 
 if __name__ == "__main__":

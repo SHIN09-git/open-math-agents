@@ -248,7 +248,7 @@ struct Cert {
 
 vector<Cert> certs;
 bool cycles = false;
-constexpr I omega = 18545;
+constexpr I omega = 210330;
 constexpr U bit(int i) { return 1u << i; }
 int edge_id[7][7]{};
 int graphs = 0, ordered = 0;
@@ -428,11 +428,16 @@ struct AxisGraph {
         if (d[0] == 0 && d[1] == 2 && d[3] == 2 && d[4] == 4 && d[6] == 4 && a[0] == 0 &&
             all_of(a + 1, a + 7, [](int x) { return x == 4; }))
             return 6;
-        // With degrees in increasing order the degree-one line in
-        // cycle.md, section 4, has a degree-four grid neighbor.
+        // Sections 4 and 6 cover either grid neighbor of the degree-one line.
         if (d[0] == 0 && d[1] == 1 && d[2] == 2 && d[3] == 2 && d[4] == 3 && d[5] == 4 &&
             d[6] == 4 && a[0] == 0 && a[1] == 4 && a[2] == 4 && a[3] == 4 && a[4] == 6 &&
-            a[5] == 4 && a[6] == 4 && (miss[1] & (bit(5) | bit(6))) != (bit(5) | bit(6)))
+            a[5] == 4 && a[6] == 4)
+            return 6;
+        // The two degree-zero labels may be interchanged, and the
+        // degree-two line with eight inactive points may be any of three.
+        if (d[0] == 0 && d[1] == 0 && d[2] == 2 && d[4] == 2 && d[5] == 4 && d[6] == 4 &&
+            min(a[0], a[1]) == 0 && max(a[0], a[1]) == 4 && count(a + 2, a + 5, 8) == 1 &&
+            count(a + 2, a + 5, 4) == 2 && a[5] == 4 && a[6] == 4)
             return 6;
         if (diff && type34 && popcount(positive) == 1)
             return 4;
@@ -451,6 +456,14 @@ struct AxisGraph {
                     type34 |= bit(i);
                 if (active[i] == 2)
                     two_active |= bit(i);
+            }
+            // In (31) the nonedges on the two pairs have identical vectors.
+            if (d[0] == 0 && d[1] == 0 && d[2] == 3 && d[3] == 3 && d[4] == 4 && d[6] == 4) {
+                if (a[0] == 2 && a[1] == 2)
+                    return;
+                if (min(a[0], a[1]) == 0 && max(a[0], a[1]) == 4 && a[2] == 4 && a[3] == 4 &&
+                    a[4] == 4 && a[5] == 4 && a[6] == 4)
+                    return;
             }
             if (test[twos] < 0)
                 return;
@@ -669,10 +682,10 @@ int main(int argc, char **argv) {
     if (cycles) {
         const auto &p = certs.front();
         I Q = p.eta + 6 * p.tau;
-        check(omega > 0 && Q > 0 && 9 * p.alpha == 18 * Q && 99 * p.beta == -1638 * Q,
+        check(omega > 0 && Q > 0 && 9 * p.alpha == 18 * Q && 99 * p.beta == -1626 * Q,
               "cycle summation");
-        check(2 * 2079 - 1638 == 2 * 1260 && 1260 % 3 == 0, "cycle split");
-        cout << "D > 18g - 1638, n > 1260, 3 | n, n >= 1263." << endl;
+        check(2 * 2079 - 1626 == 2 * 1266 && 1266 % 3 == 0, "cycle split");
+        cout << "D > 18g - 1626, n > 1266, 3 | n, n >= 1269." << endl;
         return 0;
     }
     if (patch) {

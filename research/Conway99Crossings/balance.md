@@ -3,7 +3,7 @@
 In a putative $\operatorname{srg}(99,14,1,2)$, let $n$ count unordered pairs of disjoint triangles with exactly two joining edges, and $g$ count induced $3\times3$ rook graphs. We obtain
 
 $$
-\boxed{D>18g-1638,\qquad n\ge1263.}
+\boxed{D>18g-1626,\qquad n\ge1269.}
 $$
 
 Here $D=2(n-2079+9g)$. [中文证明](balance.zh.md)
@@ -65,7 +65,7 @@ Relative to $T$, the two mixed pairs over $p$ link to the other X. The isolated 
 
 ## 3. From local losses to one inequality
 
-For each point, reject a triple of pairwise nonadjacent lines with $a=2$ if any has degree above two, by [the triple lemma](triple.md#1-the-forced-edges). Put $I_p=1$ if some such triple fails the assignment test in [§2 of that lemma](triple.md), and zero otherwise. Define
+Exclude the two impossible families in [(31)](cycle.md#7-two-impossible-families). For each point, reject a triple of pairwise nonadjacent lines with $a=2$ if any has degree above two, by [the triple lemma](triple.md#1-the-forced-edges). Put $I_p=1$ if some such triple fails the assignment test in [§2 of that lemma](triple.md), and zero otherwise. Define
 
 $$
 K_p=\sum_{\substack{T\ni p\\a_T=2,\ d_T\le2}}b_p(T).
@@ -83,7 +83,7 @@ Take the largest applicable $J_p$ among zero, the earlier [triple bonuses](incid
 | --- | ---: |
 | The test in §2 fails, $I_p=1$, or the [positive-charge clique test](ruling.md#3-positive-excess-on-a-nonedge) applies | $2\tau$ |
 | (28) applies | $4\tau$ |
-| Either configuration of [§§3–4 with bound (26)](cycle.md#3-a-seven-line-consequence) occurs | $6\tau$ |
+| Any of the three multisets with [bound (26) in §§3–6](cycle.md#3-a-seven-line-consequence) occurs | $6\tau$ |
 
 Each amount is bounded by $\tau\sum_{T\ni p}(E_T-C_T)$ except that a triple bonus may use spare crossing capacity. In particular $I_p=1$ forces positive excess on a zero-charge line. As before set
 
@@ -105,18 +105,18 @@ Here $r_p$ counts red lines at $p$. The [coefficients](cycle/bound_coefficients.
 
 $$
 \begin{aligned}
-\alpha&=2200000,&\beta&=-18200000,&B&=41548,\\
-\eta&=256148,&\tau&=140642,&\mu&=67903,&\omega&=18545.
+\alpha&=6600000,&\beta&=-54200000,&B&=112729,\\
+\eta&=710268,&\tau&=431622,&\mu&=238270,&\omega&=210330.
 \end{aligned}
 $$
 
-Set $Q=\eta+6\tau=1100000$. Sum (30) as in [the ruling argument](ruling.md#2-local-tests-and-summation). The grid terms and the red-line correction leave at most the negative of the spare capacity used by the triple bonuses. The sum of $L_p$ is at most $6\tau D$ plus that capacity. The last correction sums to at most zero by (29). Hence
+Set $Q=\eta+6\tau=3300000$. Sum (30) as in [the ruling argument](ruling.md#2-local-tests-and-summation). The grid terms and the red-line correction leave at most the negative of the spare capacity used by the triple bonuses. The sum of $L_p$ is at most $6\tau D$ plus that capacity. The last correction sums to at most zero by (29). Hence
 
 $$
-QD>9g\alpha+99\beta=Q(18g-1638).
+QD>9g\alpha+99\beta=Q(18g-1626).
 $$
 
-Substitution of $D=2n-4158+18g$ cancels the grid count. We obtain $2n>2520$. Since $3\mid n$, it follows that $n\ge1263$.
+Substitution of $D=2n-4158+18g$ cancels the grid count. We obtain $2n>2532$. Since $3\mid n$, it follows that $n\ge1269$.
 
 ## 4. Reproduction
 
@@ -129,4 +129,4 @@ g++ -O3 -std=c++20 audit.cpp -o audit
 ./audit --cycle
 ```
 
-The [Python check](cycle.py) uses $\eta-\omega$ on $D_p^*$ and restores $\omega(2I_p+\max(0,D_p^*-K_p))$ on completed assignments. This remainder is nonnegative, so pruning with the reduced coefficient is valid. It covers 587 point graphs, 6,910 label assignments and 350 cell types, with point margin at least **68**. The [C++20 check](incidence/audit.cpp) directly evaluates the correction. It tests 325,199,408 assignments and finds exact minimum point margin **43,757**. Of the 3,570 grid templates, 489 fail the forced-zero condition. Both programs find minimum margin **334** on the remaining 3,081.
+The [Python check](cycle.py) uses $\eta-\omega$ on $D_p^*$ and restores $\omega(2I_p+\max(0,D_p^*-K_p))$ on completed assignments. This remainder is nonnegative, so pruning with the reduced coefficient is valid. It covers 587 point graphs, 6,910 label assignments and 350 cell types, with point margin at least **9**. The [C++20 check](incidence/audit.cpp) directly evaluates the correction. It tests 325,199,397 assignments and finds exact minimum point margin **1,009**. Of the 3,570 grid templates, 489 fail the forced-zero condition. Both programs find minimum margin **537** on the remaining 3,081.

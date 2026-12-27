@@ -103,3 +103,62 @@ For $L=T$ the remaining labels $B,P,C$ have just one nonedge $BC$, oriented. Thi
 For $L=B$ the other three labels are $T,P,C$ with $TP,TC$ oriented and $PC$ a grid. As in §1, the twelve remaining entries have absolute value one. Each $x\in X_{TP}$ has an even number of neighbors on the four cycle blocks, one inside $X_{TP}$ and none in $X_{PC}$. The equation $Av=-4v$ therefore forces an odd number of neighbors in $X_{TC}$. This requires at least four edges between $X_{TP}$ and $X_{TC}$.
 
 In fact there are exactly two. Relative to $T$, the mate pairs at $O$ and at the successor of $T$ are double and have both links. Their images use all four inactive vertices in each of the other two fibers. Remove them and the grid pair. The remaining six vertices in each fiber are active, grouped over $p$ in three pairs, two of which come from $P,C$. In either of the other fibers the images of these three pairs form three classes of size two. No class contains mates, since an active pair outside the grids cannot have a link. Thus the mate matching has exactly one edge between any two classes, giving one $P,C$ edge per fiber. Between the two fibers, each image of a point of $P$ is matched to the image of the same point by activity. There are no further $P,C$ edges. This contradiction proves (26) for the second multiset.
+
+## 5. When the three remaining pairs are grids
+
+Keep the alternating four patches of §1. Suppose the three remaining labels $i,j,k$ span three grid edges. This too is impossible.
+
+The vector $v$ takes values $\pm1$ on the twelve remaining corners. Each such corner $x$ sees exactly two corners of each cycle patch of sign opposite to $v(x)$, and none of either patch of the same sign. This accounts for $-4v(x)$ in the adjacency equation. In the two other remaining grids $x$ already sees an initial line point. By uniqueness of the exterior neighbor, it sees no corner there. Therefore the two neighbors of $x$ inside its own corner square have opposite signs.
+
+Each of the three $2\times2$ sign arrays thus has opposite entries across either diagonal. Its sign depends on exactly one of the two endpoint labels. In one direction both row sums are zero, and in the other direction they are $2,-2$ in some order. Assign the array to the label with nonzero sums.
+
+At an endpoint $y\ne p$ of a remaining line we have $(Av)(y)=0$. The only possible contributions come from its own row or column of each of the two incident arrays. Each label must therefore be assigned either zero or two arrays. This is impossible with three arrays.
+
+**A third multiset.** The bound (26) holds whenever the seven $(d,a)$ are
+
+$$
+(0,0),\quad(0,4),\quad 2\times(2,4),\quad(2,8),\quad 2\times(4,4).
+$$
+
+Name these $O,Z,A,B,C,P,Q$, respectively. $O,Z$ are isolated, $P,Q$ are adjacent to all nonisolated vertices other than themselves, and $A,B,C$ are pairwise nonadjacent. Here $e_p=7$, $D_p^*=28-2(21-7)=0$. The nonedges at $O$ point into $O$, and the nonedges at $P,Q,C$ point out of those labels. Again the three remaining pairs $ZA,AB,BZ$ are all mixed or form a directed triangle. In the mixed case the argument of §4 applies, since each of $Z,A,B$ has exactly one double pair and two mixed pairs over $p$.
+
+We will use the following fact. Two oriented patch vectors sharing a label have nonpositive inner product, by the edge count of §2. If two such vectors are opposites, any third oriented vector at that label is orthogonal to both.
+
+Relabel $A,B$ so that $Z$ points to $A$ and $A$ to $B$. Apply (25) at $Z,A,B$ and cancel the two outgoing terms in the zero sums at $A,B$. This gives
+
+$$
+v_{OZ}=-v_{ZA}=v_{CA},\qquad
+v_{OA}=-v_{AB}=v_{CB}.
+$$
+
+At $A$, $v_{CA}$ is orthogonal to $v_{OA}=v_{CB}$. Also $\langle v_{CA},v_{CZ}\rangle\le0$ by the common label $C$, whereas $v_{CA}=-v_{ZA}$ gives the reverse inequality at $Z$. Thus $v_{CA}$ is orthogonal to $v_{CZ}$ too. Taking its inner product with the zero sum at $C$ forces $\langle v_{CA},v_{CO}\rangle=-28$, hence $v_{CO}=-v_{CA}$. Now $O,Z,A,C$ give alternating signs, while $B,P,Q$ span three grid edges. This is the contradiction just proved.
+
+## 6. The other degree-one case
+
+Return to the multiset of §4. If $T$ has no degree-four grid neighbor then each of $P,Q$ must have $O,T$ as its two nonneighbors. Among $T,A,B,C$, each of $A,B$ must have all three other labels as nonneighbors and $TC$ is a grid edge. The mixed case again gives (26).
+
+In the directed case suppose $T$ points to $A$ and $A$ to $B$, swapping $A,B$ if needed. The same cancellations as in §5 give
+
+$$
+v_{OT}=-v_{TA}=v_{CA},\qquad v_{OA}=-v_{AB}=v_{CB}.
+$$
+
+The two vectors $v_{CA}$ and $v_{CB}$ are orthogonal by the opposite pair at $A$. Yet $v_{CA}+v_{CB}=-v_{CO}$, since these are the only three nonedges at $C$. The two sides have squared norms $56$ and $28$, impossible. This proves (26) for **both** possible graphs of §4.
+
+## 7. Two impossible families
+
+Consider a local graph with degrees $0,0,3,3,4,4,4$. Label the first four vertices $O,Z,T,U$. Neither of the following rows of inactive counts is possible. Stars allow arbitrary values.
+
+$$
+\begin{array}{c|cccc|ccc}
+ &O&Z&T&U&&&\\ \hline
+\mathrm{I}&2&2&*&*&*&*&*\\
+\mathrm{II}&0&4&4&4&4&4&4
+\end{array} \tag{31}
+$$
+
+Indeed $O,Z$ are isolated vertices. Each of the degree-four vertices is adjacent to all four other nonisolated vertices. The only nonedge disjoint from $OZ$ is $TU$, so [(21)](patch.md#1-when-a-directed-deficit-cannot-be-one) gives $v_{OZ}=v_{TU}$. Neither of these two nonedges can have a directed deficit of one. Its isolated corner would have value two on its own patch vector and at most one on the other.
+
+In I each deficit on $OZ$ is at least one by the small inactive-set lemma, hence two. This uses all the deficits at $O,Z$. Relative to $T$ the pairs over $p$ belonging to $O,Z$ therefore have both links. The three grid pairs do too. Each of the two matchings out of this fiber maps five mate pairs to mate pairs. As it is a bijection, it also maps the last pair, from $U$, to a mate pair. Thus the deficit of $U$ against $T$ is zero. Interchanging $T,U$ gives the other deficit zero, contradicting (1).
+
+In II we have $e_p=9$ and $D_p^*=24-2(21-9)=0$. Thus $TU$ is oriented, say from $U$ to $T$. Now $T$ has to send four units to $O,Z$. Again (25) gives $v_{TO}=-v_{TZ}$ and the zero sum at $T$ contradicts (24).
