@@ -60,6 +60,7 @@ class Parameters:
     use_clique: bool = False
     use_patch: bool = False
     axes: dict | None = None
+    transfer: int = 0
 
     @property
     def refined(self):
@@ -174,7 +175,8 @@ def point_bound(par, deg, labels, ng, need, fixed, coeff, *, point_rule=extra):
     choices = []
     for i, t in enumerate(labels):
         low = max(LOW[t], sum(2 for j in ng[i] if cap[j] == 0))
-        choices.append([(a, coeff[i] * a + par.tau * charge(6 - deg[i], a))
+        choices.append([(a, coeff[i] * a + par.tau * charge(6 - deg[i], a)
+                            - par.transfer * (deg[i] == 0 and a == 0))
                         for a in range(low, cap[i] + 1) if a != 1])
     order = sorted(range(7), key=lambda i: (-coeff[i], len(choices[i])))
     target = need[-1]

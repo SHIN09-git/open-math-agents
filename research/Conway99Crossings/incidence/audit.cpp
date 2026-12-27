@@ -1,5 +1,5 @@
 // Independent verification. Use ./audit for the incidence certificates and
-// ./audit --ruling, ./audit --patch or ./audit --cycle for the later certificates.
+// ./audit --ruling, --patch, --cycle or --interval for the later certificates.
 // Compile with g++ -O3 -std=c++20 audit.cpp -o audit, then run ./audit in this directory.
 #include <algorithm>
 #include <array>
@@ -43,6 +43,7 @@ struct Cert {
     bool use_clique;
     string title;
     I alpha, beta, b, eta, tau, gamma = 0, mu = 0, bonus[5]{}, u[8]{}, f[8][8]{};
+    I transfer = 0;
     I weight[8][8][11][3];
     using Prices = array<array<array<I, 8>, 8>, 2>;
     map<string, Prices> prices;
@@ -52,9 +53,12 @@ struct Cert {
     map<string, AxisPrices> axes;
     I point_min = none, grid_min = none;
 
-    explicit Cert(int target, bool clique = false, const string &folder = "")
+    explicit Cert(int target, bool clique = false, const string &folder = "",
+                  const string &side = "")
         : g(target), use_clique(clique) {
         title = g ? to_string(g) : (!folder.empty() ? "bound" : (clique ? "clique" : "bound"));
+        if (!side.empty())
+            title = side;
         const string prefix = (g                ? string()
                                : folder.empty() ? "../ruling/"
                                                 : "../" + folder + "/") +
@@ -81,6 +85,12 @@ struct Cert {
             for (int j = 1; j <= 7; j++)
                 f[i][j] = read_value(cf);
         finish(cf);
+        if (!side.empty()) {
+            ifstream rate(prefix + "rate.txt");
+            transfer = read_value(rate);
+            finish(rate);
+            check(transfer >= 0 && transfer <= 2 * tau, "contraction multiplier");
+        }
         for (int i = 1; i <= 4; i++) {
             I spare = i == 4 ? 4 * b : 2 * b + min(i, 2) * u[i];
             check(0 <= bonus[i] && bonus[i] <= min(2 * tau, spare), "invalid bonus");
@@ -250,6 +260,7 @@ struct Cert {
 
 vector<Cert> certs;
 bool cycles = false;
+bool at_bound = false;
 constexpr U bit(int i) { return 1u << i; }
 int edge_id[7][7]{};
 int graphs = 0, ordered = 0;
@@ -440,6 +451,56 @@ struct AxisGraph {
         U required = small | type34 | (diff ? 0u : two_active);
         return required && fails(required, positive, small, type34) ? 2 : 0;
     }
+    // Return 3[N] - z_p and use only the largest applicable gain.
+    int adjustment(int &units) const {
+        if (d[0] > 2 || (d[0] > 0 && d[6] != 6))
+            return 0;
+        int zero = 0;
+        using Shape = array<pair<int, int>, 7>;
+        Shape shape;
+        for (int i = 0; i < 7; i++) {
+            shape[i] = {d[i], a[i]};
+            zero += d[i] == 0 && a[i] == 0;
+        }
+        sort(shape.begin(), shape.end());
+        bool small_pair = d[1] == 0 && d[2] == 3 && d[3] == 3 && d[4] == 4 && d[6] == 4 &&
+                          shape[0].second == 2 && shape[1].second == 3 &&
+                          a[2] + a[3] + a[4] + a[5] + a[6] == 20;
+        if (small_pair ||
+            shape == Shape{{{0, 0}, {0, 4}, {3, 5}, {3, 6}, {4, 4}, {4, 4}, {4, 4}}} ||
+            shape == Shape{{{0, 0}, {0, 5}, {3, 4}, {3, 4}, {4, 4}, {4, 4}, {4, 4}}} ||
+            shape == Shape{{{0, 4}, {1, 0}, {3, 6}, {4, 0}, {4, 4}, {4, 4}, {4, 4}}}) {
+            units = -1;
+            return 0;
+        }
+        if (shape == Shape{{{0, 0}, {1, 4}, {1, 4}, {2, 4}, {3, 6}, {3, 6}, {4, 4}}})
+            return 3 - zero;
+        if (shape == Shape{{{1, 4}, {2, 4}, {2, 4}, {2, 4}, {3, 6}, {4, 0}, {6, 0}}} ||
+            shape == Shape{{{1, 4}, {1, 4}, {2, 4}, {2, 4}, {2, 4}, {4, 4}, {6, 0}}} ||
+            shape == Shape{{{1, 4}, {1, 4}, {2, 4}, {2, 4}, {2, 8}, {4, 0}, {6, 0}}} ||
+            shape == Shape{{{2, 4}, {2, 4}, {2, 4}, {2, 4}, {2, 4}, {6, 0}, {6, 0}}} ||
+            shape == Shape{{{0, 0}, {0, 4}, {2, 4}, {3, 4}, {3, 6}, {4, 4}, {4, 4}}})
+            units = max(units, 6);
+        if (shape == Shape{{{0, 0}, {1, 4}, {2, 4}, {3, 5}, {4, 4}, {4, 4}, {4, 4}}} ||
+            shape == Shape{{{0, 0}, {1, 4}, {2, 5}, {3, 5}, {4, 4}, {4, 4}, {4, 4}}} ||
+            shape == Shape{{{0, 0}, {1, 5}, {2, 4}, {3, 5}, {4, 4}, {4, 4}, {4, 4}}} ||
+            shape == Shape{{{0, 0}, {0, 4}, {3, 4}, {3, 5}, {4, 4}, {4, 4}, {4, 4}}} ||
+            shape == Shape{{{0, 0}, {0, 4}, {3, 5}, {3, 5}, {4, 4}, {4, 4}, {4, 4}}} ||
+            shape == Shape{{{0, 0}, {2, 4}, {2, 5}, {2, 5}, {4, 4}, {4, 4}, {4, 4}}})
+            units = max(units, 4);
+        if (shape == Shape{{{0, 0}, {1, 4}, {1, 4}, {2, 4}, {2, 8}, {4, 4}, {4, 4}}})
+            return 3 - zero;
+        if (shape == Shape{{{0, 0}, {1, 6}, {1, 6}, {2, 4}, {2, 4}, {4, 4}, {4, 4}}})
+            units = max(units, 2);
+        if (shape == Shape{{{0, 2}, {0, 2}, {2, 4}, {3, 4}, {3, 6}, {4, 4}, {4, 4}}})
+            units = max(units, 4);
+        if (shape == Shape{{{0, 0}, {1, 4}, {2, 4}, {3, 6}, {4, 4}, {4, 4}, {4, 4}}} ||
+            shape == Shape{{{0, 0}, {2, 4}, {2, 4}, {2, 6}, {4, 4}, {4, 4}, {4, 4}}})
+            units = max(units, 8);
+        if (shape == Shape{{{0, 0}, {0, 4}, {3, 4}, {3, 6}, {4, 4}, {4, 4}, {4, 4}}})
+            units = max(units, 14);
+        return -zero;
+    }
     void evaluate(U tag, int sum, int c, U exempt, U small) {
         int diff = sum - 2 * (21 - e);
         int units = 0;
@@ -468,6 +529,9 @@ struct AxisGraph {
                 return;
             units = cycle_gain(small, exempt, diff, type34, two_active);
         }
+        const int factor = at_bound ? adjustment(units) : 0;
+        if (units < 0)
+            return;
         assignments++;
         if (!seen[tag])
             prepare(tag);
@@ -498,6 +562,9 @@ struct AxisGraph {
             I margin = z.fixed + p.eta * diff + max(2 * p.tau * diff, c * p.tau + plus);
             for (int i = 0; i < 7; i++)
                 margin += a[i] * z.coefficient[i];
+            if (factor > 0 && (diff || c || plus))
+                throw runtime_error("overlapping charges");
+            margin += factor * p.transfer;
             if (margin <= 0)
                 throw runtime_error("point inequality");
             p.point_min = min(p.point_min, margin);
@@ -594,11 +661,16 @@ struct AxisGraph {
 int main(int argc, char **argv) {
     const bool ruling = argc == 2 && string(argv[1]) == "--ruling";
     const bool patch = argc == 2 && string(argv[1]) == "--patch";
-    cycles = argc == 2 && string(argv[1]) == "--cycle";
-    check(ruling || patch || cycles || argc == 1, "usage: audit [--ruling|--patch|--cycle]");
+    at_bound = argc == 2 && string(argv[1]) == "--interval";
+    cycles = at_bound || (argc == 2 && string(argv[1]) == "--cycle");
+    check(ruling || patch || cycles || argc == 1,
+          "usage: audit [--ruling|--patch|--cycle|--interval]");
     if (cycles)
         resolution::verify();
-    if (patch || cycles) {
+    if (at_bound) {
+        certs.emplace_back(0, true, "interval", "low");
+        certs.emplace_back(0, true, "interval", "high");
+    } else if (patch || cycles) {
         certs.emplace_back(0, true, cycles ? "cycle" : "patch");
     } else if (ruling) {
         certs.emplace_back(0);
@@ -658,6 +730,20 @@ int main(int argc, char **argv) {
     for (auto &p : certs) {
         p.grids();
         cout << p.title << " point minimum " << p.point_min << endl;
+    }
+    if (at_bound) {
+        for (const auto &p : certs) {
+            const bool low = p.title == "low";
+            const I g = low ? 91 : 93;
+            const I Q = p.eta + 6 * p.tau;
+            const I slope = 9 * p.alpha - 18 * Q;
+            const I gap = slope * g + 99 * p.beta + 2 * (2079 - 1272) * Q;
+            check(Q > 0 && gap > 0 && (low ? slope < 0 : slope > 0), "interval test");
+            cout << p.title << " gap at g = " << g << " is " << gap << ", slope " << slope << endl;
+        }
+        check(2 * (1272 - 2079 + 9 * 92) == 42, "remaining excess");
+        cout << "If n = 1272, then g = 92 and D = 42." << endl;
+        return 0;
     }
     if (cycles) {
         const auto &p = certs.front();

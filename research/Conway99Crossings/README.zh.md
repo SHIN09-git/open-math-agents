@@ -4,6 +4,8 @@
 
 [英文论文（PDF）](output/pdf/conway-crossings.pdf) · [论文源文件和页码索引](paper/) · [下界 1,272 的证明](balance.zh.md) · [三染色引理](colour.zh.md) · [Python 检查程序](cycle.py) · [C++20 独立检查程序](incidence/audit.cpp) · [整数表](cycle/) · [英文主文](README.md)
 
+另有一份[取等条件的证明](interval.zh.md)。若三角形对数恰为 1,272，则图中恰有 **92 个网格**，总超额为 42。这个必要条件用到了[同一条线上三组匹配的收缩](contraction.zh.md)，可单独运行 `python -B interval.py` 复算。
+
 论文第 12–14 页给出十二角点枚举，第 16 页用四位二进制串排除交替变号。第 26 页列出取得最小余量的点和网格各一例，可对照整数表手算。
 
 在本目录用 Python 3.10 或更高版本运行 `python -B cycle.py` 即可复算，只用标准库。程序检查有限不等式，图论推导尚未完整形式化。此前六份结果可以分别用 `python -B verify.py`、`python -B zero.py`、`python -B excess.py`、`python -B incidence.py`、`python -B ruling.py` 和 `python -B patch.py` 复算。

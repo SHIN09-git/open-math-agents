@@ -10,6 +10,8 @@ This implies at least **210,558 induced hexagons** and at most **962 induced tri
 
 [中文说明](README.zh.md) · [Paper (PDF)](output/pdf/conway-crossings.pdf) · [Source and page guide](paper/) · [Proof of 1,272](balance.md) · [Colouring lemma](colour.md) · [Python verifier](cycle.py) · [Independent C++20 check](incidence/audit.cpp) · [Integer tables](cycle/)
 
+A [separate equality argument](interval.md) shows that $n=1272$ forces **exactly 92 grids** and total excess 42. It uses [three contractions on one line](contraction.md). Run `python -B interval.py` for its integer checks.
+
 Read §1–3 below, the local reductions in [the excess argument](excess.md) and the [ruling argument](ruling.md) including its [colouring lemma](colour.md), then [the patch and projection bounds](patch.md), [the nineteen-point configuration](triple.md), [alternating patch vectors](cycle.md) with the [four-bit obstruction](alternation.md), [the twelve-corner restriction](resolution.md), [mate matchings](neighbors.md) and [the final sum](balance.md). Run `python -B cycle.py` here with Python 3.10 or later. No external packages or network access are needed. The program checks finite inequalities. The graph reductions are mathematical arguments.
 
 The earlier certificates can be run separately. Use `python -B verify.py` for §4–5 and the high-grid bound, `python -B zero.py` for [zero excess](zero.md), `python -B excess.py` for [the bound $n>g+1146$](excess.md), `python -B incidence.py` for [the bound 1,245](incidence.md), `python -B ruling.py` for [the bound 1,251](ruling.md), and `python -B patch.py` for [the bound 1,257](patch.md).
