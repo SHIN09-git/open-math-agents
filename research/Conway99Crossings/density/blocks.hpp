@@ -13,7 +13,7 @@
 #include <vector>
 
 namespace grids {
-inline constexpr int width = 10;  // At most ten non-grid pairs in these two tests.
+inline constexpr int width = 11;  // At most eleven non-grid pairs in these tests.
 using Row = std::array<int, width>;
 using Block = std::array<Row, 4>;
 using Table = std::array<Block, 21>;

@@ -1,6 +1,6 @@
 # At most eleven grids through a vertex of a putative Conway graph
 
-[中文](README.zh.md) · [When there are exactly eleven](eleven.md) · [Repetition bound](opposite.md) · [Four-line theorem](../clique/README.md) · [Python enumeration](layers.py) · [Adjacency checks](check.py) · [C++20 enumeration](dense.cpp) · [Block checks](blocks.hpp) · [Triangle pairs](../README.md)
+[中文](README.zh.md) · [When there are exactly eleven](eleven.md) · [Ten grids](ten.md) · [Repetition bound](opposite.md) · [Four-line theorem](../clique/README.md) · [Python enumeration](layers.py) · [Adjacency checks](check.py) · [C++20 enumeration](dense.cpp) · [Block checks](blocks.hpp) · [Triangle pairs](../README.md)
 
 **Theorem.** In an $\operatorname{srg}(99,14,1,2)$ let $e_p$ count the induced $3\times3$ rook graphs containing a vertex $p$. Then at every vertex
 

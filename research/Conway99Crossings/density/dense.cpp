@@ -1,7 +1,8 @@
 // C++20 implementation of the dense point-graph exclusion.
-// The two density tests assume the four-line theorem. The repetition test is independent.
+// The density tests assume the four-line theorem. The repetition test is independent.
 #include "endpoints.hpp"
 #include "opposite.hpp"
+#include <fstream>
 #include <numeric>
 #include <string_view>
 #include <string>
@@ -20,7 +21,7 @@ std::string name(const Edges& edges) {
     return s;
 }
 
-std::vector<Edges> census(bool eleven) {
+std::vector<Edges> census(bool eleven, bool ten = false) {
     int index[7][7]{};
     for (int k = 0; k < 21; ++k) {
         auto [a,b] = pairs[k];
@@ -39,7 +40,8 @@ std::vector<Edges> census(bool eleven) {
     std::vector<bool> seen(1u << 21);
     int labelled = 0;
     for (unsigned f = 0; f < (1u << 21); ++f) {
-        if (eleven ? std::popcount(f) != 10 : std::popcount(f) > 9) continue;
+        if (ten ? std::popcount(f) != 11 :
+            eleven ? std::popcount(f) != 10 : std::popcount(f) > 9) continue;
         if (std::any_of(quads.begin(), quads.end(), [f](unsigned q) {return !(q & f);}))
             continue;
         std::array<int,7> deg{};
@@ -49,7 +51,7 @@ std::vector<Edges> census(bool eleven) {
             for (int i : pairs[k]) ++deg[i];
         }
         if (std::count(deg.begin(),deg.end(),1)) continue;
-        if (eleven && std::count(deg.begin(),deg.end(),0)) continue;
+        if ((eleven || ten) && std::count(deg.begin(),deg.end(),0)) continue;
         ++labelled;
         if (seen[f]) continue;
         // Mark every relabelling. Select a representative with sorted degrees
@@ -74,7 +76,7 @@ std::vector<Edges> census(bool eleven) {
         out.push_back(best);
     }
     std::cout << "Labelled graphs: " << labelled << '\n';
-    if (labelled != (eleven ? 128100 : 74385)) throw std::logic_error("labelled graph count");
+    if (labelled != (ten ? 203385 : eleven ? 128100 : 74385)) throw std::logic_error("labelled graph count");
     return out;
 }
 
@@ -99,7 +101,7 @@ class Search {
     std::array<Moment,22> low{}, high{};
     Table current{};
     Counts& count;
-    bool dump, opposite;
+    bool dump, opposite, deep;
 
     void record(const char* prefix) const {
         std::string line(prefix);
@@ -185,13 +187,19 @@ class Search {
             if (need != Moment{}) throw std::logic_error("second moment");
             ++count.tables;
             if (opposite) {
-                if (!Individual(current,pos).feasible()) return;
+                if (!Individual<>(current,pos).feasible()) return;
                 ++count.vertex;
                 if (dump) record("V ");
             } else if (dump) record("T ");
+            if (size == 11) {
+                if (!Individual<true>(current,pos).feasible()) return;
+                ++count.vertex;
+                if (dump) record("V ");
+            }
             Neighbours n;
             if (!n.feasible(current,pos)) return;
             ++count.blocks;
+            if (size == 11) throw std::logic_error("surviving ten-grid table");
             if (opposite) throw std::logic_error("check the surviving repetition table");
             if (size == 10) {
                 if (dump) record("B ");
@@ -234,6 +242,7 @@ class Search {
 
     void second() {
         ++count.first;
+        if (!deep) return;
         for (int e = 0; e < 21; ++e) {
             const Row& row = pos[e] < 0 ? Row{} : gram[pos[e]];
             choices[e] = &patterns[e].at(row);
@@ -263,23 +272,43 @@ class Search {
         if (count.tables != before) ++count.gram;
     }
 
-    void first(int i) {
-        if (i == size) {
+    using Domains = std::array<std::vector<const Row*>,width>;
+
+    // Choose a remaining row with fewest possibilities. Empty domains mark
+    // rows already fixed. Reject newly empty domains before descending.
+    void first(const Domains& choices, int left) {
+        if (!left) {
             second();
             return;
         }
-        for (const auto& [row, options] : patterns[f[i]]) {
+        int i = -1;
+        for (int k = 0; k < size; ++k)
+            if (!choices[k].empty() && (i < 0 || choices[k].size() < choices[i].size()))
+                i = k;
+        if (i < 0) throw std::logic_error("missing first moment");
+        Domains next;
+        for (const Row* r : choices[i]) {
             bool ok = true;
-            for (int j = 0; j < i; ++j) if (row[j] != gram[j][i]) ok = false;
+            for (int j = 0; j < size; ++j) if (j != i && !choices[j].empty()) {
+                next[j].clear();
+                for (const Row* s : choices[j])
+                    if ((*r)[j] == (*s)[i]) next[j].push_back(s);
+                if (next[j].empty()) {
+                    ok = false;
+                    break;
+                }
+            }
             if (!ok) continue;
-            gram[i] = row;
-            first(i+1);
+            gram[i] = *r;
+            first(next,left-1);
         }
     }
 
 public:
-    Search(const Edges& edges, Counts& tally, bool emit, bool test_repetitions=false)
-        : f(edges), size(int(f.size())), count(tally), dump(emit), opposite(test_repetitions) {
+    Search(const Edges& edges, Counts& tally, bool emit, bool test_repetitions=false,
+           bool full=true)
+        : f(edges), size(int(f.size())), count(tally), dump(emit),
+          opposite(test_repetitions), deep(full) {
         pos.fill(-1);
         for (int j = 0; j < size; ++j) pos[f[j]] = j;
     }
@@ -290,25 +319,81 @@ public:
             if (patterns[e].empty()) return;
         }
         Counts before = count;
-        first(0);
-        if (count.tables > before.tables)
+        Domains start;
+        for (int i = 0; i < size; ++i)
+            for (const auto& entry : patterns[f[i]]) start[i].push_back(&entry.first);
+        first(start,size);
+        if (size != 11 && count.tables > before.tables)
             std::cout << "F " << name(f) << " : " << count.first - before.first
                       << " / " << count.gram - before.gram << " / "
                       << count.tables - before.tables << " / "
                       << count.blocks - before.blocks << std::endl;
     }
 };
+
+void ten_grids(bool dump) {
+    std::ifstream in("ten.txt");
+    if (!in) throw std::runtime_error("run from the directory containing ten.txt");
+    std::set<std::string> pending;
+    for (std::string key; in >> key;) {
+        if (!pending.empty() && key <= *pending.rbegin())
+            throw std::logic_error("ten.txt must be sorted without duplicates");
+        pending.insert(key);
+    }
+    const auto fs = census(false,true);
+    Counts total;
+    int chosen = 0, first = 0, isolates = 0, excluded = 0;
+    for (const auto& f : fs) {
+        auto key = name(f);
+        std::erase(key,' ');
+        bool deep = pending.erase(key);
+        auto before = total;
+        Search(f,total,dump,false,deep).run();
+        int n = total.first - before.first;
+        std::cout << "F " << key << ' ' << n;
+        if (deep) {
+            ++chosen;
+            first += n;
+            std::cout << ' ' << total.gram - before.gram << ' '
+                      << total.tables - before.tables << ' ' << total.vertex - before.vertex;
+        }
+        std::cout << std::endl;
+        if (deep || !n) ++excluded;
+        std::array<int,7> deg{};
+        for (int k : f) for (int i : pairs[k]) ++deg[i];
+        if (*std::max_element(deg.begin(),deg.end()) == 6) {
+            ++isolates;
+            if (!deep && n) throw std::logic_error("surviving isolated vertex");
+        }
+    }
+    std::cout << "Representatives / first moments / isolated cases / excluded: "
+              << fs.size() << ' ' << total.first << ' ' << isolates << ' ' << excluded << '\n'
+              << "Selected / first moments / Gram matrices / tables / vertex / block test: "
+              << chosen << ' ' << first << ' ' << total.gram << ' ' << total.tables << ' '
+              << total.vertex << ' ' << total.blocks << '\n';
+    if (!pending.empty() || fs.size()!=75 || total.first!=69509 || isolates!=5 ||
+        chosen!=17 || first!=8731 || total.gram!=414 || total.tables!=2113840 ||
+        total.vertex!=652 || total.blocks!=0 || excluded!=30)
+        throw std::logic_error("check the ten-grid census");
+    std::cout << "No isolated vertex at a ten-grid point without a red line.\n";
+}
 }  // namespace grids
 
 int main(int argc, char** argv) {
     using namespace grids;
-    bool eleven = false, dump = false, opposite = false;
+    bool eleven = false, dump = false, opposite = false, ten = false;
     for (int i = 1; i < argc; ++i) {
         std::string_view arg(argv[i]);
-        if (arg == "--eleven" && !eleven && !opposite) eleven = true;
-        else if (arg == "--opposite" && !eleven && !opposite) opposite = true;
+        bool unset = !eleven && !opposite && !ten;
+        if (arg == "--ten" && unset) ten = true;
+        else if (arg == "--eleven" && unset) eleven = true;
+        else if (arg == "--opposite" && unset) opposite = true;
         else if (arg == "--tables" && !dump) dump = true;
-        else throw std::invalid_argument("usage: ./dense [--eleven|--opposite] [--tables]");
+        else throw std::invalid_argument("usage: ./dense [--ten|--eleven|--opposite] [--tables]");
+    }
+    if (ten) {
+        ten_grids(dump);
+        return 0;
     }
     Counts total;
     if (opposite) {

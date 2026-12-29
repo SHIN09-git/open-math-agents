@@ -29,20 +29,25 @@ inline bool opposite_block(int e, const Block& block, int column) {
     return true;
 }
 
-// Test one corner at a time before the full block check. Requiring just
-// four columns makes this a relaxation even without a rank calculation.
+// Test one corner at a time before the full block check. The repetition
+// test can use just four columns. For ten grids take every column.
+template<bool all_columns = false>
 class Individual {
-    using Vec = std::array<int,4>;
+    static constexpr int ncol = all_columns ? width : 4;
+    using Vec = std::array<int,ncol>;
     const Table& t;
     const std::array<int,21>& pos;
 
-    static Vec project(const Row& r) {return {r[0],r[2],r[4],r[5]};}
+    static Vec project(const Row& r) {
+        if constexpr (all_columns) return r;
+        else return {r[0],r[2],r[4],r[5]};
+    }
     static Vec add(Vec a, const Vec& b) {
-        for (int j=0; j<4; ++j) a[j]+=b[j];
+        for (int j=0; j<ncol; ++j) a[j]+=b[j];
         return a;
     }
     static Vec minus(Vec a, const Vec& b) {
-        for (int j=0; j<4; ++j) a[j]-=b[j];
+        for (int j=0; j<ncol; ++j) a[j]-=b[j];
         return a;
     }
     int demand(int e, int x, int h) const {
@@ -87,7 +92,7 @@ class Individual {
         for (int k=n-1; k>=0; --k) {
             List& list=sums[k];
             list.low=list.high=list.options[0];
-            for (int h=1; h<list.size; ++h) for (int j=0; j<4; ++j) {
+            for (int h=1; h<list.size; ++h) for (int j=0; j<ncol; ++j) {
                 list.low[j]=std::min(list.low[j],list.options[h][j]);
                 list.high[j]=std::max(list.high[j],list.options[h][j]);
             }
@@ -96,7 +101,7 @@ class Individual {
         }
         auto visit=[&](auto&& self, int k, Vec goal)->bool {
             const List& list=sums[k];
-            for (int j=0; j<4; ++j)
+            for (int j=0; j<ncol; ++j)
                 if (goal[j]<list.low[j] || list.high[j]<goal[j]) return false;
             if (k==n) return true;
             for (int i=0; i<list.size; ++i)
