@@ -1,5 +1,5 @@
 // Independent verification. Use ./audit for the incidence certificates and
-// ./audit --ruling, --patch, --cycle, --interval, --separation, --products or --deficits for later certificates.
+// ./audit --ruling, --patch, --cycle, --interval, --separation, --products, --deficits or --four for later certificates.
 // Compile with g++ -O3 -std=c++20 audit.cpp -o audit, then run ./audit in this directory.
 #include <algorithm>
 #include <array>
@@ -265,6 +265,8 @@ bool at_bound = false;
 bool separation = false;
 bool products = false;
 bool use_deficits = false;
+bool four_free = false;
+int omitted = 0;
 constexpr U bit(int i) { return 1u << i; }
 int edge_id[7][7]{};
 int graphs = 0, ordered = 0;
@@ -457,7 +459,7 @@ struct AxisGraph {
     }
     // Return 3[N] - z_p and use only the largest applicable gain.
     int adjustment(int &units) const {
-        if (d[0] > 2 || (d[0] > 0 && d[6] != 6))
+        if (!four_free && (d[0] > 2 || (d[0] > 0 && d[6] != 6)))
             return 0;
         int zero = 0;
         using Shape = array<pair<int, int>, 7>;
@@ -661,6 +663,20 @@ struct AxisGraph {
         }
     }
     void verify(bool patches) {
+        // For --four only, invoke the separate result in clique/README.md.
+        if (four_free) {
+            for (U subset = 0; subset < 128; ++subset) {
+                if (popcount(subset) != 4)
+                    continue;
+                U nonneighbors = 0;
+                for (U x = subset; x; x &= x - 1)
+                    nonneighbors |= miss[countr_zero(x)];
+                if (!(nonneighbors & subset)) {
+                    ++omitted;
+                    return;
+                }
+            }
+        }
         // Count disjoint nonedges directly from adjacency masks.
         if (patches) {
             for (int i = 0; i < 7; i++) {
@@ -705,17 +721,21 @@ struct AxisGraph {
 int main(int argc, char **argv) {
     const bool ruling = argc == 2 && string(argv[1]) == "--ruling";
     const bool patch = argc == 2 && string(argv[1]) == "--patch";
-    use_deficits = argc == 2 && string(argv[1]) == "--deficits";
+    four_free = argc == 2 && string(argv[1]) == "--four";
+    use_deficits = four_free || (argc == 2 && string(argv[1]) == "--deficits");
     products = use_deficits || (argc == 2 && string(argv[1]) == "--products");
     separation = products || (argc == 2 && string(argv[1]) == "--separation");
     at_bound = separation || (argc == 2 && string(argv[1]) == "--interval");
     cycles = at_bound || (argc == 2 && string(argv[1]) == "--cycle");
     check(ruling || patch || cycles || argc == 1,
-          "usage: audit [--ruling|--patch|--cycle|--interval|--separation|--products|--deficits]");
+          "usage: audit [--ruling|--patch|--cycle|--interval|--separation|--products|--deficits|--four]");
     if (cycles)
         resolution::verify();
     if (separation) {
-        const string folder = use_deficits ? "deficits" : (products ? "products" : "separation");
+        const string folder = four_free      ? "four"
+                              : use_deficits ? "deficits"
+                              : products     ? "products"
+                                             : "separation";
         if (use_deficits)
             deficits::verify("../" + folder + "/bound_shapes.txt");
         certs.emplace_back(0, true, folder, "bound");
@@ -780,6 +800,10 @@ int main(int argc, char **argv) {
             cout << graphs << " graphs, " << assignments << " assignments" << endl;
     }
     check(ordered == 12417 && graphs == 587, "graph count");
+    if (four_free) {
+        check(omitted == 100, "four-line graph count");
+        cout << omitted << " representatives excluded by the four-line theorem" << endl;
+    }
     cout << graphs << " representatives, " << assignments << " assignments" << endl;
     for (auto &p : certs) {
         p.grids();
@@ -788,7 +812,7 @@ int main(int argc, char **argv) {
     if (separation) {
         const auto &p = certs.front();
         const I Q = p.eta + 6 * p.tau;
-        const I limit = use_deficits ? 1278 : (products ? 1275 : 1272);
+        const I limit = four_free ? 1281 : (use_deficits ? 1278 : (products ? 1275 : 1272));
         const I gap = 99 * p.beta + 2 * Q * (2079 - limit);
         check(Q > 0 && p.alpha == 2 * Q && gap >= 0 && limit % 3 == 0, "grid cancellation");
         cout << "Q = " << Q << ", gap at n = " << limit << " is " << gap
