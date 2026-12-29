@@ -4,6 +4,8 @@
 
 [此前上界 104（中文 PDF）](output/pdf/conway-grid104-zh.pdf) · [源文件和页码](paper/diagonals/) · [此前上界 105（中文 PDF）](output/pdf/conway-grid105-zh.pdf) · [源文件和页码](paper/total/) · [单点上界 11（中文 PDF）](output/pdf/conway-grid-bounds-zh.pdf) · [源文件和页码](paper/grids/) · [四线限制（中文 PDF）](output/pdf/conway-four-lines-zh.pdf) · [源文件和页码](paper/four/) · [下界 1,284 的证明](four.zh.md) · [四线定理和复算方法](clique/README.zh.md) · [64 种局部赋值](four/bound_shapes.txt) · [Python 数值检查](four.py) · [C++20 数值检查](incidence/audit.cpp) · [整数表](four/) · [英文主文](README.md)
 
+**[每个点都在一条至多属于两个网格、十个三棱柱的线上。](density/cover.zh.md)** 因此这样的三角形至少有 33 个。若恰有 33 个，就把 99 个点分成互不相交的三角形。证明把未被覆盖的点归为 23 种局部图，再用角点方程逐一排除。[Python](density/cover.py) 与 [C++20](density/cover.cpp) 的 2,962,080 张表逐张一致。这一结论允许有红线。
+
 **[全图上界 103。](grid103.zh.md)** 固定两个尖点，把被选中两次的线对画成二部图。从两端分别计数后，交换尖点产生的修正项在全图抵消。没有红线时得到 $511\cdot9g\le4831\cdot99$，代入 104 时左边多 27。[Python](grid103.py) 和 [C++20](grid103.cpp) 用[29 行证书](grid103.txt)核对七点图不等式，覆盖 1,021,888 张带标号图，321 行分布逐字节相同。有红线的情形由下文的逐行计数处理。
 
 **[每个点至多属于 11 个网格。](density/README.zh.md)** 这是四线定理的另一个推论，不用三角形对数的下界。若一个点属于至少 12 个网格，过它的七条线只有 44 种关系需要检查。两套程序生成的 30,670 张角点表逐张一致。邻接矩阵检查只留下一张表，其中两个不相邻的点至多有一个公共邻点，与所需的两个矛盾。若[恰有 11 个网格经过同一点](density/eleven.zh.md)，过它必有一条线属于六个网格。这一步又检查了 140,388 张表。
