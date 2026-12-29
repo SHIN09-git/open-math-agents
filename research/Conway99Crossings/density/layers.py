@@ -89,7 +89,7 @@ def totals(rows):
     return tuple(map(sum, zip(*rows)))
 
 
-def options(edges, basis, rows):
+def options(edges, basis, rows, permit=None):
     """Index the unordered four rows at each group by first and second moments."""
     coords = tuple(combinations_with_replacement(basis, 2))
     squares = {r: tuple(r[i] * r[j] for i, j in coords) for r in rows}
@@ -99,6 +99,8 @@ def options(edges, basis, rows):
         index = defaultdict(lambda: defaultdict(list))
         for block in combinations_with_replacement(admiss, 4):
             if e in edges and tuple(sorted(r[e] for r in block)) not in PROFILES:
+                continue
+            if permit is not None and not permit(e, block):
                 continue
             sums = totals(block)
             if e not in edges and any(sums):
@@ -151,8 +153,8 @@ def complete(indices, target):
     steps.cache_clear()
 
 
-def moment_tables(edges, basis, rows, counts):
-    tables = options(edges, basis, rows)
+def moment_tables(edges, basis, rows, counts, *, permit=None, combine=complete):
+    tables = options(edges, basis, rows, permit)
     if tables is None:
         return
 
@@ -179,7 +181,7 @@ def moment_tables(edges, basis, rows, counts):
         target = tuple(7 * first[a][b] for a, b in
                        combinations_with_replacement(range(j), 2))
         found = False
-        for table in complete(indices, target):
+        for table in combine(indices, target):
             if not found:
                 counts["gram"] += 1
                 found = True

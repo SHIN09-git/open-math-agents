@@ -1,6 +1,7 @@
 // C++20 implementation of the dense point-graph exclusion.
-// Given the four-line theorem, this needs no input files.
+// The two density tests assume the four-line theorem. The repetition test is independent.
 #include "endpoints.hpp"
+#include "opposite.hpp"
 #include <numeric>
 #include <string_view>
 #include <string>
@@ -79,7 +80,7 @@ std::vector<Edges> census(bool eleven) {
 
 struct Counts {
     int first = 0, gram = 0, tables = 0, blocks = 0;
-    int endpoint = 0, recheck = 0;
+    int endpoint = 0, recheck = 0, vertex = 0;
 };
 
 struct Pattern {
@@ -98,7 +99,7 @@ class Search {
     std::array<Moment,22> low{}, high{};
     Table current{};
     Counts& count;
-    bool dump;
+    bool dump, opposite;
 
     void record(const char* prefix) const {
         std::string line(prefix);
@@ -167,6 +168,7 @@ class Search {
                     return;
                 if (total == 4 && std::count(d.begin(),d.end(),2) == 2) return;
             }
+            if (opposite && !opposite_block(e,block,pos[e])) return;
             Pattern p{block,{}};
             int k = 0;
             for (int a = 0; a < size; ++a) for (int b = a; b < size; ++b) {
@@ -182,10 +184,15 @@ class Search {
         if (j == 21) {
             if (need != Moment{}) throw std::logic_error("second moment");
             ++count.tables;
-            if (dump) record("T ");
+            if (opposite) {
+                if (!Individual(current,pos).feasible()) return;
+                ++count.vertex;
+                if (dump) record("V ");
+            } else if (dump) record("T ");
             Neighbours n;
             if (!n.feasible(current,pos)) return;
             ++count.blocks;
+            if (opposite) throw std::logic_error("check the surviving repetition table");
             if (size == 10) {
                 if (dump) record("B ");
                 auto result = n.endpoint_test(current);
@@ -271,8 +278,8 @@ class Search {
     }
 
 public:
-    Search(const Edges& edges, Counts& tally, bool emit)
-        : f(edges), size(int(f.size())), count(tally), dump(emit) {
+    Search(const Edges& edges, Counts& tally, bool emit, bool test_repetitions=false)
+        : f(edges), size(int(f.size())), count(tally), dump(emit), opposite(test_repetitions) {
         pos.fill(-1);
         for (int j = 0; j < size; ++j) pos[f[j]] = j;
     }
@@ -295,14 +302,26 @@ public:
 
 int main(int argc, char** argv) {
     using namespace grids;
-    bool eleven = false, dump = false;
+    bool eleven = false, dump = false, opposite = false;
     for (int i = 1; i < argc; ++i) {
         std::string_view arg(argv[i]);
-        if (arg == "--eleven" && !eleven) eleven = true;
+        if (arg == "--eleven" && !eleven && !opposite) eleven = true;
+        else if (arg == "--opposite" && !eleven && !opposite) opposite = true;
         else if (arg == "--tables" && !dump) dump = true;
-        else throw std::invalid_argument("usage: ./dense [--eleven] [--tables]");
+        else throw std::invalid_argument("usage: ./dense [--eleven|--opposite] [--tables]");
     }
     Counts total;
+    if (opposite) {
+        Search(opposite_edges(),total,dump,true).run();
+        std::cout << "First moments / Gram matrices / tables / vertex / block test: "
+                  << total.first << ' ' << total.gram << ' ' << total.tables << ' '
+                  << total.vertex << ' ' << total.blocks << '\n';
+        if (total.first!=187 || total.gram!=81 || total.tables!=2374040 ||
+            total.vertex!=2859 || total.blocks!=0)
+            throw std::logic_error("check the repetition census");
+        std::cout << "Point degrees 2222446 imply at most ten repetitions.\n";
+        return 0;
+    }
     std::map<int,int> sizes;
     for (const auto& f : census(eleven)) {
         ++sizes[21 - int(f.size())];
