@@ -1,6 +1,6 @@
 # Three parallel red lines constrain the other five grids
 
-[中文](parallel.zh.md) · [Colouring lemma](colour.md) · [Basic counts](README.md)
+[中文](parallel.zh.md) · [Colouring lemma](colour.md) · [Basic counts](README.md) · [105 for any number of red lines](grid105.md)
 
 In an $\operatorname{srg}(99,14,1,2)$ call triangles lines and induced $3\times3$ rook graphs grids. The degree $d_T$ of a line $T$ counts its grids. A line of degree six is red. Each grid has two parallel triples, its rows and its columns.
 

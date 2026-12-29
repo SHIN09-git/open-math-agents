@@ -1,6 +1,6 @@
 # 三条平行红线对其余五个网格的限制
 
-[English](parallel.md) · [三染色引理](colour.zh.md) · [基本计数](README.zh.md)
+[English](parallel.md) · [三染色引理](colour.zh.md) · [基本计数](README.zh.md) · [任意红线数下的上界 105](grid105.zh.md)
 
 假设存在强正则图 $\operatorname{srg}(99,14,1,2)$。称三角形为线，称诱导的 $3\times3$ 车图为网格。线 $T$ 所在网格数记为 $d_T$，称为它的度。度六的线称为红线。网格的三行或三列各称为一组平行线。
 

@@ -10,7 +10,7 @@ $$
 
 Call triangles **lines** and these rook graphs **grids**. We use the [four-line theorem](../clique/README.md) and a further finite enumeration. We allow a line on six grids throughout. We assume no symmetry and use no lower bound on the number of triangle pairs.
 
-[Wu and Peng](https://doi.org/10.5281/zenodo.24834119) and their [companion repository, v1.1.0](https://github.com/zxcipo753/conway99-symmetry-free-exclusions/tree/v1.1.0), give $e_p\le13$ and a large computational exclusion of the six-prism case. Our result concerns a single vertex. Summing it alone gives $g\le121$ grids in the graph, weaker than their global bound $g\le108$. A [separate count by columns](../grid107.md) gives $g\le107$, and a [corner lemma with counts by degree](../grid106.md) gives $g\le106$. Both are independent of this pointwise bound.
+[Wu and Peng](https://doi.org/10.5281/zenodo.24834119) and their [companion repository, v1.1.0](https://github.com/zxcipo753/conway99-symmetry-free-exclusions/tree/v1.1.0), give $e_p\le13$ and a large computational exclusion of the six-prism case. Our result concerns a single vertex. Summing it alone gives $g\le121$ grids in the graph, weaker than their global bound $g\le108$. A [separate count by columns](../grid107.md) gives $g\le107$, and a [corner lemma with counts by degree](../grid106.md) gives $g\le106$. A [restriction on parallel red lines](../grid105.md) gives $g\le105$. All three arguments are independent of this pointwise bound.
 
 ## 1. Twenty-one groups of four corners
 

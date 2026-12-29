@@ -1,6 +1,8 @@
 # At most 106 grids in a putative Conway graph, allowing red lines
 
-[中文](grid106.zh.md) · [Corner lemma](density/opposite.md) · [Integer tables](grid106/) · [Python](grid106.py) · [C++20](grid106.cpp) · [Index](README.md)
+[中文](grid106.zh.md) · [Corner lemma](density/opposite.md) · [Integer tables](grid106/) · [Python](grid106.py) · [C++20](grid106.cpp) · [Index](README.md) · [105 for any number of red lines](grid105.md)
+
+A [later argument](grid105.md) gives 105 for all red counts. The argument here retains the corner lemma, the involution and a separate count of red intersections.
 
 **Theorem.** In an $\operatorname{srg}(99,14,1,2)$ call triangles lines and induced $3\times3$ rook graphs grids. Call a line red if it belongs to six grids. The total number $g$ of grids satisfies
 

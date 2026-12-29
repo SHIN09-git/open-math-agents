@@ -1,6 +1,8 @@
 # 允许红线时，Conway 99 图至多有 106 个网格
 
-[English](grid106.md) · [角点引理](density/opposite.zh.md) · [整数表](grid106/) · [Python](grid106.py) · [C++20](grid106.cpp) · [中文索引](README.zh.md)
+[English](grid106.md) · [角点引理](density/opposite.zh.md) · [整数表](grid106/) · [Python](grid106.py) · [C++20](grid106.cpp) · [中文索引](README.zh.md) · [任意红线数下的上界 105](grid105.zh.md)
+
+[后续证明](grid105.zh.md)把上界降到 105，不再限制红线数。这里保留角点引理、对称变换和红线交点计数的另一条推导。
 
 **定理。** 假设强正则图 $\operatorname{srg}(99,14,1,2)$ 存在。称三角形为线，称诱导的 $3\times3$ 车图为网格，称属于六个网格的线为红线。则网格总数 $g$ 满足
 

@@ -1,6 +1,6 @@
 # 对侧尖点的重复与 105 个网格的上界
 
-[English](double_hits.md) · [九个度序列](double_hits.py) · [全部七点图](double_hits.cpp) · [基本计数](README.zh.md) · [此前的手算上界 107](grid_bound.zh.md)
+[English](double_hits.md) · [九个度序列](double_hits.py) · [全部七点图](double_hits.cpp) · [基本计数](README.zh.md) · [此前的手算上界 107](grid_bound.zh.md) · [任意红线数下的上界 105](grid105.zh.md)
 
 **定理。** 假设存在强正则图 $\operatorname{srg}(99,14,1,2)$。称三角形为线，称诱导的 $3\times3$ 车图为网格。若没有线属于六个网格，则全图网格数满足
 
@@ -10,7 +10,7 @@ $$
 
 证明用到交叉、行列投影和一个七点图不等式。后者只要检查九个度序列。不用[四线定理](clique/README.zh.md)、[单点上界](density/README.zh.md)，也不用三角形对数的下界。第 2 节的重复计数在有红线时仍然成立。加入两条红线相交时的限制，可得[允许红线的上界 109](red_bound.zh.md)。逐列检查尖点得到[上界 107](grid107.zh.md)，再加入角点引理得到[上界 106](grid106.zh.md)。两者都允许红线。另按红线交点计数，可将[上界 105 扩展至红线至多两条的情形](grid106.zh.md)。
 
-[Wu 和 Peng 的预印本](https://doi.org/10.5281/zenodo.24834119)及[配套程序 v1.1.0](https://github.com/zxcipo753/conway99-symmetry-free-exclusions/tree/v1.1.0)给出 $g\le108$，并报告已排除属于六个网格的线，即红线。若采用他们的红线排除结果，105 就适用于任意假设存在的 99 图。这里没有独立复跑该项外部计算。
+[Wu 和 Peng 的预印本](https://doi.org/10.5281/zenodo.24834119)及[配套程序 v1.1.0](https://github.com/zxcipo753/conway99-symmetry-free-exclusions/tree/v1.1.0)给出 $g\le108$，并报告已排除属于六个网格的线，即红线。这里没有独立复跑该项外部计算。[处理平行红线的证明](grid105.zh.md)直接给出全图上界 105。
 
 ## 1. 一次命中指定一条线和一个尖点
 
