@@ -10,7 +10,7 @@ $$
 
 下文把三角形称为线，把上述车图称为网格。证明使用[四线定理](../clique/README.zh.md)和一项新的有限枚举。它允许一条线同时属于六个网格，不要求图有对称性，也不用三角形对数的下界。
 
-[Wu 和 Peng 的预印本](https://doi.org/10.5281/zenodo.24834119)及其[配套程序 v1.1.0](https://github.com/zxcipo753/conway99-symmetry-free-exclusions/tree/v1.1.0)给出 $e_p\le13$，另有排除六棱柱构型的大规模计算。这里的 11 是单点上界。单独对它求和只得全图网格数 $g\le121$，仍弱于该文给出的 $g\le108$。另用[尖点重复计数](../red_bound.zh.md)可不依赖单点上界推得 $g\le109$。
+[Wu 和 Peng 的预印本](https://doi.org/10.5281/zenodo.24834119)及其[配套程序 v1.1.0](https://github.com/zxcipo753/conway99-symmetry-free-exclusions/tree/v1.1.0)给出 $e_p\le13$，另有排除六棱柱构型的大规模计算。这里的 11 是单点上界。单独对它求和只得全图网格数 $g\le121$，仍弱于该文给出的 $g\le108$。另用[逐列尖点计数](../grid107.zh.md)可不依赖单点上界推得 $g\le107$。
 
 ## 1. 把 84 个角点分成 21 组
 

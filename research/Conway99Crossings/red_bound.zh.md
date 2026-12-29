@@ -1,6 +1,6 @@
 # 允许红线时，网格总数至多为 109
 
-[English](red_bound.md) · [按度序列检查](red_bound.py) · [按边集检查](red_bound.cpp) · [重复计数](double_hits.zh.md) · [总目录](README.zh.md)
+[English](red_bound.md) · [允许红线的更强上界 107](grid107.zh.md) · [按度序列检查](red_bound.py) · [按边集检查](red_bound.cpp) · [重复计数](double_hits.zh.md) · [总目录](README.zh.md)
 
 **定理。** 若存在强正则图 $\operatorname{srg}(99,14,1,2)$，其中诱导的 $3\times3$ 车图（网格）的总数 $g$ 满足
 

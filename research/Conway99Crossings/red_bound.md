@@ -1,6 +1,6 @@
 # At most 109 grids with red lines allowed
 
-[中文](red_bound.zh.md) · [Degree sequences](red_bound.py) · [Edge sets](red_bound.cpp) · [Repeated tips](double_hits.md) · [Index](README.md)
+[中文](red_bound.zh.md) · [Stronger bound of 107 with red lines allowed](grid107.md) · [Degree sequences](red_bound.py) · [Edge sets](red_bound.cpp) · [Repeated tips](double_hits.md) · [Index](README.md)
 
 **Theorem.** If an $\operatorname{srg}(99,14,1,2)$ exists, the number $g$ of its induced $3\times3$ rook graphs (grids) satisfies
 
