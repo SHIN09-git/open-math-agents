@@ -1,6 +1,6 @@
 # 允许红线时，网格总数至多为 107
 
-[English](grid107.md) · [15 行权重](grid107.txt) · [Python](grid107.py) · [C++20](grid107.cpp) · [中文索引](README.zh.md)
+[English](grid107.md) · [更强的上界 106](grid106.zh.md) · [15 行权重](grid107.txt) · [Python](grid107.py) · [C++20](grid107.cpp) · [中文索引](README.zh.md)
 
 **定理。** 假设存在强正则图 $\operatorname{srg}(99,14,1,2)$。称三角形为线，称诱导的 $3\times3$ 车图为网格，属于六个网格的线为红线。网格总数 $g$ 满足
 

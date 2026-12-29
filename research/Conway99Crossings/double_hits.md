@@ -8,7 +8,7 @@ $$
 \boxed{g\le105.}
 $$
 
-We use crossings, projections onto parallel lines and a seven-vertex inequality that reduces to nine degree sequences. The [four-line theorem](clique/README.md), the [pointwise bound](density/README.md) and lower bounds on the number of triangle pairs are unnecessary. The repeated-tip count in Section 2 also holds in the presence of red lines. A correction at their intersections gives [109 with red lines allowed](red_bound.md). A check by columns improves this to [107 with red lines allowed](grid107.md).
+We use crossings, projections onto parallel lines and a seven-vertex inequality that reduces to nine degree sequences. The [four-line theorem](clique/README.md), the [pointwise bound](density/README.md) and lower bounds on the number of triangle pairs are unnecessary. The repeated-tip count in Section 2 also holds in the presence of red lines. A correction at their intersections gives [109 with red lines allowed](red_bound.md). A check by columns gives [107](grid107.md), and adding a corner lemma gives [106](grid106.md). Both allow red lines.
 
 [Wu and Peng's preprint](https://doi.org/10.5281/zenodo.24834119) and [companion repository v1.1.0](https://github.com/zxcipo753/conway99-symmetry-free-exclusions/tree/v1.1.0) give $g\le108$ and report the exclusion of lines on six grids, called red lines. With their exclusion the bound of 105 applies to every putative Conway graph. We have not independently replayed that external computation.
 

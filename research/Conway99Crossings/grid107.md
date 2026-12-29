@@ -1,6 +1,6 @@
 # At most 107 grids with red lines allowed
 
-[中文](grid107.zh.md) · [15 rows of weights](grid107.txt) · [Python](grid107.py) · [C++20](grid107.cpp) · [Index](README.md)
+[中文](grid107.zh.md) · [Stronger bound of 106](grid106.md) · [15 rows of weights](grid107.txt) · [Python](grid107.py) · [C++20](grid107.cpp) · [Index](README.md)
 
 **Theorem.** In a putative $\operatorname{srg}(99,14,1,2)$, call triangles lines and induced $3\times3$ rook graphs grids. Call a line on six grids red. The number $g$ of grids satisfies
 
