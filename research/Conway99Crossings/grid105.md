@@ -1,6 +1,6 @@
 # At most 105 grids in a putative Conway graph, allowing any number of red lines
 
-[中文](grid105.zh.md) · [Three parallel red lines](parallel.md) · [15 rows of integer weights](grid105.txt) · [Python](grid105.py) · [C++20](grid105.cpp) · [Index](README.md)
+[中文](grid105.zh.md) · [Three parallel red lines](parallel.md) · [15 rows of integer weights](grid105.txt) · [Python](grid105.py) · [C++20](grid105.cpp) · [Index](README.md) · [104 with no red lines](grid104.md)
 
 **Theorem.** In an $\operatorname{srg}(99,14,1,2)$ the total number $g$ of induced $3\times3$ rook graphs satisfies
 

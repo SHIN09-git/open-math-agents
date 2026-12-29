@@ -1,6 +1,6 @@
 # 对侧尖点的重复与 105 个网格的上界
 
-[English](double_hits.md) · [九个度序列](double_hits.py) · [全部七点图](double_hits.cpp) · [基本计数](README.zh.md) · [此前的手算上界 107](grid_bound.zh.md) · [任意红线数下的上界 105](grid105.zh.md)
+[English](double_hits.md) · [九个度序列](double_hits.py) · [全部七点图](double_hits.cpp) · [基本计数](README.zh.md) · [此前的手算上界 107](grid_bound.zh.md) · [任意红线数下的上界 105](grid105.zh.md) · [无红线时的 104](grid104.zh.md)
 
 **定理。** 假设存在强正则图 $\operatorname{srg}(99,14,1,2)$。称三角形为线，称诱导的 $3\times3$ 车图为网格。若没有线属于六个网格，则全图网格数满足
 

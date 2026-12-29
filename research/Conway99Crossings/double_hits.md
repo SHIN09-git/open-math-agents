@@ -1,6 +1,6 @@
 # Repeated opposite tips and the bound of 105 grids
 
-[中文](double_hits.zh.md) · [Nine degree sequences](double_hits.py) · [All seven-vertex graphs](double_hits.cpp) · [Basic counts](README.md) · [Earlier hand proof of 107](grid_bound.md) · [105 for any number of red lines](grid105.md)
+[中文](double_hits.zh.md) · [Nine degree sequences](double_hits.py) · [All seven-vertex graphs](double_hits.cpp) · [Basic counts](README.md) · [Earlier hand proof of 107](grid_bound.md) · [105 for any number of red lines](grid105.md) · [104 with no red lines](grid104.md)
 
 **Theorem.** In a putative $\operatorname{srg}(99,14,1,2)$ call triangles lines and induced $3\times3$ rook graphs grids. If no line belongs to six grids, the number of grids satisfies
 
