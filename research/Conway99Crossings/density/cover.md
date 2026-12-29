@@ -10,7 +10,7 @@ $$
 \boxed{d_T\le2,\qquad q(T)\le10.}
 $$
 
-Consequently there are **at least 33** such lines. If there are exactly 33, they partition the vertices into triangles. Indeed, the lines must cover all 99 vertices and each contains only three.
+Consequently there are **at least 33** such lines. If there are exactly 33, they partition the vertices into triangles. Indeed, the lines must cover all 99 vertices and each contains only three. The [spread argument](../spread.md) rules out equality and raises the bound to **34**.
 
 [Wu and Peng](https://doi.org/10.5281/zenodo.24834119), with [companion code v1.1.0](https://github.com/zxcipo753/conway99-symmetry-free-exclusions/tree/v1.1.0), give a lower bound of seven under the same two restrictions, or sixteen if two transverse lines meet. We use their observation that intersecting transverse lines generate a grid. For the pointwise assertion we also use the four-line theorem and the corner equations. Lines on six grids are allowed throughout. We do not use the external computation excluding them.
 
