@@ -1,0 +1,347 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,unicode-math,booktabs,graphicx,xcolor}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=17pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{192E42}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{rust}{HTML}{A43D18}
+\definecolor{quiet}{HTML}{4B5F72}
+\definecolor{rulegray}{HTML}{BBCBCF}
+\definecolor{mist}{HTML}{EAF5F2}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Conway 99 图至多有 104 个网格},
+  pdfsubject={角点的两种作用、任意红线数下的网格上界和复算方法},
+  pdfauthor={计算机辅助证明补充稿},pdfdisplaydoctitle=true}
+\newcommand{\baseurl}[1]{https://github.com/SHIN09-git/open-math-agents/#1/aa07ff061960fd2d132791b5214e0dc57da7d1d6/research/Conway99Crossings}
+\newcommand{\src}[2]{\href{\baseurl{blob}/#1}{#2}}
+\makeatletter
+\def\ps@note{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\color{quiet}%
+    \textbf{\color{sea}CONWAY 99}\quad\textbar\quad 全图上界 104\hfil \rightmark}%
+    \vskip5pt{\color{rulegray}\hrule height .5pt}}}
+  \def\@oddfoot{\hbox to\textwidth{\sffamily\small\color{quiet}%
+    计算机辅助证明补充稿\quad\textbar\quad 2026 年 12 月 29 日\hfil
+    \textbf{\color{sea}\thepage}\, / 10}}
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\raggedbottom
+\linespread{1.27}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.06}
+\newcommand{\opening}[2]{\markright{#2}\pdfbookmark[1]{#2}{page#1}}
+\newcommand{\sheet}[3]{\clearpage\opening{#1}{#2}%
+  {\sffamily\bfseries\LARGE\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{8pt}{\large\sffamily\bfseries\color{sea}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\textbf{\sffamily\color{sea}#1}}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\newcommand{\capline}[1]{\par{\small\color{quiet}#1\par}}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}%
+  \noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\begin{document}
+\opening{1}{问题与结论}
+{\sffamily\bfseries\fontsize{23}{30}\selectfont\color{ink}Conway 99 图至多有 104 个网格\par}
+{\sffamily\large\color{quiet}角点的两种作用与红线对的计数\par}
+\medskip
+
+假设存在强正则图 $\operatorname{srg}(99,14,1,2)$。它有 99 个点，每点有 14 个邻点。相邻两点恰有一个公共邻点，不相邻的不同两点恰有两个。下文给出它必须满足的计数限制，图的存在性仍未解决。
+
+称三角形为\key{线}，诱导的 $3\times3$ 车图为\key{网格}。两个不同格点恰在同行或同列时相邻。记 $g$ 为网格总数，$d_T$ 为含线 $T$ 的网格数，简称线的度。度六的线称为\key{红线}，共有 $R$ 条。
+
+\band{\key{定理}\quad 不论有多少条红线，均有 $g\le104$。更精确地，
+\[
+(2385+189R)(105-g)\ge54+756(R-P)+118C .
+\]
+其中 $P$ 为同格平行的红线对数，$C$ 为相交的红线对数，均按无序对计。第 6 页的三染色引理给出 $P\le R$。若 $g=104$ 且 $P=0$，则红线至多有四条，达到四条时两两不交。}
+
+\fig{example}
+\capline{左图中的两条深橙色线经过 $p$。右图是一个七点图，深橙色边的两个端点都是度二顶点。第 8 页用它演示一次权重求和。这个例子只说明局部不等式可以取等。}
+
+\sub{七条线怎样记录一个点上的网格}
+过 $p$ 的七条线把十四个邻点分成七对，每对内部相邻，各对之间没有边。在过 $p$ 的两条线上各选一个非 $p$ 端点。两端点除 $p$ 外的公共邻点叫作\key{角点}。它不邻接 $p$，否则 $p$ 的邻点中就有一点同时邻接两个端点。它与 $p$ 恰有两个公共邻点，故在十四个端点中只邻接选出的两个。每两条线给出四个角点，$21$ 组正好分完 $84$ 个非邻点。
+
+以这七条线为顶点，两线共网格时连边，得到点图 $D_p$。两线若共网格，其余四点必为上述四个角点，所以每条边唯一确定一个网格。记边数为 $e_p$，度六顶点数为 $r_p$。线 $T$ 在它所经过的三个点图中度数都是 $d_T$。于是 $\sum_p e_p=9g$，$\sum_p r_p=3R$。
+
+\sub{重复怎样受到限制}
+一次交叉会选中两对线。有时同一对线在两个不同的中心都被选中。记录这种重复涉及的两组角点，可以看出一组中的同一个点不能兼作尖点与另一条对角边的端点。第 4、5 页用这个限制改进计数。第 7 页把点图与网格的估计相加，消去权重。
+
+\capline{第 8 至 10 页给出有限检查、权重表和复算命令。\src{grid104.zh.md}{中文证明}及\src{grid104.md}{英文版}使用相同的公式编号。推导不要求图有对称性，也不依赖单点网格上界或外部的红线排除计算。}
+
+\sheet{2}{线的度与角点}{七点图中有两类局部情形可以排除}
+网格中任意两点的公共邻点已全部在格内，外点至多邻接一个格点。网格向外发出 $9\cdot10=90$ 条边，故每个外点恰好邻接一个格点。两个不相邻的格点就能决定网格。它们和两个公共邻点给出正方形，补全四条边所在的线，再取一组对边所补两点的唯一公共邻点就得到第九点。过同一条线的不同网格只共用这条线。若多出一个公共点，它和线上某个非邻点就已决定网格。
+
+\sub{线的度不能等于五}
+固定线 $T$。它的三个点各有十二个线外邻点，分成互不相交的三组。每组由六对相邻点组成，任意两组之间是完美匹配。事实上，第一组的点与第二组的基点不相邻，恰有两个公共邻点，一个是第一组的基点，另一个只能在第二组内。
+
+每个含 $T$ 的网格恰占用每组的一对，三对在组间匹配下闭合。若已有五个网格，余下三对之间的匹配只能组成两个三角形或一个六环。前者补成第六个网格。后者的六环依次经过三组，又按同一顺序经过三组，所以每条组内边连接环上相对的两点。加上三条组内边就得到 $K_{3,3}$，有两个点共享三个邻点，矛盾。因此
+\[
+d_T\in\{0,1,2,3,4,6\},\qquad u_T=12-2d_T.
+\]
+
+若两条不交线之间恰有两条连接边，这两边没有公共端点。每侧未接这两条边的点称为\key{尖点}。固定 $q\in T$，记以 $q$ 为尖点与 $T$ 配对的线数为 $a_T$。把另外两个基点对应两组之间的每条匹配边补成线，其第三点邻接 $q$ 当且仅当该边在横跨三组的三角形上。所以 $a_T$ 是每组中未被跨组三角形覆盖的点数，与 $q$ 无关。每个网格用掉两个跨组三角形，故 $a_T\le u_T$。红线的 $a_T$ 为零。
+
+\sub{两个不相邻的度四顶点限制其他五点}
+记过 $p$ 的七条线为 $T_i$，角点组为 $X_{ij}$。任一角点 $x$ 在含标号 $i$ 的六组中有几个邻点？若 $x$ 的标号含 $i$，数 $x$ 与 $T_i$ 的两个端点的公共邻点，合计 $1+2$ 个。扣掉已经相邻的那个端点，还剩两个角点。若标号不含 $i$，同理得到四个角点。
+
+设 $i,j$ 在 $D_p$ 中度四且不相邻。反设 $k$ 也不邻接二者。与 $j$ 相邻的四个标号 $l$ 都在 $i,j,k$ 以外。任取 $x\in X_{ik}$，它既不邻接 $T_j$ 上的点，也不邻接 $T_l$ 上的点。在网格 $T_j\cup T_l\cup X_{jl}$ 中，它的唯一邻点只能在 $X_{jl}$ 中。四个这样的邻点已用完含标号 $j$ 的名额，故 $X_{ik}$ 与 $X_{ij}$ 间没有边。对 $y\in X_{ij}$，四个含 $T_i$ 的网格中唯一的邻点都在 $T_i$ 上，因此含标号 $i$ 的两个角点邻点只能在 $X_{ij}$ 内。
+
+于是 $X_{ij}$ 诱导四环。用两条线的端点作为行列标号，把四个角点记为 $x_{00},x_{01},x_{10},x_{11}$。对角边不能和行边或列边共存。若 $x_{00}$ 同时邻接 $x_{01},x_{11}$，它与列标号 1 的端点就共有这两点和列标号 0 的端点三个邻点。故四环必由四条行列边组成，给出 $i,j$ 的网格，矛盾。故两个度四的非邻点没有共同的第三个非邻点。又度六顶点不在非边上，故\key{任一非边的公共邻点数至多为三}。
+
+\capline{以上是第 8 页枚举点图时所用的全部结构限制。详情见\src{README.zh.md}{线外的三个邻点组}和\src{double_hits.zh.md}{角点引理}。}
+
+\sheet{3}{交叉与重复}{同一个尖点能出现多少次}
+记 $m_p$ 为 $D_p$ 中不交边的无序对数。每对给出两个只在 $p$ 相交的网格，称为一次\key{交叉}。两个网格里不邻接 $p$ 的另外四点各组成一个正方形。每个正方形上的点在另一格中的唯一邻点也在正方形上，否则该点与 $p$ 会多出第三个公共邻点。由此得到两个正方形之间的完美匹配。
+
+四条边至多有两条映到对角线。为每次交叉固定一组仍映到对边的对边，将两条边及其像各自补成线。两侧尖点在过 $p$ 的不同线上，彼此不相邻。每次交叉给出两对恰由两条边相连的线，四条线各记一次\key{命中}。若一侧选中两行，它们的尖点都在 $p$ 所在的列上。
+
+同一对线的中心是两尖点的公共邻点。给定中心后，它与任一侧的非尖点就能确定该侧网格。两个中心若相邻，其边将属于两条线。在同一侧的固定网格里，候选中心却是过尖点的横线上的两个相邻点。故一对线至多选中两次，第二次两侧都得换网格。固定 $q\in T$，此尖点的命中数 $h(T,q)$ 在每个网格中至多 $a_T$ 次，在所有网格中至多 $\min(2,d_T)u_T$ 次。\key{红线不能被命中。}
+
+\sub{度二线用不完的次数}
+固定度二线 $T=\{q,a,b\}$。过 $q$ 与 $T$ 共网格的两线记为 $I,J$。若一对线 $T,U$ 选了两次，两中心 $s,t$ 从 $I,J$ 各选一个非 $q$ 点。另一侧尖点 $r\in U$ 是它们除 $q$ 外的公共邻点，只有四种位置。
+\fig{repetition}
+\capline{左图的两中心决定 $r$。右图从 $r$ 看两条配对线 $U,V$，它们的端点标记行和列。点 $a,b$ 位于角点方阵的一条对角线上，深橙色三角形为 $T$。}
+
+固定 $r$ 至多有两条这样的 $U$，因为每条都给出不同的 $a,r$ 公共邻点。设有 $b(T,q)$ 个位置各有两条。第一次出现至多 $a_T\le8$ 对，第二次至多 $4+b(T,q)$ 对。于是
+\[
+16-h(T,q)\ge 4-b(T,q)\ge0. \tag{1}
+\]
+
+
+称确有两条配对线的位置为一次\key{重复}。在这样一个位置，若两条配对线是 $U,V$，那么 $T,U$ 和 $T,V$ 都用过中心 $s,t$。两中心由 $q,r$ 唯一确定。故在 $D_r$ 中，含 $rs,rt$ 的两条线都是 $U,V$ 的公共邻点。点 $a,b$ 分别看见 $U,V$ 各一个非 $r$ 端点，因两边的连接都是匹配，行列标号都不同，形成方阵的一条对角线。若 $U,V$ 共网格，则 $a,b$ 在格内且不相邻，矛盾。每条对角边若存在，就唯一确定第三点 $q$ 和线 $T$。
+
+\band{每次重复按三元组 $(T,q,r)$ 计，其中 $T$ 的度数是二，$q$ 是它的尖点，$r$ 是另一侧的尖点。接下来要同时看这两个尖点。若只数 $U,V$ 的角点方阵，会得到每个方阵至多两次的上界。考虑 $q$ 自己所在的方阵后，这个上界有时能降到一次。}
+
+\sheet{4}{对角边与尖点}{一组角点中的两种作用互相冲突}
+把上页的对侧尖点 $r$ 改记为 $p$，固定一次重复 $(T,q,p)$，其中 $T=\{q,a,b\}$。以 $ps$ 表示含边 $ps$ 的线。在 $D_p$ 中记
+\[
+f=\{U,V\},\qquad v=\{ps,pt\}.
+\]
+那么 $f$ 是非边，$a,b$ 是角点组 $X_f$ 一条对角线上的两个相邻点。又 $q\in X_v$，因为它在 $p$ 的邻点中只邻接 $s,t$。$v$ 的两个成员都是 $U,V$ 的公共邻点。
+
+把这次重复记为 $f\to v$。每条对角边唯一确定 $T,q$，所以每个 $f$ 至多发出两支箭头。若 $T$ 在 $D_q$ 中的两个邻点 $I,J$ 相邻，称 $(T,q)$ \key{闭合}。这一条件等价于 $v$ 是边。事实上，$s,t$ 不相邻，公共邻点恰为 $q,p$。含 $I,J$ 的网格必含 $p$，反过来含 $ps,pt$ 的网格也必含 $q$。
+
+\band{\key{引理}\quad 若 $f\to v$ 且 $v$ 是非边，则这次重复的尖点 $q\in X_v$ 不能再作为任何从 $v$ 发出的重复的对角边端点。于是收到箭头的非边至多发出一支箭头。}
+
+\fig{conflict}
+\capline{左图是两组角点。实线三角形为 $T$，虚线是待排除的对角边 $qc$。右图给出假设这条边用于重复后，网格 $H$ 中必须出现的位置。$y$ 是 $a,b$ 中的一个。图中只标出推导用到的点。}
+
+\sub{如果同一个角点兼作两者}
+反设 $q$ 又是 $v\to w$ 使用的对角边 $qc$ 的一个端点。记含该边的线为 $T'=\{q,c,z\}$，其中 $z\in X_w$。$f,w$ 都是 $v$ 两端的公共邻点集的二元子集。由第 2 页，该集合至多有三个元素，所以存在一条线 $A\in f\cap w$。
+
+取 $A$ 上与 $z$ 相邻的非 $p$ 端点 $u$。它是第二次重复的一个中心。在对应交叉中，含 $T'$ 的网格 $H$ 含有 $u,q$，而 $p$ 在另一侧网格里。因此 $p$ 在 $H$ 外，唯一的格内邻点是 $u$。
+
+因 $A\in f$，$a,b$ 分别邻接 $A$ 上两个不同的非 $p$ 端点。设其中 $y$ 邻接 $u$。它还邻接 $q$，故有两个格内邻点，只能有 $y\in H$。于是 $H$ 含边 $qy$，也就含线 $T$。
+
+但 $T$ 只属于两个网格，即第一次重复在中心 $s,t$ 时用过的两个不同网格。$p$ 在这两格外，两格中与 $p$ 相邻的点分别是 $s,t$。而 $A\notin v$，故 $u$ 与 $s,t$ 都不同，矛盾。两条对角线覆盖 $X_v$ 的四点，排除含 $q$ 的一条，至多剩一条。\hfill{\color{sea}\rule{6pt}{6pt}}
+
+\sheet{5}{重复的权重}{闭合尖点为何多计一次}
+在 $D_p$ 中，用 $E_p$ 表示边集，$N(i)$ 表示顶点 $i$ 的邻点集。对非边 $f=ij$，箭头的去向只能是从 $N(i)\cap N(j)$ 选出的二元子集。记所有这样的子集组成的集合为 $\mathcal A_f$。令 $F_p$ 包含所有 $\mathcal A_f$ 非空的非边 $f$。若 $v\in\mathcal A_f$ 也是非边，则 $f\in\mathcal A_v$，故 $v\in F_p$。
+
+\sub{先选哪些非边可以收到箭头}
+取 $S\subseteq F_p$。对每个 $f\in F_p$，若 $\mathcal A_f$ 含有边，置 $c_f(S)=8$。否则，若 $\mathcal A_f$ 与 $S$ 相交，置 $c_f(S)=7$。其余情形置零。记 $B_p$ 为箭头总数，$B_p^{\triangle}$ 为其中指向边的箭头数。取实际收到箭头的非边为 $S$，用第 4 页引理，再放宽到所有 $S$，得到
+\[
+7B_p+B_p^{\triangle}\le\Lambda_p=
+\max_{S\subseteq F_p}\sum_{f\in F_p}\bigl(2-\mathbf1_{f\in S}\bigr)c_f(S). \tag{2}
+\]
+指向边的箭头恰好来自闭合尖点，权重为八。其余箭头权重为七。这个最大值允许不同来源各自选择最有利的去向。第 8 页给出数值例子。
+
+\sub{把命中次数按线的度数分开}
+设 $n_2(p)$ 为 $D_p$ 中度二顶点数，$t_p$ 为其中两个邻点相邻的顶点数。记 $L_d$ 为度数 $d$ 的线上未用的命中次数。度零线没有网格，红线不能被命中且 $u_T=0$，故 $L_0=L_6=0$。每次交叉命中四条线。因此
+\[
+\begin{aligned}
+L_d&=\sum_{T:\,d_T=d}\sum_{q\in T}
+  \bigl(\min(2,d)u_T-h(T,q)\bigr)\ge0,\\
+\Phi_p&=\sum_{T\ni p}\min(2,d_T)u_T-4m_p,\qquad
+\sum_p\Phi_p=L_1+L_2+L_3+L_4 .
+\end{aligned}\tag{3}
+\]
+单个 $\Phi_p$ 可以为负。对度二线上的所有尖点用七次式 (1)，再对闭合尖点多用一次。每个未用次数至多算八次。重复改在对侧尖点按箭头计，用式 (2) 得
+\[
+8L_2\ge\sum_p\bigl(28n_2(p)+4t_p-7B_p-B_p^{\triangle}\bigr)
+\ge\sum_p\bigl(28n_2(p)+4t_p-\Lambda_p\bigr). \tag{4}
+\]
+
+在网格 $G$ 中，记线 $T$ 的三个尖点合计命中 $h_G(T)$ 次。令 $z_1=13,z_2=5,z_3=z_4=z_6=0$，记 $K_G=\sum_{T\subset G}z_{d_T}(3u_T-h_G(T))$。对度一、二线，每格分给 $3u_T$ 次恰好用完这条线的总限额。因此
+\[
+\begin{aligned}
+\sum_p\bigl(13\Phi_p-28n_2(p)-4t_p+\Lambda_p\bigr)
+&\ge13L_1+5L_2+13L_3+13L_4\\
+&\ge13L_1+5L_2=\sum_G K_G.
+\end{aligned}\tag{5}
+\]
+
+\band{式 (4) 只用了 $13L_2$ 中的 $8L_2$。余下的 $5L_2$ 用在网格一侧，这就解释了 $z_2=5$。两项合计仍是 $13L_2$，没有重复使用同一份余量。}
+
+\sheet{6}{三染色引理}{一条红线至多在一格中与另一条红线平行}
+一格的三行和三列各称为一组平行线。以下证明一个稍强的结论。若一组里两条线的 $a_T$ 为零，第三条也为零。每条 $a_T=0$ 的线至多属于一组这样的平行线。
+
+\sub{从网格向外染色}
+给三行依次染上 $0,1,2$，外点取格内唯一邻点的颜色。每色有 $3+30=33$ 点，诱导 $3+30+15+30=78$ 条边。四项依次是行内边、行与外点间的边、三组外点各五对的边、三对组间各十条的匹配边。故每色向外发出 $33\cdot14-2\cdot78=306$ 条边，两色之间恰有 153 条边。
+
+记第 $i$ 行的 $a_T$ 为 $a_i$，颜色为 $i,i,j$ 的线数为 $b_{ij}$，三色各异的线数为 $L$。只交网格一点的线同色，故 $3a_i=\sum_{j\ne i}b_{ij}$。每条边只属于一条线，所以 $153=L+2(b_{ij}+b_{ji})$。三个和相等，合计为 $3\sum_i a_i$，故 $3a_i\le2\sum_i a_i$。两个 $a_i$ 为零时，第三个也为零。此时每条线同色或三色各异，换言之，\key{每条线的颜色之和模三为零}。
+
+\sub{若两组共用一条线}
+假设两组 $T,U,V$ 和 $T,U',V'$ 都满足条件，取 $T$ 为颜色零，得染色 $f,f'$。两个零色类都是 $T$ 及其 36 个外邻点去掉相应两行。两组去掉的六点集互不相交且其间无边，因对方网格中的唯一邻点已在 $T$ 上。令 $A$ 为邻接矩阵，$J$ 为全一矩阵，$b=\mathbf1_U-\mathbf1_V$，类似定义 $b'$。有
+\[
+Ab=\mathbf1_{\{f=1\}}-\mathbf1_{\{f=2\}},\quad
+A^2=12I-A+2J,\quad (Ab)^\top Ab'=0.
+\]
+两色都为零的有 27 点。恰有一个零时四种组合各 3 点。余下四格行列和为 30，两条对角线和由正交关系知相等，故每格 15 点。按 $0,1,2$ 排列行列，计数为
+\[
+\bigl(\#\{p:f(p)=i,\ f'(p)=j\}\bigr)_{i,j}
+=\begin{pmatrix}27&3&3\\3&15&15\\3&15&15\end{pmatrix}.
+\]
+于是 $f-f'$ 也是染色，颜色零占对角线的 $27+15+15=57$ 点，另两色各占 21 点。
+
+\sub{这三个大小互相矛盾}
+对差染色重新记三色各异的线数为 $L$，经过点 $p$ 的有 $l_p$ 条。对大小为 $x$ 的色类 $X$，令 $V_X=\sum_{p\in X}l_p^2$，$V=\sum_XV_X$。有 $\sum_{p\in X}l_p=L$。点 $p$ 在 $X$ 内时有 $14-2l_p$ 个同色邻点，在外时有 $l_p$ 个邻点在 $X$ 中。直接平方并与 $A^2$ 给出的值相等，得到
+\[
+196x-56L+3V_X+V=\|A\mathbf1_X\|^2=12x-(14x-2L)+2x^2.
+\]
+三式相加得 $V=29L-1890$。代回后对 $x=21,57$ 用 $L^2\le xV_X$，分别得
+\[
+(L-77)(L-126)\le0,\qquad L^2-551L+55062\le0.
+\]
+第一式要求 $L\le126$。在这个范围内，第二式左边的最小值为 1512，矛盾。
+
+\sheet{7}{按点与按网格求和}{把两种红线对放入同一个不等式}
+令 $P_G$ 为网格 $G$ 中平行的红线对数。若有 $a$ 条红行和 $b$ 条红列，则 $P_G=\binom a2+\binom b2$。由第 6 页，每条红线至多在一个网格里与其他红线平行。含两条红线的一组给出一对，含三条的一组给出三对，均不超过该组的红线数。因此
+\[
+ P=\sum_G P_G\le R,\qquad C=\sum_p\binom{r_p}{2}.
+\]
+
+\sub{不经过格点的红线}
+用 $j(G,p)$ 表示 $G$ 中不经过 $p$ 的红线数。含 $p$ 的网格各含 $p$ 的四个邻点，不含 $p$ 的网格各含一个，故 $\sum_{q\sim p}e_q=g+3e_p$。对一条红线 $T$ 的三个点求和，扣掉每个线内点的两次贡献，得 $3g+\sum_{p\in T}e_p$。线外 36 个邻点恰分在含 $T$ 的六格中。每点扣去 9，得到 $3g+\sum_{p\in T}e_p-36\cdot9$。再对所有红线求和，有
+\[
+\sum_G\sum_{p\in G}j(G,p)(e_p-9)=\sum_p r_p(g+e_p-108).
+\]
+
+\sub{按点和按格使用同一张表}
+对每个 $p\in G$，令经过 $p$ 的行、列的度为 $i,j$。在 $D_p$ 中与这条边不交的边有 $k=e_p+1-i-j$ 条，至多为余下五点间的十条边。取第 10 页的整数 $w(i,j,k)$。按点求和记为 $W_p$，按格求和记为 $W_G$。两边逐项计算相同的关联，所以 $\sum_pW_p=\sum_G W_G$。
+
+第 8、9 页分别给出两项有限检查。
+\[
+\begin{aligned}
+&265e_p+13\Phi_p-28n_2(p)-4t_p+\Lambda_p\\
+&\qquad-63r_p(e_p-7)+118\binom{r_p}{2}-W_p\le2529.
+\end{aligned}\tag{6}
+\]
+\[
+ W_G+63\sum_{p\in G}j(G,p)(e_p-9)\le K_G+756P_G . \tag{7}
+\]
+
+对式 (6) 求和，依次用式 (5)、式 (7) 和上面的红线计数式，得到
+\[
+\begin{aligned}
+99\cdot2529
+&\ge2385g-63\sum_p r_p(e_p-7)+118C+\sum_G(K_G-W_G)\\
+&\ge2385g+63\sum_p r_p(g-101)+118C-756P\\
+&=2385g+189R(g-105)+118C+756(R-P).
+\end{aligned}
+\]
+\band{由于 $2385\cdot105-99\cdot2529=54$，移项即得第 1 页定理。若 $g=104$ 且 $P=0$，则 $567R+118C\le2331$，故 $R\le4$。若 $R=4$，则 $118C\le63$，只能有 $C=0$。\hfill{\color{sea}\rule{6pt}{6pt}}}
+
+\sheet{8}{点图检查}{一次可以手算的取等情形}
+把第 1 页右图中的七条线编号为 $0,\ldots,6$。例如 $01$ 表示点图里连接 $0,1$ 的边。边集是
+\[
+01,\ 05,\ 16,\ 25,\ 26,\ 35,\ 36,\ 45,\ 46.
+\]
+度数为 $2,2,2,2,2,4,4$。有至少两个公共邻点的非边是 $23,24,34,56$。前三对的公共邻点只有 $5,6$，故只能指向 $56$。而 $56$ 的公共邻点为 $2,3,4$，只能指向前三对。没有箭头能指向边，每支的权重都是七。
+
+\fig{allocation}
+\capline{线段表示两对之间可以互相指向。深橙色节点属于 $S$，旁边的数为式 (2) 的得分。左图只选 $56$。右图再选 $23$，此时 $56$ 可以发出一支箭头，但 $23$ 的上限同时减一。}
+
+\sub{为何最多只能得到 42 分}
+若 $56\notin S$，前三对都无法得分，$56$ 至多得到 14 分。若 $56\in S$，前三对至多得到 $3\cdot14=42$ 分。要使 $56$ 自己得分，至少要再选一对进入 $S$，这又损失七分。取 $S=\{56\}$ 恰得 42 分。故 $\Lambda_p=42$。只按四组各有两条对角线来估计，会得到 56 分。
+
+点图边数 $e_p=9$，有 $n_2(p)=5$，$t_p=r_p=0$。从边对总数中减去共享端点的边对，就得到
+\[
+m_p=\binom{e_p}{2}-\sum_{T\ni p}\binom{d_T}{2}=19,\qquad
+\Phi_p=5\cdot16+2\cdot8-4\cdot19=20.
+\]
+由表可查 $w(2,2,6)=18$，$w(2,4,4)=0$，所以 $W_p=18$。代入式 (6) 左边，
+\[
+265\cdot9+13\cdot20-28\cdot5+42-18=2529.
+\]
+\sub{其余点图怎样检查}
+Python 按非降度序列，逐点选取标号更大的邻点，再用度数的重数恢复标号。式 (2) 中，能够指向边的来源每支按八分计算上界。其余来源可以指向的非边组成候选集，只在其中选 $S$ 即可，因为从 $S$ 删除其他非边不会降低得分。C++ 直接遍历 $2^{21}$ 个边集并逐边数不交边。它枚举补集 $F_p\setminus S$，若其中有一个来源得分为零，把它移入 $S$ 不会降低得分，故可跳过这样的补集。
+
+两者均排除度五，并要求每个非边的公共邻点数至多为三。保留 11,657 张度序固定的图，恢复标号后有 1,106,813 张，其中 11,361 张在式 (6) 取等。下表列出加上 $118\binom{r_p}{2}$ 之前的最大值。
+\begin{center}
+\begin{tabular*}{0.9\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+$r_p$ & 0 & 1 & 2 & 3 & 7\\
+\midrule
+最大值 & 2529 & 2529 & 2411 & 891 & $-6069$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sheet{9}{网格检查}{同时保留另两列的命中上限}
+记行度、列度分别为 $\alpha_i,\beta_j$，其中 $1\le i,j\le3$。在以格点 $(i,j)$ 为中心且涉及本网格的交叉中，令 $x_{ij}$ 次命中另两行，$y_{ij}$ 次命中另两列。于是 $x_{ij}+y_{ij}=k\le10$。指定网格、指定尖点的命中上限给出
+\[
+\sum_{h\ne i}x_{hj}\le12-2\alpha_i,\qquad
+\sum_{b\ne j}y_{ib}\le12-2\beta_j. \tag{8}
+\]
+左式的交叉都命中第 $i$ 行，尖点都在第 $j$ 列。记 $\ell_i=\sum_{h\ne i}z_{\alpha_h}$，$\rho_j=\sum_{b\ne j}z_{\beta_b}$，$J_{ij}$ 是另两行和另两列中的红线数。令
+\[
+Q_{ij}(k)=w(\alpha_i,\beta_j,k)+63J_{ij}(k+\alpha_i+\beta_j-10).
+\]
+用 $e_p=k+\alpha_i+\beta_j-1$，把式 (7) 的命中次数移到左边，得到等价的
+\[
+\sum_{i,j}\bigl(Q_{ij}(x_{ij}+y_{ij})+\ell_i x_{ij}+\rho_j y_{ij}\bigr)
+\le3\sum_{T\subset G}z_{d_T}u_T+756P_G. \tag{9}
+\]
+
+\sub{逐列求最大值}
+设行列度数多重集均为 $\{2,2,3\}$ 时 $\lambda=2$，其他情形 $\lambda=0$。每当 $\alpha_i=\beta_j=2$，就把式 (8) 给出的非负项 $\lambda(8-\sum_{b\ne j}y_{ib})$ 加到式 (9) 的左侧。若度二行、列数为 $m_R,m_C$，则增加常数 $8\lambda m_Rm_C$，同时将 $\rho_j$ 换成 $\rho'_{ij}=\rho_j-\lambda\mathbf1_{\alpha_i=2}(m_C-\mathbf1_{\beta_j=2})$。
+
+每次命中另两列时，两列各用掉一次名额。固定 $x=x_{ij}$，由式 (8) 右式可取
+\[
+Y_j(x)=\min\left(10-x,\min_{b\ne j}(12-2\beta_b)\right),\quad
+F_{ij}(x)=\ell_i x+\max_{0\le y\le Y_j(x)}\bigl(Q_{ij}(x+y)+\rho'_{ij}y\bigr).
+\]
+所有变量取整数。第 $j$ 列在满足式 (8) 左式的 $0\le x_i\le10$ 中取 $\sum_iF_{ij}(x_i)$ 的最大值。把三列上界与常数相加，再交换行列重算，取较小上界。两侧均为 $223$ 时，未调整的上界为 500，调整后为 472，低于右侧的 480。
+
+\fig{mixed}
+\capline{两侧均为 $446$。左图给出每个位置的交叉数上限，右图给出它在式 (9) 左侧的贡献上限。四个混合位置各至多贡献 $\max_{0\le k\le4}(63k+w(4,6,k))=242$，合计全格至多为 $-40$，右侧为零。}
+
+Python 检查 630 种无序组合并枚举三元组。C++ 检查 $5^6=15625$ 种有序赋值，固定前两个数，算出第三个数的上限再查前缀最大值。44 种组合、383 种有序赋值的局部上界取等。
+
+\sheet{10}{整数表与复算}{十五行整数足以复核两条不等式}
+每行首项为两条线的度数 $i,j$，顺序可交换。后面十一项按 $k=0,\ldots,10$ 排列。表格直接读取两份检查程序共用的\src{grid104.txt}{权重文件}。寻找权重用过优化程序，复算只需整数运算。
+
+\begin{center}
+\begingroup
+\renewcommand{\arraystretch}{1.04}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{11}{r}@{}}
+\toprule
+$i,j\ \backslash\ k$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+\input{weights.tex}
+\end{tabular*}
+\endgroup
+\end{center}
+
+\sub{运行任一套检查}
+在\href{\baseurl{tree}}{证明所在目录}运行下列命令。可单独执行第一行，或依次执行第二、三行。Python 3.10 或更新版本用到\src{double_hits.py}{同目录的七点图生成函数}。两条路线都只用标准库。
+\begin{verbatim}
+python3 -B grid104.py
+g++ -std=c++20 -O3 -Wall -Wextra -pedantic grid104.cpp -o check104
+./check104
+\end{verbatim}
+
+对\src{grid104.py}{Python 程序}和\src{grid104.cpp}{C++ 程序}分别加参数 \texttt{--slacks}，可以按不等式右边减左边所得的余量统计带标号构型数。比较以 \texttt{B}、\texttt{P}、\texttt{G} 加空格开头的行，依次是 $\Lambda_p$ 分布 41 行、点图余量 256 行、网格余量 446 行。两份输出逐字节相同。可复制的比对命令见\src{grid104.zh.md}{证明第 5 节}。
+
+\sub{证明范围和来源}
+程序只核对式 (6)、(7)。前面用到的\src{README.zh.md}{网格与交叉}、\src{double_hits.zh.md}{重复尖点}、\src{colour.zh.md}{三染色}、\src{incidence.zh.md}{红线计数}及求和恒等式均为书面推导。网格交叉的基础计数见 \href{https://github.com/1337isnot1337/conway-99/blob/483b97d5f3799a25b64244ab7a628b11eacfd485/research/grids-and-triangles/grid_intersections.md}{Cinna Davis} 和 \href{https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/proof/}{@orda-aska} 的工作。
+
+\href{https://doi.org/10.5281/zenodo.24834119}{Wu 和 Peng} 报告了全图上界 108 和红线排除结果。本文没有独立复跑该项排除计算。\src{output/pdf/conway-grid105-zh.pdf}{此前的补充稿}用三棱柱引理给出 105。本稿的 104 同样允许任意红线数。
+\end{document}

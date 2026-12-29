@@ -1,6 +1,6 @@
 # At most 104 grids in a putative Conway graph
 
-[中文](grid104.zh.md) · [15 rows of weights](grid104.txt) · [Python](grid104.py) · [C++20](grid104.cpp) · [Previous bound of 105](grid105.md) · [Index](README.md)
+[中文](grid104.zh.md) · [Chinese PDF](output/pdf/conway-grid104-zh.pdf) · [Source](paper/diagonals/) · [15 rows of weights](grid104.txt) · [Python](grid104.py) · [C++20](grid104.cpp) · [Previous bound of 105](grid105.md) · [Index](README.md)
 
 **Theorem.** In an $\operatorname{srg}(99,14,1,2)$ the total number $g$ of induced $3\times3$ rook graphs satisfies
 

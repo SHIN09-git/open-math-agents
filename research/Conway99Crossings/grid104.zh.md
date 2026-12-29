@@ -1,6 +1,6 @@
 # Conway 99 图至多有 104 个网格
 
-[English](grid104.md) · [15 行整数权重](grid104.txt) · [Python](grid104.py) · [C++20](grid104.cpp) · [此前的 105](grid105.zh.md) · [中文索引](README.zh.md)
+[10 页中文 PDF](output/pdf/conway-grid104-zh.pdf) · [页码与源文件](paper/diagonals/) · [English](grid104.md) · [15 行整数权重](grid104.txt) · [Python](grid104.py) · [C++20](grid104.cpp) · [此前的 105](grid105.zh.md) · [中文索引](README.zh.md)
 
 **定理。** 若强正则图 $\operatorname{srg}(99,14,1,2)$ 存在，其中诱导的 $3\times3$ 车图总数 $g$ 满足
 
