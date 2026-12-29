@@ -81,7 +81,11 @@ Add one vector per summand. Partial sums are nonnegative, so discard any with an
 5. [Endpoints](nine/balance.hpp), [single corners](nine/sums.hpp) and [blocks](nine/adjacency.hpp). Check a line as soon as its six groups are known. For sums, split the terms in two and match complementary partial sums. Encode the four free columns in base 256 in an unsigned 32-bit word. A difference has each coefficient bounded in absolute value by $16\cdot4=64$, or $24\cdot4=96$ for endpoints. Equality modulo $256^4$ therefore forces each difference to vanish, starting with the lowest digit. Hash lookups still compare the actual values.
 6. **Independent replay.** The enumerator outputs every block survivor as `B` before using [common neighbours](nine/common.hpp). It labels subsequent survivors `OPEN` after a preliminary test branching on at most twelve blocks. The [second C++ program](nine/finish.cpp) includes no enumerator headers. It reconstructs the matrices for each `B` table row by row from the margins, tests a base-48 integer linear projection of (3) by sorting and matching, and uses 81-bit sets for the sums in (4). It can try every nonsingleton block for branching. The projection need only be a necessary test. This replay includes tables with no `OPEN` label.
 
-## 4. Reproducing this subset
+## 4. Four candidates for graph 58
+
+In the [full census](nine/all75.txt), graph 58 produced 2,768,987 tables and 1,041 preliminary survivors. Running `finish --open` on these leaves [four tables](nine/four58.txt) of weight one after single-level branching. These are necessary conditions only. Replay with `./finish < four58.txt` or regenerate with `./nine --grams --blocks 58 > 58.log` followed by `./finish --open < 58.log`. Expect exit 1 in each case. The ledger records preliminary counts.
+
+## 5. Reproducing the other 74 graphs
 
 There are 64,715 first moments in 39,790 orbits and 782,104,433,840 weighted paths. All 377,785 unweighted block tables were refuted by the independent replay. Run from `density/nine` with Bash, C++20 and Python 3.10 or later. Allow several GB for raw logs.
 
