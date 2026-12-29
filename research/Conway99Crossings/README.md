@@ -3,12 +3,14 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge1320,\qquad g\le103.
+n\ge1323,\qquad g\le103.
 $$
 
-The first inequality implies at least **210,606 induced hexagons** and at most **946 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
+The first inequality implies at least **210,609 induced hexagons** and at most **945 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
 
 [中文说明](README.zh.md) · [Earlier proof of 1,305 in Chinese (PDF)](output/pdf/conway-odd-zh.pdf) · [Source and page guide](paper/odd/) · [Previous bound of 104 in Chinese (PDF)](output/pdf/conway-grid104-zh.pdf) · [Source](paper/diagonals/) · [Previous proof of 105 in Chinese (PDF)](output/pdf/conway-grid105-zh.pdf) · [Source](paper/total/) · [Vertex bound in Chinese (PDF)](output/pdf/conway-grid-bounds-zh.pdf) · [Source](paper/grids/) · [Four-line theorem in Chinese (PDF)](output/pdf/conway-four-lines-zh.pdf) · [Source](paper/four/) · [Proof of 1,284](four.md) · [Four-line theorem and checks](clique/README.md) · [64 local cases](four/bound_shapes.txt) · [Python numerical check](four.py) · [C++20 numerical check](incidence/audit.cpp) · [Integer tables](four/)
+
+**[Repeated tips and split pairs give 1,323.](repeats.md)** A repetition needs a diagonal edge and at least two common neighbors in the point graph. Splitting the cost by the type of the high line on each cycle avoids double counting. This gives $310(n-1320)\ge66$, then use $3\mid n$. Run [Python](capacity.py) or [C++20](incidence/capacity.cpp) with `--repeats` for the [419 scores](repeats/bound_shapes.txt). The [cycle check](repeats/cycles.py) is optional.
 
 **[Three fibers give 1,320.](fibers.md)** If exactly one pair of two inactive vertices in one fiber has both links, some fiber contains such a pair with just one link. Combining this with singletons of either degree class gives $196(n-1317)\ge60$. Use $3\mid n$. Run [Python](capacity.py) or [C++20](incidence/capacity.cpp) with `--fibers` to check [332 scores](fibers/bound_shapes.txt) and 454 point graphs.
 

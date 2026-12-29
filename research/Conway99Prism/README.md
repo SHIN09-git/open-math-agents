@@ -2,7 +2,7 @@
 
 **28 December 2026.** The 36 exterior neighbours of a triangle cannot induce $C_{18}\square K_2$. The new enumeration covers both remaining colourings, including completions with no symmetry. The 1,846 centre orbits yielded 145,850 records for exact checking. None survived three necessary common-neighbour tests. [Proof and reproduction](stars/README.md) · [中文证明](stars/README.zh.md) · [Per-centre counts](stars/results.csv)
 
-[An accompanying count](../Conway99Crossings/README.md) shows that a graph with these parameters would contain at least 1,320 unordered pairs of disjoint triangles joined by exactly two edges, without the prism hypothesis. The existence problem remains open.
+[An accompanying count](../Conway99Crossings/README.md) shows that a graph with these parameters would contain at least 1,323 unordered pairs of disjoint triangles joined by exactly two edges, without the prism hypothesis. The existence problem remains open.
 
 ## Earlier seven-column restriction and certificates for coloring B
 
