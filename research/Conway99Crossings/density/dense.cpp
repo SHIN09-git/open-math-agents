@@ -1,13 +1,13 @@
 // C++20 implementation of the dense point-graph exclusion.
 // Given the four-line theorem, this needs no input files.
-#include "blocks.hpp"
+#include "endpoints.hpp"
 #include <numeric>
 #include <string_view>
 #include <string>
 
 namespace grids {
 using Edges = std::vector<int>;
-using Moment = std::array<int,45>; // Upper triangle, with up to nine coordinates.
+using Moment = std::array<int,width*(width+1)/2>; // Upper triangle.
 
 std::string name(const Edges& edges) {
     std::string s;
@@ -19,7 +19,7 @@ std::string name(const Edges& edges) {
     return s;
 }
 
-std::vector<Edges> census() {
+std::vector<Edges> census(bool eleven) {
     int index[7][7]{};
     for (int k = 0; k < 21; ++k) {
         auto [a,b] = pairs[k];
@@ -38,7 +38,7 @@ std::vector<Edges> census() {
     std::vector<bool> seen(1u << 21);
     int labelled = 0;
     for (unsigned f = 0; f < (1u << 21); ++f) {
-        if (std::popcount(f) > 9) continue;
+        if (eleven ? std::popcount(f) != 10 : std::popcount(f) > 9) continue;
         if (std::any_of(quads.begin(), quads.end(), [f](unsigned q) {return !(q & f);}))
             continue;
         std::array<int,7> deg{};
@@ -48,6 +48,7 @@ std::vector<Edges> census() {
             for (int i : pairs[k]) ++deg[i];
         }
         if (std::count(deg.begin(),deg.end(),1)) continue;
+        if (eleven && std::count(deg.begin(),deg.end(),0)) continue;
         ++labelled;
         if (seen[f]) continue;
         // Mark every relabelling. Select a representative with sorted degrees
@@ -72,12 +73,13 @@ std::vector<Edges> census() {
         out.push_back(best);
     }
     std::cout << "Labelled graphs: " << labelled << '\n';
-    if (labelled != 74385) throw std::logic_error("labelled graph count");
+    if (labelled != (eleven ? 128100 : 74385)) throw std::logic_error("labelled graph count");
     return out;
 }
 
 struct Counts {
     int first = 0, gram = 0, tables = 0, blocks = 0;
+    int endpoint = 0, recheck = 0;
 };
 
 struct Pattern {
@@ -90,7 +92,7 @@ class Search {
     int size;
     std::array<int,21> pos;
     std::array<std::map<Row,std::vector<Pattern>>,21> patterns;
-    std::array<Row,9> gram{};
+    std::array<Row,width> gram{};
     std::array<int,21> order;
     std::array<const std::vector<Pattern>*,21> choices{};
     std::array<Moment,22> low{}, high{};
@@ -184,6 +186,14 @@ class Search {
             Neighbours n;
             if (!n.feasible(current,pos)) return;
             ++count.blocks;
+            if (size == 10) {
+                if (dump) record("B ");
+                auto result = n.endpoint_test(current);
+                if (result == Neighbours::Result::endpoint) ++count.endpoint;
+                else if (result == Neighbours::Result::recheck) ++count.recheck;
+                else throw std::logic_error("check the endpoint test");
+                return;
+            }
             record("Final table: ");
             std::cout << "Final rows, columns " << name(f) << '\n';
             for (int e = 0; e < 21; ++e) {
@@ -285,17 +295,32 @@ public:
 
 int main(int argc, char** argv) {
     using namespace grids;
-    if (argc > 2 || (argc == 2 && std::string_view(argv[1]) != "--tables"))
-        throw std::invalid_argument("usage: ./dense [--tables]");
+    bool eleven = false, dump = false;
+    for (int i = 1; i < argc; ++i) {
+        std::string_view arg(argv[i]);
+        if (arg == "--eleven" && !eleven) eleven = true;
+        else if (arg == "--tables" && !dump) dump = true;
+        else throw std::invalid_argument("usage: ./dense [--eleven] [--tables]");
+    }
     Counts total;
     std::map<int,int> sizes;
-    for (const auto& f : census()) {
+    for (const auto& f : census(eleven)) {
         ++sizes[21 - int(f.size())];
-        Search(f,total,argc == 2).run();
+        Search(f,total,dump).run();
     }
     for (auto [k,n] : sizes) std::cout << k << " grids: " << n << " graphs\n";
     std::cout << "First moments / Gram matrices / tables / block test: " << total.first
               << ' ' << total.gram << ' ' << total.tables << ' ' << total.blocks << '\n';
+    if (eleven) {
+        std::cout << "Endpoint test / eigenvector recheck: " << total.endpoint
+                  << ' ' << total.recheck << '\n';
+        if (sizes != std::map<int,int>{{11,49}} || total.first != 436 ||
+            total.gram != 94 || total.tables != 140388 || total.blocks != 38 ||
+            total.endpoint != 36 || total.recheck != 2)
+            throw std::logic_error("check the eleven-grid census");
+        std::cout << "Every point on eleven grids has a line on six grids.\n";
+        return 0;
+    }
     if (sizes != std::map<int,int>{{12,30},{13,10},{14,3},{15,1}} ||
         total.first != 83 || total.gram != 43 || total.tables != 30670 || total.blocks != 1)
         throw std::logic_error("check the census");

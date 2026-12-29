@@ -13,16 +13,18 @@ FOURS = tuple(tuple(PAIRS.index(e) for e in combinations(q, 2))
 PROFILES = {(2, 2, 2, 2), (1, 1, 2, 2), (1, 1, 1, 1), (0, 1, 1, 2)}
 
 
-def representatives():
-    """F is the complement of the graph of grids. Return one copy of each F."""
+def representatives(*, eleven=False):
+    """One copy of each F. For eleven grids, require no isolated label in F."""
     seen = set()
-    for size in range(10):
+    for size in ((10,) if eleven else range(10)):
         for edges in combinations(GROUPS, size):
             deg = [0] * 7
             for j in edges:
                 a, b = PAIRS[j]
                 deg[a] += 1
                 deg[b] += 1
+            if eleven and 0 in deg:
+                continue
             if 1 in deg or deg != sorted(deg) or edges in seen:
                 continue
             if any(all(t not in edges for t in quad) for quad in FOURS):

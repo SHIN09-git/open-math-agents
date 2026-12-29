@@ -13,7 +13,8 @@
 #include <vector>
 
 namespace grids {
-using Row = std::array<int, 9>;
+inline constexpr int width = 10;  // At most ten non-grid pairs in these two tests.
+using Row = std::array<int, width>;
 using Block = std::array<Row, 4>;
 using Table = std::array<Block, 21>;
 using Pair = std::array<int, 2>;
@@ -36,12 +37,12 @@ inline int overlap(int i, int j) {
 }
 
 inline Row operator+(Row a, const Row& b) {
-    for (int j = 0; j < 9; ++j) a[j] += b[j];
+    for (int j = 0; j < width; ++j) a[j] += b[j];
     return a;
 }
 
 inline Row operator-(Row a, const Row& b) {
-    for (int j = 0; j < 9; ++j) a[j] -= b[j];
+    for (int j = 0; j < width; ++j) a[j] -= b[j];
     return a;
 }
 
@@ -170,6 +171,10 @@ public:
                 }
             }
         }
+        return recheck(t);
+    }
+
+    bool recheck(const Table& t) {
         while (!queue.empty()) {
             int e = *queue.begin();
             queue.erase(queue.begin());
@@ -181,6 +186,10 @@ public:
         }
         return true;
     }
+
+    // Defined in endpoints.hpp for the separate eleven-grid test.
+    enum class Result { endpoint, split, block, recheck, survives };
+    Result endpoint_test(const Table& t);
 
     bool has_missing_pair() const {
         for (int e = 0; e < 21; ++e) {

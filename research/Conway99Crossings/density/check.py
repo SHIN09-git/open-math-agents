@@ -148,6 +148,11 @@ def propagate(table, basis):
         for h in range(e + 1, 21):
             domains[e, h] = contributions(values[e], values[h], margins(e, h, table[e]),
                                            margins(h, e, table[h]))
+    return filter_products(values, domains)
+
+
+def filter_products(values, domains):
+    """Iterate the row equations until a contradiction or a fixed point."""
     todo = set(GROUPS)
     while todo:
         e = todo.pop()
@@ -173,16 +178,19 @@ def propagate(table, basis):
     return values, domains
 
 
+def candidates(table, e, h):
+    if e == h:
+        return [(a, a) for a in internal(margins(e, e, table[e]))]
+    return matrices(margins(e, h, table[e]), margins(h, e, table[h]))
+
+
 def missing_pair(table, values, domains):
     """Two distinct corners share at most one of the fourteen endpoints."""
     for e in GROUPS:
         possible = set()
         sizes = []
         for h in GROUPS:
-            if e == h:
-                blocks = [(a, a) for a in internal(margins(e, e, table[e]))]
-            else:
-                blocks = matrices(margins(e, h, table[e]), margins(h, e, table[h]))
+            blocks = candidates(table, e, h)
             kept = 0
             for a, b in blocks:
                 ab = products(values[h], a), products(values[e], b)
