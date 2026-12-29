@@ -6,7 +6,7 @@ In an $\operatorname{srg}(99,14,1,2)$ call a triangle a line. Two lines are **pa
 
 **Theorem.** Of the twelve partners of a transverse line, at most two are transverse. If there are two they are joined by one or three edges. Moreover, two disjoint transverse lines with no edges between them have exactly three common partners, all non-transverse.
 
-The proof uses the strongly regular parameters. It needs no corner enumeration. We also derive a necessary cycle structure for a partition into 33 transverse lines.
+The proof uses the strongly regular parameters. It needs no corner enumeration. Section 4 bounds the number of transverse partners of an arbitrary line by four. We also derive a necessary cycle structure for a partition into 33 transverse lines.
 
 ## 1. The 36 neighbours of a line
 
@@ -75,7 +75,30 @@ But $T$ already accounts for three of the eighteen common neighbours, leaving at
 
 So $F,G$ are joined by one or three edges. Their only common partner is $T$ by Section 1. The sets $\mathcal S_F,\mathcal S_G$ are disjoint. At most two disjoint sets of size at least eight fit among the twenty lines. Applying the prohibition on anticomplete partners at each of the three common partners in Section 2 shows that none of those three is transverse. This proves the theorem.
 
-## 4. A possible partition into 33 transverse lines
+## 4. At most four transverse partners for an arbitrary line
+
+**Lemma.** Any line $U$, transverse or otherwise, has at most four transverse partners.
+
+First take anticomplete transverse lines $X,Y$. Of the twenty lines in $W(X)$, **exactly one other than $Y$ is anticomplete to $Y$**. Indeed the three common partners lie in $N(X)$, and the remaining nine partners of $Y$ each have one vertex in $N(X)$. Thus $W(X)$ contains no partner of $Y$. By (1), $Y$ has $36-18=18$ neighbours in $W(X)$. Each of the nineteen other lines contains at most one, leaving exactly one empty.
+
+For a general $U$, put $a=12-q(U)$. There are $20+a$ lines in $W(U)$, which may intersect. To see this, let $b_z$ be the number of edges among the six neighbours of $z\in W(U)$ in $N(U)$. Of the seven mate pairs at $z$, exactly $b_z$ are in $N(U)$, $6-2b_z$ have one endpoint there, and the other $1+b_z$ are in $W(U)$. Of the 36 edges between branches, $3q(U)$ belong to partners. Each remaining edge has its unique common neighbour in $W(U)$, since any triangle in $N(U)$ containing a between-branch edge must be a partner. Mate edges have their common neighbour on $U$. This gives
+
+$$
+\sum_{z\in W(U)} b_z=3a,\qquad
+\#\{\text{lines contained in }W(U)\}=(60+3a)/3=20+a .
+$$
+
+Suppose $U$ has five transverse partners $F_i$, so $a\le7$. As in (3), each $F_i$ has at least eight partners in $W(U)$, since that step needs only $F_i$ to be transverse. If two such families overlap, $F_i,F_j$ have another common partner besides $U$, so they are anticomplete and their families intersect in at most two lines.
+
+On the five indices put an edge precisely when $F_i,F_j$ are anticomplete. If this graph has $b$ edges, bounding the union below by subtracting all pairwise intersections gives
+
+$$
+27\ge20+a\ge5\cdot8-2b,\qquad b\ge7 .
+$$
+
+Yet each edge is in at most one triangle by the first paragraph of this section. If there is a triangle, each of the other two vertices has at most one neighbour on it, giving at most $3+2+1=6$ edges. Otherwise take a vertex of maximum degree $\Delta$. Its neighbours are independent, so all edges meet their complement and there are at most $(5-\Delta)\Delta\le6$ edges. This proves the lemma.
+
+## 5. A possible partition into 33 transverse lines
 
 Suppose 33 disjoint transverse lines partition the graph. Draw an edge in a graph $H$ on the lines for each partnership. The theorem gives $\Delta(H)\le2$. Of the $99\cdot14/2=693$ edges, exactly 594 are between lines of the partition. Thus
 
@@ -99,4 +122,4 @@ $$
 
 neighbours in $C$, forcing $3\mid m$. This necessary condition leaves open the possibility of such a partition.
 
-Run `python -B partners.py` to check the arithmetic of (1)–(3) and Section 4. The graph-theoretic arguments above are by hand.
+Run `python -B partners.py` to check the arithmetic of (1)–(3) and Sections 4–5. The graph-theoretic arguments above are by hand.

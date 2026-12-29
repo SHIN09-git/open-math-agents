@@ -41,6 +41,24 @@ def check():
     if 2 * minimum <= limit or count // minimum != 2:
         raise ValueError((minimum, limit, count))
 
+    # On five vertices check that each edge belongs to at most one
+    # triangle only up to six edges.  Complements of the actual edge
+    # relations of five putative transverse partners have this property.
+    pairs = [(i, j) for i in range(5) for j in range(i)]
+    largest = 0
+    for mask in range(1 << len(pairs)):
+        graph = [set() for _ in range(5)]
+        arcs = [(i, j) for k, (i, j) in enumerate(pairs) if mask >> k & 1]
+        for i, j in arcs:
+            graph[i].add(j)
+            graph[j].add(i)
+        if all(len(graph[i] & graph[j]) <= 1 for i, j in arcs):
+            largest = max(largest, len(arcs))
+    have = count + branch - 5
+    need = 5 * minimum - 2 * largest
+    if count - 1 - (inside - common[0]) != 1 or largest != 6 or have >= need:
+        raise ValueError((largest, have, need))
+
     h = n // line
     external = n * valency // 2 - h * line * (line - 1) // 2
     forced = external - h * (h - 1) // 2
@@ -51,6 +69,7 @@ def check():
     print("anticomplete transverse pair: common partners", possible[0])
     print("outer lines", count, "minimum per transverse partner", minimum)
     print("anticomplete partners: required", 2 * minimum, "available", limit)
+    print("five partners: required", need, "available", have)
     print("partition: cross edges", external, "partnerships", forced // 2)
 
 
