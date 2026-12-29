@@ -1,0 +1,278 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,unicode-math,array,booktabs,graphicx,xcolor}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=17pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{192E42}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{rust}{HTML}{A43D18}
+\definecolor{quiet}{HTML}{4B5F72}
+\definecolor{rulegray}{HTML}{BBCBCF}
+\definecolor{mist}{HTML}{EAF5F2}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Conway 99 图至多有 99 个网格},
+  pdfsubject={两个邻接块排除四张候选表},
+  pdfauthor={计算机辅助证明补充稿},pdfdisplaydoctitle=true}
+\newcommand{\baseurl}[1]{https://github.com/SHIN09-git/open-math-agents/#1/40b7ed0a84d8bd49c51c337f42f09601723ea4d4/research/Conway99Crossings}
+\newcommand{\src}[2]{\href{\baseurl{blob}/#1}{#2}}
+\makeatletter
+\let\tabinput\@@input
+\def\ps@note{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\color{quiet}%
+    \textbf{\color{sea}CONWAY 99}\quad\textbar\quad 网格数的上界\hfil \rightmark}%
+    \vskip5pt{\color{rulegray}\hrule height .5pt}}}
+  \def\@oddfoot{\hbox to\textwidth{\sffamily\small\color{quiet}%
+    计算机辅助证明补充稿\quad\textbar\quad 2026 年 12 月 30 日\hfil
+    \textbf{\color{sea}\thepage}\, / 8}}
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\raggedbottom
+\linespread{1.32}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.06}
+\newcommand{\opening}[2]{\markright{#2}\pdfbookmark[1]{#2}{page#1}}
+\newcommand{\sheet}[3]{\clearpage\opening{#1}{#2}%
+  {\sffamily\bfseries\LARGE\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{8pt}{\large\sffamily\bfseries\color{sea}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\textbf{\sffamily\color{sea}#1}}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\newcommand{\capline}[1]{\par{\small\color{quiet}#1\par}}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}%
+  \noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+
+\input{counts.tex}
+\newcommand{\enc}[1]{\texttt{#1}}
+\begin{document}
+\opening{1}{问题与结论}
+{\sffamily\bfseries\fontsize{23}{30}\selectfont\color{ink}Conway 99 图至多有 99 个网格\par}
+{\sffamily\large\color{quiet}用两个邻接块排除最后四张候选表\par}
+\medskip
+
+设一张图有 99 个点，每点有 14 个邻点。相邻两点恰有一个公共邻点，不同且不相邻的两点恰有两个。若这样的图存在，它能包含多少个下图左侧的九点构型？
+
+称三角形为\key{线}。称诱导的 $3\times3$ 车图为\key{网格}，其中两点相邻当且仅当它们在同一行或同一列。记网格总数为 $g$，过点 $p$ 的网格数为 $e_p$，包含线 $T$ 的网格数为 $d_T$。若 $d_T=6$，称 $T$ 为\key{红线}。
+\fig{graphs}
+\capline{左图的每一行、每一列都是一条线。角点 $ij$ 同时邻接端点 $a_i$ 与 $b_j$。右图是留下四张表的第 58 号补图。它的每个点代表过 $p$ 的一条线，两点连边表示这两条线不在同一网格中。}
+
+\band{\key{定理}\quad 若过 $p$ 没有红线，则 $e_p\le 9$。图中其他地方可以有红线。无论图中有没有红线，网格总数都满足 $g\le 99$。}
+
+\sub{为什么只须排除十个网格}
+已知\src{density/README.zh.md}{每一点至多属于十一个网格}，且\src{density/eleven.zh.md}{恰有十一个时必有红线过该点}。因此只需排除过 $p$ 无红线、$e_p=10$ 的情形。第 2 至 6 页给出排除过程。
+
+如果图中有红线，\src{red_cube.zh.md}{立方体计数}已给出 $g\le86$。如果没有红线，对所有点应用定理的第一句，每个网格计九次，故 $9g=\sum_p e_p\le 99\cdot9$。取等要求图中没有红线，且每一点都恰好属于九个网格。这仍是图存在的必要条件。
+
+\sheet{2}{局部方程}{把 84 个角点写成一张整数表}
+点 $p$ 的邻点两两配成七条互不相交的边，因为它与每个邻点恰有一个公共邻点。将过 $p$ 的七条线记为 $T_0,\ldots,T_6$。每条线上另两点称为端点。
+
+对无序对 $e=ij$，从 $T_i,T_j$ 各取一个端点。两者除 $p$ 外还有一个公共邻点，称为角点。它与 $p$ 不相邻，且只邻接这两个端点。每个 $e$ 的四种选择得到一组 $X_e$，共 $21\cdot4=84$ 点，正好是 $p$ 的全部非邻点。
+
+\sub{哪两条线不能组成网格}
+若 $T_i,T_j$ 同属一个网格，这个网格只能是 $T_i\cup T_j\cup X_e$。以七条线为顶点，共网格时连边，得到图 $D_p$。它有 $e_p=10$ 条边，$T_i$ 的度为 $d_{T_i}$。故补图 $F$ 有十一条边。过 $p$ 没有红线意味着 $F$ 没有孤立点。
+
+令 $A$ 为原图的邻接矩阵，$J$ 为全一矩阵，$h_e$ 为上述九点集的示性向量。令 $P=3I-A+J/9$，$v_e=Ph_e$。由 $A^2+A=12I+2J$ 可得 $P^2=7P$ 和 $AP=-4P$。每个 $v_e$ 在 $p$ 及十四个端点处为零。若 $e\notin F$，则九点集为网格，外点恰见其中一点，故 $v_e=0$。
+
+\sub{只记录十一列}
+把 $v_f$ 在角点处的值排成表 $R$，省去 $F$ 外的零列。令 $m_{xf}=|N(x)\cap X_f|$。对于 $x\in X_e$，有
+\[
+ R_x(f)=\begin{cases}
+ 2-m_{xf}& f=e,\\
+ 1-|e\cap f|-m_{xf}& f\ne e,
+ \end{cases}
+ \qquad\sum_{f\ni i} R_x(f)=0. \tag{1}
+\]
+末式来自 $\sum_{j\ne i}h_{ij}=(A+4I)\mathbf1_{T_i}$。若 $e\in F$，\src{density/README.zh.md}{组内边的限制}给出本列在 $X_e$ 中的四个数，排序后只能是 $2222,1122,1111,0112$。此列非零，故式 (1) 排除了 $F$ 的度一顶点。
+
+记 $R_e$ 为组 $X_e$ 的四行。临时补回零列，由 $P^2=7P$ 得到
+\[
+ \Gamma_{ef}=\sum_{x\in X_e} R_x(f)=h_e^\top v_f=\frac{v_e^\top v_f}{7},
+ \qquad \sum_e R_e^\top R_e=7\Gamma. \tag{2}
+\]
+称 $\Gamma$ 为一阶矩。先枚举对称矩阵 $\Gamma$，再选每组的四行，使行和及外积和都满足式 (2)。组内按字典序排序，允许重复。相同行仍代表不同的角点。
+
+\sheet{3}{邻接方程}{怎样证明一张表无法补成图}
+对固定的表，令 $B_{eh}$ 为从 $X_e$ 到 $X_h$ 的 $4\times4$ 邻接矩阵。由式 (1) 读出行和，反向读出列和。列出满足这些和的零一矩阵，要求 $B_{he}=B_{eh}^\top$，且 $B_{ee}$ 对称、对角为零。一个无序组对只存一份选项。
+
+\sub{两类必要条件}
+由 $Av_f=-4v_f$，角点处的邻点行和满足
+\[
+ \sum_h B_{eh}R_h=-4R_e. \tag{3}
+\]
+固定 $x\in X_e$。每块的每个选项给出一个向量，即 $x$ 在这组邻点的行和。每块选一项，总和必须为 $-4R_x$。若某个选项不出现在任何这样的和中，就可删去它。
+
+再取 $y\in X_h$ 且 $y\ne x$。令 $s(x,y)$ 为两点共享的端点数。数角点中的公共邻点，并在两点相邻时多加一，得到
+\[
+ \sum_f (B_{ef}B_{hf}^\top)_{xy}+(B_{eh})_{xy}=2-s(x,y). \tag{4}
+\]
+固定 $x$，让 $y$ 遍历组 $X_h$。对每个 $f$，让 $B_{ef}$ 的第 $x$ 行分别与 $B_{hf}$ 的四行做内积。当 $f=e$ 时，先将第 $x$ 行的第 $x$ 位由零改为一，正好计入直接边。若 $e=h$，使用同一矩阵并略去 $y=x$。目标向量有三类。
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+标号关系 & 共享端点 & 目标，允许任意排列\\
+\midrule
+$e\cap h=\varnothing$ & 全部不共享 & $(2,2,2,2)$\\
+$|e\cap h|=1$ & 两点各与 $x$ 共享一个 & $(1,1,2,2)$\\
+$e=h$ & 同行、同列各一点 & $(1,1,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{从必要条件得到排除}
+计算式 (4) 时，若部分和有坐标超过二，即可停止这条路径，因为后面的项非负。从目标倒推，只保留能参与某种合法和的选项。不同求和项中同一块可以暂取不同矩阵，这只会放宽条件。
+
+交替使用式 (3)、(4)，直到某块没有选项，或没有新删减。前者已得矛盾，后者只说明暂时无法判断。真实图在每个等式中都提供一组合法的加数，故它选用的矩阵不会被删除。
+
+\sheet{4}{第一对候选表}{先限制两组之间的边，再检查四边形}
+第 58 号补图的十一条边依次为
+\[
+ 02\quad04\quad13\quad15\quad25\quad26\quad34\quad36\quad45\quad46\quad56.
+\]
+这也是第 7 页的列顺序。最后四张表有相同的 $\Gamma$。第 1 页右图的镜面对称给出置换 $\sigma=(0\ 1)(2\ 3)(4\ 5)$。将组名与列名同时换标号，各组四行重新排序，表 1、2 互换，表 3、4 互换。这里仅改变局部标号，无需假设原图有对称性。
+
+\sub{表 1 的第一块}
+令 $U=B_{02,16}$。两组标号不相交。因 $16\notin F$，表中省去的第 $16$ 列全为零，故 $U$ 的每个行和都是 $1-0=1$。反向看第 7 页的组 $16$。它的四个串首位是 $3,4,4,5$，减去四得 $-1,0,0,1$。由式 (1)，$U$ 的列和为 $(2,1,1,0)$。
+
+四行各有一个 1，列号是 $0,0,1,2$ 的排列，共 $4!/2!=12$ 种。第 3 页的删减排除 \enc{1214}、\enc{1412}，留下
+\begin{center}
+\ttfamily 1124\quad1142\quad1241\quad1421\quad2114\quad2141\quad2411\quad4112\quad4121\quad4211.
+\end{center}
+\capline{每个十六进制数字记录一行。第 $i$ 个数字为 $\sum_{j=0}^3 2^j B_{ij}$，行列从零编号。例如 \enc{1241} 的四个 1 依次在第 $0,1,2,0$ 列。图上方的 \enc{02-16} 表示 $B_{02,16}$。}
+
+逐一强制 $U$ 等于这十个矩阵，分别重做删减。八次出现空集，余下两种见下图左侧。每次试完都恢复其余各块，只从 $U$ 删去已产生矛盾的八种选择。
+\fig{pairone}
+\capline{左侧两种选择都暂时保留。右侧是用这一限制重新删减后，第二块 $B_{16,16}$ 的全部选项。}
+
+\sub{表 1 的第二块}
+由于 $16\notin F$，$X_{16}$ 在一个网格中，内部必须是四边形。删去完全图的一组完美匹配，恰得三种带标号的四边形。逐一强制右侧的三种矩阵，每次都产生空集。因此表 1 不可能实现。置换 $\sigma$ 同时排除了表 2。
+
+\sheet{5}{第二对候选表}{只剩一种匹配，仍然无法补全}
+按第 7 页替换 $02,13,15,45$ 四组，从表 1 得到表 3。重新求各块的行和与列和。
+
+\sub{表 3 的两次检查}
+这次取 $U=B_{36,45}$。行和是 $(1,1,0,1)$，列和是 $(0,1,1,1)$。去掉空行、空列后，这是三行到三列的一一匹配。六个排列依次编码为
+\begin{center}
+\ttfamily 2408\quad2804\quad4208\quad4802\quad8204\quad8402.
+\end{center}
+分别强制六种匹配并使用第 3 页的两个条件，只有 \enc{2804} 未产生矛盾。它要求第 0、1、3 行的 1 分别出现在第 1、3、2 列。恢复其余各块后固定这一匹配，再次删减，第二块 $V=B_{26,45}$ 只余四种选择。
+\fig{pairthree}
+\capline{左侧匹配给出了表 3 必须包含的三条边。右侧每个矩阵与它同时使用时，都会使某个块的选项变空。故表 3 不可实现，换标号也排除了表 4。}
+
+\sub{四张表的试探次数}
+\begin{center}
+\begin{tabular}{@{}ccccccr@{}}
+\toprule
+表 & 第一块 & 试探数 & 保留的矩阵 & 第二块 & 试探数 & 剩余\\
+\midrule
+1 & \enc{02-16} & 10 & \enc{1241 1421} & \enc{16-16} & 3 & 0\\
+2 & \enc{06-13} & 10 & \enc{3480 3840} & \enc{06-06} & 3 & 0\\
+3 & \enc{36-45} & 6 & \enc{2804} & \enc{26-45} & 4 & 0\\
+4 & \enc{26-45} & 6 & \enc{8012} & \enc{36-45} & 4 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\band{\key{关键一步}\quad 只从当前块删去已导出矛盾的选项，恢复其余各块。真实图的选择在第一块必能通过并且全部保留，因此第二块也必有一种选择。}
+
+\src{density/nine/four.py}{Python 程序}直接检查四张表，共 $2(10+3)+2(6+4)=46$ 次。先核对换标号，再只检查表 1 和表 3，便是 $13+10=23$ 次。
+
+\sheet{6}{枚举范围}{为什么只剩这四张表}
+\src{clique/README.zh.md}{四线定理}排除了 $D_p$ 的四点团，即 $F$ 的四点独立集。结合第 2 页的条件，七点十一边、最小度至少二的补图中，满足要求的有 203,385 个带标号的图。按同构取代表，得到 75 个。每个代表都要检查。
+
+\sub{从一阶矩到邻接块}
+对固定的 $F$，把能相互换标号的 $\Gamma$ 归在一起，称为一个轨道，保留一个代表。给定 $\Gamma$ 后，按组选择四行，减去它们的外积和。若在同一步所需的余量相同，后续问题相同。把这些状态合并，每条走到底的路径对应一张表。
+
+过 $p$ 的一条线 $T_i$ 对应六组 $X_{ij}$。每组按它的两个端点分成两对。由 $Av_f=-4v_f$，每个端点看见的十二个角点的行和为零。程序先检查能否这样分组，再检查每个角点能否单独满足式 (3)，接着要求整块矩阵满足行列和并做删减。
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+保留的对象 & 按轨道大小加权 & 实际代表或记录数\\
+\midrule
+一阶矩 $\Gamma$ & \numfirst & \numreps\\
+有路径的一阶矩 & \numlive & \\
+外积与标量界检查后的路径 & \numpaths & \\
+通过端点与单个角点检查的表 & \numsingle & \\
+通过整块检查的表 \enc{B} & \numblocks & \numrows\\
+初步公共邻点检查余下的表 \enc{OPEN} & \numopened & \numrare\\
+逐块分开试探后留下的表 & 4 & 4\\
+保留已证排除后留下的表 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{权重只计同一 $F$ 上一个轨道包含的不同 $\Gamma$ 的数目。空白处未单列。各阶段的界、合并方法及分段枚举见\src{density/nine.zh.md}{完整证明}，各图的计数与摘要见\src{density/nine/all75.txt}{逐图清单}。}
+
+\sub{复核覆盖了哪些记录}
+初步检查后，只有第 11 号和第 58 号还有候选，分别为 2,113 和 1,041 张。把每块分开试探，换块时恢复原状，余下的四张全在第 58 号。第 4、5 页排除了它们。
+
+本次沿用了此前的枚举输出。独立程序重新核对 75 个图的一阶矩轨道，复查全部 \numrows{} 张 \enc{B} 表，余下零张。逐图计数与摘要逐字节相同。未输出的分支需用第 8 页所列的完整枚举命令另行重算。
+
+\sheet{7}{复核附表}{从两张表还原四份输入}
+每行对应一个角点组 $X_e$，组内四列各给出一个角点的十一位数字串。将每一位减去 4，得到 $R_x$ 在第 4 页十一列上的取值。另十列全为零。组名只标位置，不能当作数字串读入。
+\sub{表 1 的全部数据}
+\begingroup
+\linespread{1.06}\fontsize{11}{13}\selectfont
+\begin{center}
+\begin{tabular}{@{}>{\ttfamily}r*{4}{>{\ttfamily}c}@{}}
+\toprule
+组 & 角点 0 & 角点 1 & 角点 2 & 角点 3\\
+\midrule
+\tabinput{table1.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+\endgroup
+
+\sub{表 3 仅替换以下四组}
+\begingroup
+\linespread{1.06}\fontsize{11}{13}\selectfont
+\begin{center}
+\begin{tabular}{@{}>{\ttfamily}r*{4}{>{\ttfamily}c}@{}}
+\toprule
+组 & 角点 0 & 角点 1 & 角点 2 & 角点 3\\
+\midrule
+\tabinput{table3.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+\endgroup
+分别对表 1、3 应用 $\sigma$。新位置 $e,f$ 取旧位置 $\sigma(e),\sigma(f)$ 的数值，每组重新按十一位串排序，就得到表 2、4。可与\src{density/nine/four58.txt}{四份原始输入}逐项比较。
+
+\sheet{8}{如何复算}{从四张表或从七点补图开始}
+以下命令在项目的 \href{\baseurl{tree}/density/nine}{\enc{density/nine}} 目录用 Bash 运行。仅需 Python 3.10 或更新版本的标准库和支持 C++20 的编译器。只复核四张表时，可单独运行第一条命令。
+
+\sub{复核最后四张表}
+\begingroup\small
+\begin{verbatim}
+python3 -B four.py
+g++ -std=c++20 -O3 finish.cpp -o finish
+./finish --separate < four58.txt || test "$?" -eq 1 || exit 2
+./finish < four58.txt
+\end{verbatim}
+\endgroup
+
+\src{density/nine/four.py}{第一条命令}重建矩阵集合，用整数元组检查两类方程。第 5 页表中只有块名决定试探顺序，数值只用于核对。程序末行应显示
+\begin{center}\enc{Tables 4 trials 46 up to relabelling 23}\end{center}
+
+\src{density/nine/finish.cpp}{独立的 C++ 程序}自行决定顺序。加 \enc{--separate} 时，每次换块都恢复原状，留下四张，返回 1。默认模式再按选项数从少到多试探，保留已证的排除，应返回 0 并显示
+\begin{center}\enc{B checked 4 weighted 4 left 0}\end{center}
+
+\sub{从头重算 75 个补图}
+\begingroup\small
+\begin{verbatim}
+g++ -std=c++20 -O3 -march=native nine.cpp -o nine
+./nine --grams --blocks > all.log || test "$?" -eq 1 || exit 2
+python3 -B audit.py --finish ./finish --jobs 4 --sample 1 \
+    all.log > ledger.txt && diff -u all75.txt ledger.txt
+\end{verbatim}
+\endgroup
+
+\src{density/nine/nine.cpp}{枚举器}遇到 \enc{OPEN} 记录时最终返回 1，出错时返回 2。完整枚举耗时较长，日志所在盘需预留数 GB 空间。可先在 \enc{--blocks} 后加参数 \enc{2}，只算第 2 号图，并给 \enc{audit.py} 加 \enc{--subset}，此时省略最后的全表比较。
+
+\src{density/nine/audit.py}{复核程序}重新生成一阶矩轨道，逐批将全部 \enc{B} 记录交给 \enc{finish}。参数 \enc{--sample 1} 仅控制额外用 \src{density/nine/replay.py}{Python} 抽查的数量。完整运行所得 \enc{ledger.txt} 应与 \src{density/nine/all75.txt}{\enc{all75.txt}} 一致，最后的 \enc{diff} 不应输出差异。
+
+\end{document}
