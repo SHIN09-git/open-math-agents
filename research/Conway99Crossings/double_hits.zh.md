@@ -8,7 +8,7 @@ $$
 \boxed{g\le105.}
 $$
 
-证明用到交叉、行列投影和一个七点图不等式。后者只要检查九个度序列。不用[四线定理](clique/README.zh.md)、[单点上界](density/README.zh.md)，也不用三角形对数的下界。第 2 节的重复计数在有红线时仍然成立。
+证明用到交叉、行列投影和一个七点图不等式。后者只要检查九个度序列。不用[四线定理](clique/README.zh.md)、[单点上界](density/README.zh.md)，也不用三角形对数的下界。第 2 节的重复计数在有红线时仍然成立。加入两条红线相交时的限制，可得[允许红线的上界 109](red_bound.zh.md)。
 
 [Wu 和 Peng 的预印本](https://doi.org/10.5281/zenodo.24834119)及[配套程序 v1.1.0](https://github.com/zxcipo753/conway99-symmetry-free-exclusions/tree/v1.1.0)给出 $g\le108$，并报告已排除属于六个网格的线，即红线。若采用他们的红线排除结果，105 就适用于任意假设存在的 99 图。这里没有独立复跑该项外部计算。
 
