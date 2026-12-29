@@ -167,7 +167,7 @@ def tables(work):
     (work / "vectors.tex").write_text("\n".join(tables) + "\n", encoding="ascii")
 
 
-def portable_text(source, target):
+def portable_text(source, target, pages=8):
     """Give readers without system Adobe-GB1 tables an explicit text map."""
     original = PdfReader(source)
     pdf = PdfWriter(clone_from=original)
@@ -216,14 +216,14 @@ def portable_text(source, target):
     else:
         shutil.copyfile(source, target)
     doc = PdfReader(target)
-    if len(doc.pages) != 8 or len(doc.outline) != 8:
+    if len(doc.pages) != pages or len(doc.outline) != pages:
         raise SystemExit("Check page breaks and bookmarks.")
     for page, title in zip(doc.pages, doc.outline):
         if title.title not in page.extract_text():
             raise SystemExit("Check the text layer for " + title.title)
 
 
-def build_supplement(folder, filename, preparations):
+def build_supplement(folder, filename, preparations, pages=8):
     latex = shutil.which("xelatex")
     if latex is None:
         raise SystemExit("Install XeLaTeX with ctex and Fandol fonts.")
@@ -261,7 +261,7 @@ def build_supplement(folder, filename, preparations):
             print(warning, file=sys.stderr)
         if problems:
             raise SystemExit("\n".join(problems))
-        portable_text(work / "note.pdf", work / "portable.pdf")
+        portable_text(work / "note.pdf", work / "portable.pdf", pages)
         target.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(work / "portable.pdf", target)
     print(target)

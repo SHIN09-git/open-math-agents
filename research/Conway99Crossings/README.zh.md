@@ -2,7 +2,7 @@
 
 如果存在强正则图 $\operatorname{srg}(99,14,1,2)$，那么至少有 **1,284 对**互不相交、恰好由两条边相连的三角形。这里按无序对计数。全图至多有 **[105 个网格](grid105.zh.md)**，即诱导的 $3\times3$ 车图。由三角形对数可得，图里至少有 **210,570 个诱导六边形**，至多有 **958 个诱导三棱柱**。这些结论不要求图有对称性，也不要求事先存在某个棱柱。99 图是否存在仍未解决。
 
-[网格上界（中文 PDF）](output/pdf/conway-grid-bounds-zh.pdf) · [源文件和页码](paper/grids/) · [四线限制（中文 PDF）](output/pdf/conway-four-lines-zh.pdf) · [源文件和页码](paper/four/) · [下界 1,284 的证明](four.zh.md) · [四线定理和复算方法](clique/README.zh.md) · [64 种局部赋值](four/bound_shapes.txt) · [Python 数值检查](four.py) · [C++20 数值检查](incidence/audit.cpp) · [整数表](four/) · [英文主文](README.md)
+[全图上界 105（中文 PDF）](output/pdf/conway-grid105-zh.pdf) · [源文件和页码](paper/total/) · [单点上界 11（中文 PDF）](output/pdf/conway-grid-bounds-zh.pdf) · [源文件和页码](paper/grids/) · [四线限制（中文 PDF）](output/pdf/conway-four-lines-zh.pdf) · [源文件和页码](paper/four/) · [下界 1,284 的证明](four.zh.md) · [四线定理和复算方法](clique/README.zh.md) · [64 种局部赋值](four/bound_shapes.txt) · [Python 数值检查](four.py) · [C++20 数值检查](incidence/audit.cpp) · [整数表](four/) · [英文主文](README.md)
 
 **[每个点至多属于 11 个网格。](density/README.zh.md)** 这是四线定理的另一个推论，不用三角形对数的下界。若一个点属于至少 12 个网格，过它的七条线只有 44 种关系需要检查。两套程序生成的 30,670 张角点表逐张一致。邻接矩阵检查只留下一张表，其中两个不相邻的点至多有一个公共邻点，与所需的两个矛盾。若[恰有 11 个网格经过同一点](density/eleven.zh.md)，过它必有一条线属于六个网格。这一步又检查了 140,388 张表。
 

@@ -2,6 +2,8 @@
 
 [Read the research note](../output/pdf/conway-crossings.pdf) · [中文说明](../README.zh.md) · [Integer certificate](../cycle/) · [Python](../cycle.py) · [C++20](../incidence/audit.cpp)
 
+The [ten-page Chinese proof](../output/pdf/conway-grid105-zh.pdf) bounds the total by 105 grids for any number of red lines. [Its source](total/) builds the 15-row table from the two verifiers' common data. The [pointwise supplement](../output/pdf/conway-grid-bounds-zh.pdf) bounds the number through a vertex by eleven, and by ten if the vertex is on no red line. [Source](grids/).
+
 The [eight-page Chinese supplement](../output/pdf/conway-four-lines-zh.pdf) proves the four-line obstruction and applies it to the bound `n ≥ 1284`. Its [source and build instructions](four/) are separate.
 
 The 27-page paper proves the conditional bound `n ≥ 1272`. It includes the geometry, the coloring argument, the finite enumeration of partitions, the four-bit obstruction, all local tests and the final summation. The four integer tables are separate plain-text files. The references in the PDF link to the exact revision of the verifier used for the paper.
