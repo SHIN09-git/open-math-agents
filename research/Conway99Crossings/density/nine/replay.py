@@ -155,7 +155,8 @@ def project(blocks, e, x, h, groups):
     return True
 
 
-def impossible(values, blocks, groups, depth):
+def contradiction(values, blocks, groups):
+    """Reduce a private dictionary of immutable domains using (3) and (4)."""
     while True:
         if not tighten(values, blocks):
             return True
@@ -165,16 +166,16 @@ def impossible(values, blocks, groups, depth):
                 if not project(blocks, e, x, h, common):
                     return True
         if size == sum(map(len, blocks.values())):
-            break
-    if depth:
-        small = sorted((len(dom), key) for key, dom in blocks.items() if len(dom) > 1)
-        for _, key in small:
-            if all(impossible(values, {**blocks, key: (m,)}, groups, depth-1) for m in blocks[key]):
-                return True
-    return False
+            return False
 
 
-def replay(table, basis):
+def survivors(values, blocks, groups, key):
+    """A failed fixed choice cannot occur in any completion of the parent."""
+    return tuple(m for m in blocks[key]
+                 if not contradiction(values, {**blocks, key: (m,)}, groups))
+
+
+def prepare(table, basis):
     result = propagate(table, basis)
     if result is None:
         raise ValueError("unexpected rejection by block equations")
@@ -187,5 +188,27 @@ def replay(table, basis):
                             and (f == e or link(e, f) in nonempty)))
               for h in GROUPS for e in GROUPS]
     groups.sort(key=lambda t: (t[0] != t[1], len(t[2])))
-    if not impossible(values, blocks, groups, 1):
-        raise ValueError("survives the Python replay")
+    return values, blocks, groups
+
+
+def replay(table, basis):
+    values, blocks, groups = prepare(table, basis)
+    if contradiction(values, blocks, groups):
+        return
+    # Match finish.cpp's size order and its tie-break by column, then row.
+    small = sorted((len(dom), h, e) for (e, h), dom in blocks.items() if len(dom) > 1)
+    for _, h, e in small:
+        key = e, h
+        if all(contradiction(values, {**blocks, key: (m,)}, groups) for m in blocks[key]):
+            return
+    for _, h, e in small:
+        key = e, h
+        if len(blocks[key]) > 1:
+            keep = survivors(values, blocks, groups, key)
+            if not keep:
+                return
+            if len(keep) < len(blocks[key]):
+                blocks[key] = keep
+                if contradiction(values, blocks, groups):
+                    return
+    raise ValueError("survives the Python replay")

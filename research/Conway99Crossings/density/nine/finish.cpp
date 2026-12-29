@@ -395,28 +395,41 @@ class Audit {
         due.clear();
         std::fill_n(active, 84, false);
     }
-    bool branch() {
-        if (!reduce()) return false;
+    // Try one matrix at a time, always starting from the same reduced
+    // domains for that block. The fast pass stops at the first survivor.
+    // In the second pass only the pivot loses its failed choices; no
+    // restrictions local to one surviving branch are carried over.
+    bool branch(bool prune) {
         std::vector<std::pair<int, int>> variables;
         for (int i = 0; i < int(dom.size()); i++)
             if (dom[i].n > 1) variables.emplace_back(dom[i].n, i);
         std::sort(variables.begin(), variables.end());
-        const auto snapshot = dom;
-        // It is enough to refute the entire domain of one variable.
-        // For a viable choice move on to a different variable.
-        for (auto [n, i] : variables) {
-            bool supported = false;
+        auto snapshot = dom;
+        for (auto [initial, i] : variables) {
+            int n = snapshot[i].n;
+            require(n <= initial);
+            if (n == 1) continue;
+            std::bitset<96> keep;
             for (int k = 0; k < n; k++) {
                 dom = snapshot;
                 reset();
                 require(filter(i, [&](int j) { return k == j; }));
                 if (reduce()) {
-                    supported = true;
-                    break;
+                    keep.set(k);
+                    if (!prune) break;
                 }
             }
-            if (!supported) return false;
+            if (keep.none()) return false;
+            if (prune && int(keep.count()) < n) {
+                dom = snapshot;
+                reset();
+                require(filter(i, [&](int j) { return keep.test(j); }));
+                if (!reduce()) return false;
+                snapshot = dom;
+            }
         }
+        dom = snapshot;
+        reset();
         return true;
     }
 
@@ -425,7 +438,7 @@ class Audit {
         for (int i = 0; i < 21; i++)
             for (int j = 0; j < 84; j++) preference[i * 84 + j] = j * 21 + ((j / 4 + i) % 21);
     }
-    bool verify(const std::string& key, const std::string& digits) {
+    bool verify(const std::string& key, const std::string& digits, bool separate) {
         require(key.size() == 22 && digits.size() == 924);
         int count = 0;
         for (int e = 0; e < 21; e++) {
@@ -478,15 +491,24 @@ class Audit {
                 update(i);
             }
         for (int i = 0; i < 84; i++) mark(i);
-        return !branch();
+        if (!reduce() || !branch(false)) return true;
+        return !separate && !branch(true);
     }
 };
 } // namespace verify
 
 int main(int argc, char** argv) {
     try {
-        bool rare = argc == 2 && std::string_view(argv[1]) == "--open";
-        if (argc != 1 && !rare) throw std::invalid_argument("usage: finish [--open] < log");
+        bool rare = false, separate = false;
+        for (int i = 1; i < argc; i++) {
+            std::string_view arg(argv[i]);
+            if (arg == "--open" && !rare)
+                rare = true;
+            else if (arg == "--separate" && !separate)
+                separate = true;
+            else
+                throw std::invalid_argument("usage: finish [--open] [--separate] < log");
+        }
         std::ios::sync_with_stdio(false);
         std::cin.tie(nullptr);
         verify::Catalog cat;
@@ -505,7 +527,7 @@ int main(int argc, char** argv) {
             if (!(in >> key >> w >> table) || w < 1 || w > 5040 || (in >> extra))
                 throw std::invalid_argument("invalid block record");
             if ((label == "OPEN") != rare) continue;
-            if (!test.verify(key, table)) {
+            if (!test.verify(key, table, separate)) {
                 std::cout << "LEFT " << key << " " << w << " " << table << '\n';
                 ++left;
             }

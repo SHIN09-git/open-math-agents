@@ -3,12 +3,14 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge1326,\qquad g\le103.
+n\ge1326,\qquad g\le99.
 $$
 
 The first inequality implies at least **210,612 induced hexagons** and at most **944 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
 
 [中文说明](README.zh.md) · [Proof of 1,326 in Chinese (PDF)](output/pdf/conway-triads-zh.pdf) · [Source and page guide](paper/triads/) · [Earlier proof of 1,305 in Chinese (PDF)](output/pdf/conway-odd-zh.pdf) · [Source and page guide](paper/odd/) · [Previous bound of 104 in Chinese (PDF)](output/pdf/conway-grid104-zh.pdf) · [Source](paper/diagonals/) · [Previous proof of 105 in Chinese (PDF)](output/pdf/conway-grid105-zh.pdf) · [Source](paper/total/) · [Vertex bound in Chinese (PDF)](output/pdf/conway-grid-bounds-zh.pdf) · [Source](paper/grids/) · [Four-line theorem in Chinese (PDF)](output/pdf/conway-four-lines-zh.pdf) · [Source](paper/four/) · [Proof of 1,284](four.md) · [Four-line theorem and checks](clique/README.md) · [64 local cases](four/bound_shapes.txt) · [Python numerical check](four.py) · [C++20 numerical check](incidence/audit.cpp) · [Integer tables](four/)
+
+**[At most 99 grids.](density/nine.md)** Every vertex on no red line lies in at most nine grids. The check covers 3,146,772 tables across [75 complements](density/nine/all75.txt). Two successive block tests suffice for each of the [last four tables](density/nine/four58.txt). Replay them separately with [Python](density/nine/four.py) or [C++20](density/nine/finish.cpp). A red line gives the [stronger bound of 86](red_cube.md).
 
 **[Unselected pairs from three lines give 1,326.](triads.md)** A triple of small lines can force unused pairs. Reserve a unit for each charged side, compare cells within each grid and check five additional deficit tables. The point inequalities give $316(n-1323)\ge9$, and $3\mid n$. [Python](triads.py) and [C++20](incidence/capacity.cpp) with the `--triads` option agree on the [838 scores](triads/bound_shapes.txt). A [short check](triads/local.py) tests the cycle, line-pair and grid inequalities separately.
 
@@ -40,13 +42,13 @@ The first inequality implies at least **210,612 induced hexagons** and at most *
 
 **[Every vertex lies on a triangle in at most two grids and ten prisms.](density/cover.md)** At least 33 such lines are needed. Equality would partition the 99 vertices into triangles. The argument allows red lines and excludes 23 point graphs for an uncovered vertex. [Python](density/cover.py) and [C++20](density/cover.cpp) agree on all 2,962,080 tables.
 
-**[At most 103 grids in total.](grid103.md)** At two fixed tips, draw each line pair selected twice as a bipartite edge. A correction for reversing the tips cancels globally. With no red lines this gives $511\cdot9g\le4831\cdot99$, violated by 27 at $g=104$. [Python](grid103.py) and [C++20](grid103.cpp) use [29 certificates](grid103.txt) for the seven-vertex inequality. All 321 rows of the distributions on 1,021,888 labelled graphs agree byte for byte. The row count below handles red lines.
+**[Earlier bound of 103 grids.](grid103.md)** At two fixed tips, draw each line pair selected twice as a bipartite edge. A correction for reversing the tips cancels globally. With no red lines this gives $511\cdot9g\le4831\cdot99$, violated by 27 at $g=104$. [Python](grid103.py) and [C++20](grid103.cpp) use [29 certificates](grid103.txt) for the seven-vertex inequality. All 321 rows of the distributions on 1,021,888 labelled graphs agree byte for byte. The row count below handles red lines.
 
 **[At most eleven grids contain any given vertex.](density/README.md)** This second consequence of the four-line theorem is independent of the triangle-pair bound. At least twelve grids would leave 44 possible graphs on the seven lines. Two implementations agree on all 30,670 tables of corner values. Adjacency tests leave just one table, in which two nonadjacent vertices can share at most one neighbour instead of the required two. If [exactly eleven grids contain a vertex](density/eleven.md), a line through it must lie on six grids. This additional check covers 140,388 tables.
 
-**[On a line in no grid, each vertex lies on at most nine grids.](density/ten.md)** For ten grids through a vertex with no red line through it, 30 of the 75 possible point graphs are excluded, including all five with an isolated vertex. Two implementations compare 2,113,840 tables. At 103 grids there must be at least 36 vertices lying on ten grids, each with at least seven neighbours of this kind.
+**[On a line in no grid, each vertex lies on at most nine grids.](density/ten.md)** For ten grids through a vertex on no red line, this earlier check excluded 30 of the 75 possible point graphs, including all five with an isolated vertex. Two implementations compare 2,113,840 tables. The [full check](density/nine.md) excludes the other 45 as well.
 
-**[Earlier row bound of 102 for a red line.](red_rows.md)** A red line is a triangle on six grids. If at least two lines of a ruling are red, then $g\le90$. With exactly two, $g\le87$, hence $n\ge1296$. This proof uses signs of prism matchings and permutations of five objects. In particular $g\ge103$ forces no red lines, $n\ge1290$ and at most ten grids through each vertex.
+**[Earlier row bound of 102 for a red line.](red_rows.md)** A red line is a triangle on six grids. If at least two lines of a ruling are red, then $g\le90$. With exactly two, $g\le87$, hence $n\ge1296$. This proof uses signs of prism matchings and permutations of five objects.
 
 **[Short proof of 104 without weights.](slots.md)** Count distinct ordered pairs of tips of open arrows, then count extra uses at the other end. With the red-line bound above this needs just one integer inequality on seven-vertex graphs of maximum degree at most four. [Python](slots.py) and [C++20](slots.cpp) agree on all 115 rows of the distribution.
 
