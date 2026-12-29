@@ -1,5 +1,5 @@
 // Independent verification. Use ./audit for the incidence certificates and
-// ./audit --ruling, --patch, --cycle, --interval, --separation or --products for later certificates.
+// ./audit --ruling, --patch, --cycle, --interval, --separation, --products or --deficits for later certificates.
 // Compile with g++ -O3 -std=c++20 audit.cpp -o audit, then run ./audit in this directory.
 #include <algorithm>
 #include <array>
@@ -27,6 +27,7 @@ void check(bool ok, const string &why) {
         throw runtime_error(why);
 }
 #include "resolution.hpp"
+#include "deficits.hpp"
 
 I read_value(istream &file) {
     I x = 0;
@@ -263,6 +264,7 @@ bool cycles = false;
 bool at_bound = false;
 bool separation = false;
 bool products = false;
+bool use_deficits = false;
 constexpr U bit(int i) { return 1u << i; }
 int edge_id[7][7]{};
 int graphs = 0, ordered = 0;
@@ -465,6 +467,16 @@ struct AxisGraph {
             zero += d[i] == 0 && a[i] == 0;
         }
         sort(shape.begin(), shape.end());
+        if (use_deficits) {
+            auto it = deficits::surplus.find(shape);
+            if (it != deficits::surplus.end()) {
+                if (it->second < 0) {
+                    units = -1;
+                    return 0;
+                }
+                units = max(units, it->second);
+            }
+        }
         if (products) {
             // Local product bounds replace the two contraction allowances.
             if (shape == Shape{{{0, 2}, {0, 4}, {3, 2}, {3, 4}, {4, 4}, {4, 4}, {4, 4}}} ||
@@ -693,16 +705,20 @@ struct AxisGraph {
 int main(int argc, char **argv) {
     const bool ruling = argc == 2 && string(argv[1]) == "--ruling";
     const bool patch = argc == 2 && string(argv[1]) == "--patch";
-    products = argc == 2 && string(argv[1]) == "--products";
+    use_deficits = argc == 2 && string(argv[1]) == "--deficits";
+    products = use_deficits || (argc == 2 && string(argv[1]) == "--products");
     separation = products || (argc == 2 && string(argv[1]) == "--separation");
     at_bound = separation || (argc == 2 && string(argv[1]) == "--interval");
     cycles = at_bound || (argc == 2 && string(argv[1]) == "--cycle");
     check(ruling || patch || cycles || argc == 1,
-          "usage: audit [--ruling|--patch|--cycle|--interval|--separation|--products]");
+          "usage: audit [--ruling|--patch|--cycle|--interval|--separation|--products|--deficits]");
     if (cycles)
         resolution::verify();
     if (separation) {
-        certs.emplace_back(0, true, products ? "products" : "separation", "bound");
+        const string folder = use_deficits ? "deficits" : (products ? "products" : "separation");
+        if (use_deficits)
+            deficits::verify("../" + folder + "/bound_shapes.txt");
+        certs.emplace_back(0, true, folder, "bound");
         if (products)
             check(certs.front().transfer == 0, "product bound has no contraction term");
     } else if (at_bound) {
@@ -772,7 +788,7 @@ int main(int argc, char **argv) {
     if (separation) {
         const auto &p = certs.front();
         const I Q = p.eta + 6 * p.tau;
-        const I limit = products ? 1275 : 1272;
+        const I limit = use_deficits ? 1278 : (products ? 1275 : 1272);
         const I gap = 99 * p.beta + 2 * Q * (2079 - limit);
         check(Q > 0 && p.alpha == 2 * Q && gap >= 0 && limit % 3 == 0, "grid cancellation");
         cout << "Q = " << Q << ", gap at n = " << limit << " is " << gap
