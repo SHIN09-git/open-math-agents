@@ -1,0 +1,327 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,unicode-math,booktabs,graphicx,xcolor}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=17pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{192E42}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{rust}{HTML}{A43D18}
+\definecolor{quiet}{HTML}{4B5F72}
+\definecolor{rulegray}{HTML}{BBCBCF}
+\definecolor{mist}{HTML}{EAF5F2}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Conway 99 图中的网格上界},
+  pdfsubject={单点上界 11、重复尖点与无红线时的全图上界 105},
+  pdfauthor={计算机辅助证明补充稿},pdfdisplaydoctitle=true}
+\newcommand{\baseurl}[1]{https://github.com/SHIN09-git/open-math-agents/#1/3373221a7c87540f524464a96b7e8092e56ed7e7/research/Conway99Crossings}
+\newcommand{\src}[2]{\href{\baseurl{blob}/#1}{#2}}
+\makeatletter
+\def\ps@note{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\color{quiet}%
+    \textbf{\color{sea}CONWAY 99}\quad\textbar\quad 网格上界\hfil \rightmark}%
+    \vskip5pt{\color{rulegray}\hrule height .5pt}}}
+  \def\@oddfoot{\hbox to\textwidth{\sffamily\small\color{quiet}%
+    计算机辅助证明补充稿\quad\textbar\quad 2026 年 12 月 29 日\hfil
+    \textbf{\color{sea}\thepage}\, / 8}}
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\raggedbottom
+\linespread{1.27}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.06}
+\newcommand{\opening}[2]{\markright{#2}\pdfbookmark[1]{#2}{page#1}}
+\newcommand{\sheet}[3]{\clearpage\opening{#1}{#2}%
+  {\sffamily\bfseries\LARGE\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{8pt}{\large\sffamily\bfseries\color{sea}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\textbf{\sffamily\color{sea}#1}}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\newcommand{\capline}[1]{\par{\small\color{quiet}#1\par}}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}%
+  \noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\begin{document}
+\opening{1}{问题与结论}
+{\sffamily\bfseries\fontsize{24}{32}\selectfont\color{ink}Conway 99 图中的网格上界\par}
+{\sffamily\large\color{quiet}单点上界 11 与无红线时的全图上界 105\par}
+\medskip
+
+假设存在强正则图 $\operatorname{srg}(99,14,1,2)$。它有 99 个点，每点度数为 14，相邻两点恰有一个公共邻点，不相邻的不同两点恰有两个。以下结论都以此为前提，图的存在性仍未解决。
+
+称三角形为\key{线}，称诱导的 $3\times3$ 车图为\key{网格}。网格里同行或同列的两个不同格点相邻。记 $g$ 为全图的网格数，$e_p$ 为经过点 $p$ 的网格数，$d_T$ 为包含线 $T$ 的网格数。称 $d_T=6$ 的线为\key{红线}。
+
+\band{\key{允许红线}\quad 每个点至多属于 11 个网格。恰好属于 11 个时，过它必有一条红线。\\[4pt]
+\key{若全图没有红线}\quad 每点至多属于 10 个网格，全图至多有 105 个网格。互不相交且恰有两条边相连的无序三角形对至少有 1,290 对。}
+
+\fig{example}
+\capline{左图的两条深橙色线交于 $p$，相对的四格由两侧端点唯一确定。右图是第 7 页点不等式的一个取等例子。深橙色边连接两个度二顶点。局部取等不表示它可以补成 99 图。}
+
+\sub{怎样用七点图记录网格}
+每条边恰在一条线上，故 $p$ 的十四个邻点组成七条独立的边。过 $p$ 的七条线记为 $T_0,\ldots,T_6$，每条线上另外两点称为端点。分别从 $T_i,T_j$ 各选一个端点，二者除 $p$ 外的公共邻点叫作\key{角点}。它不与 $p$ 相邻，且在十四个端点中只邻接所选的两个。每对标号 $ij$ 给出一组四点 $X_{ij}$。这 $21$ 组正好分完 $84$ 个非邻点。
+
+用七条线作顶点，当两线共网格时连边，得到点图 $D_p$。两条相交线的网格只能是 $T_i\cup T_j\cup X_{ij}$，故 $|E(D_p)|=e_p$，线 $T$ 的度就是 $d_T$。任一网格内的点对已有足够的公共邻点，外点至多看见一格。九格向外发出 $90$ 条边，所以每个外点恰看见一格。
+
+\sub{为什么不能只把单点上界相加}
+若没有红线，逐点相加给出 $9g=\sum_p e_p\le990$，即 $g\le110$。要再减去五个网格，需要控制不同网格如何交叉。对同一对三角形的两次出现，固定的一侧会限制另一侧尖点的位置，进而限制可用的交叉次数。
+
+\capline{第 2 至 4 页用\src{clique/README.zh.md}{四线定理}和角点枚举证明单点上界。第 5 至 7 页独立证明无红线时的全图上界，只需检查九个度序列。第 8 页给出三角形对的推论、复算命令和结果适用范围。}
+
+\sheet{2}{角点向量}{七个方程限制八十四个角点}
+固定 $p$，记 $F=\overline{D_p}$。沿用\src{patch.zh.md}{九点子图的向量}。用 $e=ij$ 表示一对标号，令 $h_e$ 为 $T_i\cup T_j\cup X_e$ 的示性向量。记全图邻接矩阵为 $A$，全一矩阵为 $J$。定义
+\[
+P=3I-A+J/9,\qquad v_e=Ph_e.
+\]
+由 $A^2+A=12I+2J$ 和 $AJ=14J$，得到 $P^2=7P$、$AP=-4P$ 和 $P\mathbf1=0$。在 $p$ 及十四个端点上，$v_e$ 都为零。若 $e\notin F$，九点组成网格，每个外点只看见一格，此时 $v_e$ 处处为零。
+
+\sub{每组的四行有哪些可能}
+在角点 $x\in X_e$ 处记 $r_f(x)=v_f(x)$，记行向量 $R_x=(r_f(x))_{f\in F}$。直接数邻点得
+\[
+ r_e(x)=2-|N(x)\cap X_e|,\qquad
+ r_f(x)=1-|e\cap f|-|N(x)\cap X_f|\quad(f\ne e).
+\]
+若 $e\in F$，角点方阵内至多有两条边。对角边不能和行边或列边共存。例如 $x_{00}$ 同时邻接 $x_{01},x_{11}$ 时，它与第二条线的第二个端点已有三个公共邻点。四条行列边都在就出现网格。若恰有三条，九点集有十七条边，故
+\[
+ \|v_e\|^2=7h_e^\top P h_e=7(27-34+9)=14.
+\]
+整向量 $v_e$ 的坐标和为零，正负两边绝对值之和各至多七。由 $Av_e=-4v_e$，每项绝对值至多 $7/4$，故正负各七个单位坐标。每个负点至少看见四个正点，已贡献 $7\binom42=2\binom72$ 个正点对的公共邻点，刚好用尽上限。但缺边两端都是正点，且还共用一个零值端点，矛盾。
+
+因此 $e\in F$ 时，本组四个 $r_e$ 值排序后只能为 $2222,1122,1111,0112$。这些列都不为零。对每个标号 $i$，把含它的六个九点集相加，得到
+\[
+ \sum_{j\ne i}h_{ij}=(A+4I)\mathbf1_{T_i},\qquad \boxed{\sum_{j\ne i}v_{ij}=0}.
+\]
+所以 $F$ 没有度为一的顶点。每行 $R_x$ 同时满足这七个线性方程。例如，若标号 $i$ 在 $F$ 中只连向 $j,k$，每一行都要满足 $r_{ij}(x)=-r_{ik}(x)$。
+
+\sub{行和与外积和}
+设 $H_{ef}=v_e^\top v_f/7$。由 $P^2=7P$，有
+\[
+ H_{ef}=h_e^\top v_f=\sum_{x\in X_e}r_f(x)=H_{fe},
+ \qquad \sum_x R_x^\top R_x=7H_{F,F}.
+\]
+末式遍历全部角点。若 $e\notin F$，则 $H$ 第 $e$ 行为零。与 $e$ 共用一个标号的列在本组四行上都非正，且和为零，故逐项为零。
+
+\capline{复算时，\src{density/layers.py}{Python} 用有理数消元选自由列，再恢复完整的行。\src{density/dense.cpp}{C++} 按列赋整数值，一个标号的最后一列赋值后立即检查行和。两条路线检查同一组方程。}
+
+\sheet{3}{单点上界}{十二个网格只留下一张行表}
+反设 $e_p\ge12$，则 $|F|\le9$。\src{output/pdf/conway-four-lines-zh.pdf}{四线定理}说明过 $p$ 的四条线不能两两共网格。因此 $F$ 的任意四点之间至少有一条边。再用没有度一顶点的条件，得到 74,385 张带标号的图，按置换去重后只剩 44 张。它们在 $e_p=12,13,14,15$ 时分别有 $30,10,3,1$ 张。
+
+\sub{两次按矩阵条件筛选}
+对每个代表，逐组列出满足上一页条件的行。非本组列若与本组共用标号，取值为 $-4$ 至 $0$，否则为 $-3$ 至 $1$。每组选可重复的四行，暂不指定它们对应哪两个端点。先按行和检查 $H$ 的对称性，再要求外积和恰好等于 $7H_{F,F}$。剩余组的逐项最小和最大贡献给出搜索时的上下界。
+
+记 $R_e$ 为组 $X_e$ 的四行，$B_{eh}$ 为 $X_e$ 到 $X_h$ 的四阶零一邻接块。上一页的邻点公式给出每块的行和，反向给出列和。要求 $B_{he}=B_{eh}^\top$，对角块对称且主对角线为零。由 $Av_f=-4v_f$，
+\[
+ \boxed{\sum_h B_{eh}R_h=-4R_e.}
+\]
+对每个角点，把各块可提供的行向量各取一项相加。若某个矩阵不能和其余块的任何选择一起达到目标，就删去它及其转置。每次删减后复查受影响的组。真实图的矩阵会彼此补齐，因此不会被删去。
+\begin{center}
+\small\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{lrrrr}
+\toprule
+补图的边集 & 行和矩阵 & 通过外积和 & 行表 & 整块检查后 \\
+\midrule
+\texttt{12 13 14 23 25 36 45 46 56} & 27 & 7 & 1,060 & 0 \\
+\texttt{12 13 24 26 35 36 45 46 56} & 21 & 16 & 17,207 & 0 \\
+\texttt{12 15 26 34 35 36 45 46 56} & 18 & 12 & 6,473 & 0 \\
+\texttt{12 16 23 26 34 35 45 46 56} & 8 & 6 & 5,922 & 1 \\
+\texttt{13 15 24 26 35 36 45 46 56} & 3 & 2 & 8 & 0 \\
+其余 39 个代表 & 6 & 0 & 0 & 0 \\
+\midrule
+合计 & 83 & 43 & 30,670 & 1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{最后两个角点没有共同的角点邻居}
+对上表第四行的补图取自由列 \texttt{45 46 56}，$X_{12}$ 的四行是 $u,u,w,w$，其中 $u=(-1,0,1)$、$w=(-1,1,0)$。考察前两个角点 $x,y$。它们若共用一列，则两行均须非零，且至少有一列的和不小于二。连同本组，只需看下表。
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+目标组 & 行和 & 列和 & 原矩阵数 & 保留矩阵数 & $x,y$ 共用一列 \\
+\midrule
+03 & 1111 & 0022 & 6 & 4 & 0\\
+12 & 1111 & 1111 & 3 & 2 & 0\\
+45 & 2222 & 2222 & 90 & 16 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+保留的两个内匹配都只连 $u$ 行和 $w$ 行，所以 $x,y$ 不相邻。它们都不邻接 $p$，作为不同角点又至多共用一个端点。这与必须有两个公共邻点矛盾。故 \key{每点至多属于 11 个网格}。
+
+\sheet{4}{恰有十一个网格}{恰有十一个网格时，必有红线经过该点}
+反设 $e_p=11$ 且没有红线过 $p$。此时 $F$ 有十条边，没有孤立点、度一顶点或四点独立集。按这三个条件检查，共有 128,100 张带标号图，去重后得到 49 个代表。重复前两页的行表枚举和邻接检查，只剩两个代表有候选。
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+补图的边集 & 行表 & 整块检查后 & 单条线检查后 \\
+\midrule
+\texttt{02 03 14 15 24 26 35 36 46 56} & 88,030 & 24 & 2\\
+\texttt{03 05 14 15 25 26 34 36 46 56} & 3,848 & 14 & 0\\
+其余 47 个代表 & 48,510 & 0 & 0\\
+\midrule
+合计 & 140,388 & 38 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{同一个端点要在六组中各选两点}
+固定 $T_i$ 的两个端点 $a,b$。每组 $X_h$ 若含标号 $i$，就恰有两点和 $a$ 相邻。用四维零一列向量 $s_h$ 表示这两个位置。六个组各有六种取法。在 $a$ 处读取 $Av_f=-4v_f$，得到第一式。在每个角点处数它与 $a$ 的公共邻点，得到第二式。
+\[
+ \sum_{h\ni i}s_h^\top R_h=0,\qquad
+ \sum_{h\ni i}B_{eh}s_h=(2-[i\in e])\mathbf1_4\quad\text{对每个 }e.
+\]
+第二式中，角点 $x\in X_e$ 与 $a$ 有 $2-[x\sim a]$ 个公共邻点。端点中只可能有 $b$。扣除 $[x\sim b]$ 后，剩下 $2-[i\in e]$ 个角点。每组的四行必须使用同一张矩阵。若有一条线找不到任何满足两式的选择，就排除这张表。此步排除 $22+14=36$ 张表。
+
+\fig{splits}
+\capline{在同一组 $X_{ij}$ 的四个角点上，1 表示邻接所选端点。来自 $i,j$ 的两个端点除 $p$ 外必须恰有一个公共邻点。左图交于 $x_0$，符合条件。右图没有交点。}
+
+\sub{两条线的选法也必须相容}
+反复删除在另一条线上找不到相容选择的六元组。按剩余选择数从少到多处理各线，把能使第二式成立的矩阵取并集，删去其余矩阵以及反向转置。对最后两张表重查第 3 页的特征向量方程，两张表都失败。于是
+\[
+ \boxed{e_p\le10+\mathbf1_{\{\text{有红线经过 }p\}}.}
+\]
+\capline{这条限制是逐点的。即使图中别处有红线，没有红线经过的点也至多属于十个网格。详见\src{density/eleven.zh.md}{两张余表的检查及复算记录}。}
+
+\sheet{5}{交叉与尖点}{同一对三角形至多被选中两次}
+下面独立证明全图的上界。对点 $p$，记 $m_p$ 为点图 $D_p$ 中不交边的无序对数。按网格的九个点计数，并从边对中扣除有共同端点的情形，可得
+\[
+ \sum_p e_p=9g,\qquad
+ m_p=\binom{e_p}{2}-\sum_{T\ni p}\binom{d_T}{2}.
+\]
+
+\sub{线外邻点与尖点}
+线 $T$ 的三个点各有十二个线外邻点，分成三组。每组由六对相邻点组成，组间是完美匹配。事实上，一组的点与另一组的基点恰有两个公共邻点，一个在 $T$ 上，另一个在后一组内。每个含 $T$ 的网格都占用每组的一对，三对在匹配下闭合。若有五个网格，余下三对及其匹配组成三棱柱或 $K_{3,3}$。前者给出第六个网格，后者产生三个公共邻点。所以\key{度五不可能}。
+
+若两条线不交且恰有两条边相连，这两条边没有公共端点。每侧未接这两条边的点叫作\key{尖点}。固定 $q\in T$，另一条线的数目记为 $a_T$。取另外两个基点所对应的两组间的一条匹配边，补成三角形。其第三点邻接 $q$ 当且仅当这条边处在横跨三组的三角形中。因此 $a_T$ 正是每组中不在跨组三角形里的点数，与 $q$ 无关。每个网格用去两个跨组三角形，故 $a_T\le u_T=12-2d_T$。
+
+\sub{从交叉到命中}
+点图的一对不交边给出两个只交于 $p$ 的网格，称为一次交叉。每个网格里除 $p$ 外不与它相邻的四点形成正方形。每个正方形的点在另一网格里恰有一个邻点，它也在正方形上，否则该点与 $p$ 会多出第三个公共邻点。由此得到两个正方形之间的完美匹配。
+
+四条边至多有两条映成对角线。选一组映成对边的对边，把每条边及其像各自补成线。两尖点位于过 $p$ 的不同线上，彼此不相邻。每次选出两对恰由两条边相连的线，四条线各记一次\key{命中}。
+
+同一对线的交叉中心只能是两尖点的公共邻点。给定中心后，它与每侧匹配边上的一个端点决定网格，因为两个不相邻的格点及其两个公共邻点给出一个正方形。补成四条边所在的三角形，再取一组对边所补两点的唯一公共邻点，就能恢复整张网格。两个中心若相邻，其连边会属于两个三角形。在一侧的同一网格里，候选中心却是经过尖点的横线上相邻的两点。所以一对线至多选中两次，且两次在每侧都要换网格。
+
+\sub{全图的未用次数}
+设 $h(T,q)$ 是 $T$ 以 $q$ 为尖点时的命中数。每个网格至多贡献 $a_T$ 次，故 $h(T,q)\le\min(2,d_T)a_T$。记 $\Phi_p=\sum_{T\ni p}\min(2,d_T)u_T-4m_p$。逐尖点的未用次数之和为
+\[
+ L=\sum_p\Phi_p=\sum_{q,T\ni q}\bigl(\min(2,d_T)u_T-h(T,q)\bigr)\ge0.
+\]
+\capline{单个 $\Phi_p$ 可以为负。右边按线和尖点求和时各项非负。网格恢复和逐尖点计数详见\src{README.zh.md}{基本计数第一、三节}。}
+
+\sheet{6}{对侧尖点的重复}{四个位置与两条对角线}
+记 $n_i(p)$ 为 $D_p$ 中度为 $i$ 的顶点数，$c_p$ 为其中不相邻且至少有两个公共邻点的无序顶点对数。以下计数允许红线。
+\[
+ \boxed{L\ge\sum_p\bigl(4n_2(p)-2c_p\bigr).}
+\]
+固定度二线 $T=\{q,a,b\}$ 和尖点 $q$。过 $q$ 与 $T$ 共网格的两条线记为 $I,J$。若 $T,U$ 被选中两次，记 $r\in U$ 为对侧尖点。两次中心 $s,t$ 各在 $I,J$ 上，且都不是 $q$。各选一个中心后，$r$ 是二者除 $q$ 外唯一的公共邻点。因此 $r$ 只有四个位置。
+\fig{repetition}
+\capline{左图中 $q,r$ 是 $s,t$ 的两个公共邻点。右图从 $r$ 看两条线 $U,V$，行列标号是它们的端点。$a,b$ 位于角点方阵的一条对角线上。深橙色三角形是 $T$。}
+
+对一个 $r$，至多有两条这样的 $U$，因为每条都要提供一个不同的 $a,r$ 的公共邻点。记 $b(T,q)$ 为四个位置中恰有两条这样的线的位置数。第一次选中的线对至多 $a_T$ 个，第二次出现的线对至多 $4+b(T,q)$ 个。故
+\[
+ h(T,q)\le a_T+4+b(T,q)\le12+b(T,q).
+\]
+
+\sub{从另一侧数重复的位置}
+设 $U,V$ 共用位置 $r$。中心 $s,t$ 由 $q,r$ 唯一确定。两对线都在两个中心被选过，所以在 $D_r$ 中，含边 $rs,rt$ 的两条线是 $U,V$ 的两个不同公共邻点。$a,b$ 各邻接 $U,V$ 上的一个端点。由于两条连接边在每侧都是匹配，$a,b$ 落在角点方阵的相对两格。若 $U,V$ 共网格，这两格不能相邻，与 $ab$ 是边矛盾。于是 $\{U,V\}$ 计入 $c_r$。
+
+方阵只有两条对角线。对角线若是边，其第三点 $q$ 和线 $T$ 就都确定了。因此 $\sum_{q,T\ni q,\ d_T=2} b(T,q)\le2\sum_r c_r$。度二线每个尖点的未用次数至少为 $16-12-b(T,q)$，这就证明了页首不等式。
+
+\sub{两个不相邻的度四顶点}
+它们不能有共同的非邻点。若 $i,j$ 是这样的顶点，$k$ 是共同非邻点，取 $x\in X_{ik}$。数 $x$ 与 $T_j$ 两端点的公共邻点，在含 $j$ 的角点组中共有四个。$j$ 的四个网格已各占一个，故 $X_{ik},X_{ij}$ 间无边。另一方面，$y\in X_{ij}$ 在含 $i$ 的各组应有两个邻点，计数时要从 $1+2$ 中扣除一个端点。四个含 $T_i$ 的网格里，$y$ 的唯一邻点均在 $T_i$ 上。于是这两个邻点只能都在 $X_{ij}$。四个角点形成四环，由第 2 页的对角边限制，这给出了 $i,j$ 的网格，矛盾。
+
+\sheet{7}{全图上界}{为什么 106 个网格仍然太多}
+从这里起假定没有红线，故各线度数至多为四。对点图 $D_p$ 省略下标 $p$。用度数和公式化简，可得 $\Phi=56+14e-2e^2-8n_0-4n_1-2n_3$。我们要证
+\[
+ \boxed{22e+\Phi-2n_2+c\le212}
+ \quad\Longleftrightarrow\quad
+ c\le K=2(e-9)(e-10)+4+4n_0+n_1+n_3.
+\]
+每对计入 $c$ 的顶点间至少有两条长度二的路。删去度零和度一顶点不会删去这些顶点对，且至多删掉 $n_1$ 条边。因此
+\[
+ c\le\min\left\{\left\lfloor\tfrac12\sum_i n_i\binom i2\right\rfloor,\quad
+ \binom{7-n_0-n_1}{2}-e+n_1\right\}.
+\]
+
+\sub{只剩\src{double_hits.py}{九个度序列}}
+列出度数和为偶数的非降序列，去掉右侧小于 $K$ 的情形。余下九行按标号逐点选足后继邻点，每边只在较小端决定一次。按第 6 页末段筛选后，逐对数公共邻点。
+
+\vspace{-4pt}
+\begin{center}
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{rcrrrrr}
+\toprule
+$e$ & 度序列 & $K$ & 生成 & 保留 & 最大 $c$ & 取等 \\
+\midrule
+\input{nine.tex}
+\end{tabular}
+\end{center}
+\vspace{-10pt}
+取等时最小度至少为二。$e=9$ 的 104 张取等图都含一条两端度数为二的边。
+
+\sub{同一网格需要 144 次命中，却至多容纳 126 次}
+对点不等式求和，用第 6 页的重复计数得
+\[
+ 22\cdot9g+\tfrac L2\le 22\cdot9g+L-2\sum_p n_2(p)+\sum_p c_p
+ \le99\cdot212=22\cdot9\cdot106.
+\]
+若 $g=106$，则 $L=0$ 且每点取等。因 $9g<99\cdot10$，必有一点满足 $e_p=9$。由表中取等条件，存在网格 $G$，有相交的一行和一列均为度二。
+
+度二线的每个尖点在两个网格中共命中 16 次，每格至多八次，故一条度二线在本格命中 24 次。\src{patch.zh.md}{行列投影式 (22)} 给出一行在本格的命中数至多是三行的 $a_T$ 之和。各项均至多为八，故三行都为度二。三列同理。这样 $G$ 共需 $6\cdot24=144$ 次命中。但每个格点只有 $e_p+1-2-2\le7$ 个交叉，每次命中两条线，全格至多 $9\cdot7\cdot2=126$ 次，矛盾。故 \key{$g\le105$}。
+
+\sheet{8}{推论与复算}{三角形对数、复算步骤与外部前提}
+记 $n$ 为互不相交且恰有两条边相连的无序三角形对数。仍假定没有红线。沿用\src{four.zh.md}{下界 1,284 的证明}，在 587 个点图代表中先用四线定理删去 100 个，再去掉含红线的 33 个，最后用单点上界删去 33 个。余下 421 个。这里允许 $e_p=11$，无需第 4 页的加强或第 7 页的全图上界。
+
+\sub{用整数表消去网格数}
+用\src{redfree/bound_shapes.txt}{17 行局部表}及\src{redfree/bound_coefficients.txt}{新系数}复算\src{interval.zh.md}{求和式 (38)}。取 $Q=50\,000\,000$、$\alpha=2Q$、$\beta=-798\,250\,814$。点和网格的余量都严格为正，因此
+\[
+ \begin{aligned}
+ Q\cdot2(n-2079+9g)&>9\alpha g+99\beta,\\
+ 100\,000\,000(n-1287)&>173\,169\,414.
+ \end{aligned}
+\]
+由 $2n=3\sum_T a_T$ 得 $3\mid n$，所以 $n\ge1290$。由\src{four.zh.md}{六点计数恒等式}，诱导六边形至少有 $209286+1290=210576$ 个，诱导三棱柱至多有 $(4158-1290)/3=956$ 个。
+
+\sub{两条复算路线}
+进入仓库的 \href{\baseurl{tree}}{\texttt{research/Conway99Crossings}} 目录。单点界和三角形对下界先按\src{clique/README.zh.md}{四线定理第五节}复算结构前提。下列各列从同一目录开始，只需各自的标准库。源程序链接固定在提交 \texttt{3373221}。
+
+\begin{minipage}[t]{.40\linewidth}
+\key{Python 3.10 或以上}\par\vspace{-4pt}
+{\small\linespread{1.1}\selectfont
+\begin{verbatim}
+cd density
+python3 -B check.py
+python3 -B eleven.py
+cd ..
+python3 -B double_hits.py
+python3 -B redfree.py
+\end{verbatim}}
+\end{minipage}\hfill
+\begin{minipage}[t]{.58\linewidth}
+\key{C++20}\par\vspace{-4pt}
+{\small\linespread{1.1}\selectfont
+\begin{verbatim}
+cd density
+g++ -O3 -std=c++20 dense.cpp -o dense
+./dense
+./dense --eleven
+cd ..
+g++ -O3 -std=c++20 double_hits.cpp -o tips
+./tips
+cd incidence
+g++ -O3 -std=c++20 audit.cpp -o audit
+./audit --red-free
+\end{verbatim}}
+\end{minipage}
+
+\src{density/README.zh.md}{单点检查}中，两份 30,670 张行表逐张一致，另一次的 140,388 张行表也逐张一致。\src{double_hits.zh.md}{全图检查}中，\src{double_hits.cpp}{C++} 直接遍历 $2^{21}$ 张七点图。按标号数换算后，两条路线一致，$e=9,10$ 时各有 4,200 和 10,080 张取等图。\src{redfree.zh.md}{三角形对检查}中，点余量下界分别为 704 和 4,165，最小网格余量同为 594。
+
+\sub{无红线结论的适用范围}
+\capline{\href{https://doi.org/10.5281/zenodo.24834119}{Wu 和 Peng 的预印本}与\href{https://github.com/zxcipo753/conway99-symmetry-free-exclusions/tree/v1.1.0}{配套程序}报告已排除红线。本文未独立复跑其六棱柱枚举。采用该结果可解除第 7、8 页的附加假设。保留红线时仍有 $e_p\le11$ 和 $n\ge1284$。}
+
+\capline{网格与交叉计数见 \href{https://github.com/1337isnot1337/conway-99/blob/483b97d5f3799a25b64244ab7a628b11eacfd485/research/grids-and-triangles/grid_intersections.md}{Cinna Davis 的网格笔记}及 \href{https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/proof/}{orda-aska 的交叉计数}。六点恒等式亦见 \href{https://arxiv.org/pdf/2508.03377v2\#page=6}{Reimbayev 的第 3、6 页}。另有\src{grid_bound.zh.md}{只用手算的 107 上界}，其余依赖见\src{README.zh.md}{证明索引}。}
+\end{document}

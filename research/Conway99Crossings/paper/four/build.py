@@ -223,7 +223,7 @@ def portable_text(source, target):
             raise SystemExit("Check the text layer for " + title.title)
 
 
-def main():
+def build_supplement(folder, filename, preparations):
     latex = shutil.which("xelatex")
     if latex is None:
         raise SystemExit("Install XeLaTeX with ctex and Fandol fonts.")
@@ -238,12 +238,12 @@ def main():
         env["PATH"] = os.pathsep.join(p for p in env["PATH"].split(os.pathsep)
                                       if p and os.path.isdir(p))
     env.setdefault("SOURCE_DATE_EPOCH", "1798502400")
-    target = ROOT / "output" / "pdf" / "conway-four-lines-zh.pdf"
-    with tempfile.TemporaryDirectory(prefix="four-lines-") as tmp:
+    target = ROOT / "output" / "pdf" / filename
+    with tempfile.TemporaryDirectory(prefix="conway-note-") as tmp:
         work = Path(tmp)
-        for prepare in (grids, supports, six, tables):
+        for prepare in preparations:
             prepare(work)
-        shutil.copyfile(HERE / "note.tex", work / "note.tex")
+        shutil.copyfile(folder / "note.tex", work / "note.tex")
         for _ in range(2):
             proc = subprocess.run(args + ["note.tex"], cwd=work, env=env,
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -265,6 +265,10 @@ def main():
         target.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(work / "portable.pdf", target)
     print(target)
+
+
+def main():
+    build_supplement(HERE, "conway-four-lines-zh.pdf", (grids, supports, six, tables))
 
 
 if __name__ == "__main__":
