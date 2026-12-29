@@ -41,7 +41,7 @@ int code(Triple t) {
 class Check {
     const bool small;
     const std::string name;
-    const int alpha, beta, b, c, rho, sigma;
+    const int alpha, beta, b, c, rho, sigma, joint;
     int z[7]{};
     int w[7][7][11]{};
     std::map<Key,int> prices;
@@ -63,7 +63,7 @@ class Check {
         std::string extra;
         if (cells>>extra) throw std::runtime_error("extra cell weights");
         std::ifstream tips(prefix+"_tips.txt");
-        const int n=small ? 22 : 471;
+        const int n=small ? 107 : 471;
         for (int i=0; i<n; ++i) {
             Key k;
             int price;
@@ -85,6 +85,8 @@ class Check {
             if (x!=i && x!=j && y!=i && y!=j) avoids[a]|=1u<<h;
         }
         Tally tally;
+        std::array<int,8> by_red{};
+        by_red.fill(std::numeric_limits<int>::min());
         for (unsigned mask=0; mask<(1u<<21); ++mask) {
             unsigned adj[7]{};
             for (unsigned t=mask; t; t&=t-1) {
@@ -117,11 +119,20 @@ class Check {
             if (!ok) continue;
             if (!small && n[2]==4 && n[4]==2 && n[6]==1) --common;
             int lhs=alpha*std::popcount(mask)+(b+c)*phi-4*c*n[2]+2*c*common
-                    +(rho-sigma)*n[6]-value;
+                    +rho*n[6]-value;
+            by_red[n[6]]=std::max(by_red[n[6]],lhs-beta);
+            lhs-=sigma*n[6]+joint*(n[6]==2);
             if (lhs>beta) throw std::logic_error("point mask " + std::to_string(mask));
             tally.add(beta-lhs);
         }
-        tally.report(name+" points",1106813,small ? 31521 : 105,0);
+        if (small) {
+            std::cout << "S: maximum excess before red correction:";
+            for (int r=0; r<=7; ++r)
+                if (by_red[r]!=std::numeric_limits<int>::min())
+                    std::cout << ' ' << r << '=' << by_red[r];
+            std::cout << '\n';
+        }
+        tally.report(name+" points",1106813,small ? 35091 : 105,0);
     }
 
     void grids() {
@@ -129,17 +140,14 @@ class Check {
         for (int num=0; num<15625; ++num) {
             int t=num, rhs=0, sides=0;
             Triple a[2]{};
-            bool full=false;
             for (auto& side : a) {
-                int red=0, two=0;
+                int red=0;
                 for (int& d : side) {
                     d=degrees[t%5];
                     t/=5;
                     red+=d==6;
-                    two+=d==2;
                     rhs+=z[d]*3*std::min(2,d)*(12-2*d)/d;
                 }
-                if (small && two==0) full=true;
                 if (red>=2) {
                     rhs+=3*rho*red;
                     ++sides;
@@ -155,8 +163,7 @@ class Check {
                 int own=a[side][i], across=a[1-side][j];
                 Key key{std::min(r,s),std::max(r,s),side^(r>s),own,across};
                 int& v=price[side][i][j];
-                if (full) v=z[own];
-                else if (auto it=prices.find(key); it!=prices.end()) {
+                if (auto it=prices.find(key); it!=prices.end()) {
                     used.insert(key);
                     v=it->second;
                 }
@@ -187,14 +194,14 @@ class Check {
             tally.add(rhs-lhs);
         }
         if (used.size()!=prices.size()) throw std::logic_error("unused tip price");
-        tally.report(name+" grids",small ? 15625 : 15456,small ? 12118 : 0,small ? 0 : 9);
+        tally.report(name+" grids",small ? 15625 : 15456,small ? 2081 : 0,small ? 0 : 9);
     }
 
 public:
     explicit Check(bool first) :
         small(first), name(small ? "small" : "bound"), alpha(small ? 80 : 100000),
         beta(small ? 768 : 972693), b(small ? 2 : 1597), c(small ? 2 : 3506),
-        rho(small ? 0 : 7840), sigma(small ? 56 : 0) {
+        rho(small ? 0 : 7840), sigma(small ? 40 : 0), joint(small ? 32 : 0) {
         z[1]=small ? 2 : 5103;
         z[2]=b;
         z[4]=small ? 0 : 790;
@@ -207,11 +214,15 @@ public:
         points();
         grids();
         if (small) {
-            if (c<=0 || sigma<=0 || 99*beta+3*sigma*6!=9*alpha*107)
+            // With at most two red lines there is at most one intersection.
+            if (sigma<0 || joint<0 || 99*beta+6*sigma+joint>=9*alpha*106)
+                throw std::logic_error("two red lines");
+            // At most half the red incidences can give distinct double points.
+            if (c<=0 || sigma<=0 || 99*beta+18*sigma+9*joint!=9*alpha*107)
                 throw std::logic_error("exceptional case");
             // Under equality see the involution constructed in grid106.md.
             static_assert((90-14+4*(9-1))%7!=0);
-        } else if (sigma!=0 || 11*beta>=107*alpha) {
+        } else if (sigma!=0 || joint!=0 || 11*beta>=107*alpha) {
             throw std::logic_error("ordinary case");
         }
     }
@@ -221,5 +232,5 @@ public:
 int main() {
     Check(true).run();
     Check(false).run();
-    std::cout << "Both sets of local inequalities for the 106 bound hold.\n";
+    std::cout << "Local inequalities hold for 106 grids, or 105 with at most two red lines.\n";
 }

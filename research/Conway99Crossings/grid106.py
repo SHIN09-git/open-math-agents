@@ -28,6 +28,7 @@ class Certificate:
     c: int
     rho: int
     sigma: int
+    joint: int
     z: dict
     improved: bool
 
@@ -64,18 +65,13 @@ class Certificate:
             if not 0 <= k <= 10:
                 raise ValueError("crossing count")
             w += self.cells[d[i], d[j]][k]
+        r = d.count(6)
         lhs = (self.alpha*e + self.b*phi + self.c*(phi - 4*d.count(2) + 2*count)
-               + (self.rho - self.sigma)*d.count(6) - w)
+               + (self.rho - self.sigma)*r - self.joint*(r == 2) - w)
         return self.beta - lhs
 
     def grid_slack(self, rows, cols):
-        # For the small certificate outside the 2-by-2 case, charge each
-        # hit its full z. Only degrees 1 and 2 have positive z there.
-        full = self.name == "small" and (2 not in rows or 2 not in cols)
-
         def tip(side, own, across):
-            if full:
-                return self.z[own]
             key = rows, cols, side, own, across
             if key in self.tips:
                 self.used.add(key)
@@ -104,6 +100,7 @@ class Certificate:
 def points(certs):
     fixed = 0
     hist = {t.name: Counter() for t in certs}
+    by_red = {}
     for d in multisets((0,) + DEGREES, 7):
         if sum(d) % 2:
             continue
@@ -125,9 +122,14 @@ def points(certs):
                 if slack < 0:
                     raise ValueError(("point", t.name, d, edges, slack))
                 hist[t.name][slack] += size
+                if t.name == 'small':
+                    r = d.count(6)
+                    score = t.sigma*r + t.joint*(r == 2) - slack
+                    by_red[r] = max(by_red.get(r, score), score)
     if fixed != 11657:
         raise ValueError(fixed)
     print("Point graphs with degrees in fixed order:", fixed)
+    print("S: maximum excess before red correction:", dict(sorted(by_red.items())))
     for name, h in hist.items():
         print(name, "labeled points / minimum slack / tight:", sum(h.values()), min(h), h[0])
         if sum(h.values()) != 1106813:
@@ -155,18 +157,24 @@ def grids(certs):
 
 
 if __name__ == "__main__":
-    small = Certificate("small", 80, 768, 2, 2, 0, 56,
+    small = Certificate("small", 80, 768, 2, 2, 0, 40, 32,
                         {1: 2, 2: 2, 3: 0, 4: 0, 6: 0}, False)
-    bound = Certificate("bound", 100000, 972693, 1597, 3506, 7840, 0,
+    bound = Certificate("bound", 100000, 972693, 1597, 3506, 7840, 0, 0,
                         {1: 5103, 2: 1597, 3: 0, 4: 790, 6: 0}, True)
     points((small, bound))
     grids((small, bound))
-    if not (bound.sigma == 0 and 11*bound.beta < 107*bound.alpha):
+    if not (bound.sigma == bound.joint == 0 and 11*bound.beta < 107*bound.alpha):
         raise ArithmeticError("ordinary grids")
-    if not (small.sigma > 0 and small.c > 0 and
-            99*small.beta + 3*small.sigma*6 == 9*107*small.alpha):
+    # A point on exactly two red lines uses two incidences and one pair.
+    for red in range(7):
+        joint = min(3*red//2, comb(red, 2))
+        top = 99*small.beta + 3*small.sigma*red + small.joint*joint
+        if top//(9*small.alpha) > (105 if red <= 2 else 106 if red < 6 else 107):
+            raise ArithmeticError("red-line bound")
+    if small.c <= 0 or top != 9*107*small.alpha:
         raise ArithmeticError("exceptional grid")
     # For equality in the exceptional case see the involution in grid106.md.
     if ((90-14) + 4*(9-1)) % 7 == 0:
         raise ArithmeticError("trace obstruction")
+    print("At most 105 grids with at most two red lines.")
     print("Ordinary case below 107. Exceptional case at most 107, equality fails the trace test.")

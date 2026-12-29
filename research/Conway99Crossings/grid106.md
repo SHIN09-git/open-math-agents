@@ -8,7 +8,7 @@ $$
 \boxed{g\le106.}
 $$
 
-The argument allows red lines. It is independent of the four-line theorem, the pointwise grid bound and any external exclusion of red lines. If there are no red lines, a [separate argument](double_hits.md) gives $g\le105$. [Wu and Peng](https://doi.org/10.5281/zenodo.24834119) and their [companion code](https://github.com/zxcipo753/conway99-symmetry-free-exclusions/tree/v1.1.0) report a bound of 108 and the exclusion of red lines. Their six-prism computation has not been rerun here.
+**If there are at most two red lines, then $g\le105$.** Thus 106 grids require at least three red lines. The argument is independent of the four-line theorem, the pointwise grid bound and any external exclusion of red lines. The case of at most two red lines also avoids the corner enumeration. With no red lines a [shorter argument](double_hits.md) needs only nine degree sequences. [Wu and Peng](https://doi.org/10.5281/zenodo.24834119) and their [companion code](https://github.com/zxcipo753/conway99-symmetry-free-exclusions/tree/v1.1.0) report a bound of 108 and the exclusion of red lines. Their six-prism computation has not been rerun here.
 
 The step from [107](grid107.md) to 106 has two parts. In the ordinary case, lower the repetition limit from twelve to ten for one point graph and separate the unused hits by line degree. If a grid has at least two red rows and two red columns, first retain the bound of 107, then show that equality would force an impossible automorphism.
 
@@ -62,39 +62,53 @@ $$
 
 For $d=1,2,3,4,6$ this gives $30,24,12,6,0$ respectively. Allocating $a(d_T)$ to each grid on $T$ recovers its total allowance.
 
+Let $J$ count points on exactly two red lines. Write brackets for the indicator of a condition, so $J=\sum_p[r_p=2]$. Each of these points uses two red incidences and specifies a distinct pair of intersecting red lines. Therefore
+
+$$
+J\le\min\left(\left\lfloor3R/2\right\rfloor,\binom R2\right).
+$$
+
 Section 5 checks the next two inequalities with integers.
 
 $$
 \alpha e_p+b\Phi_p+c\bigl(\Phi_p-4n_2(p)+2\bar c_p\bigr)
-+(\rho-\sigma)r_p-W_p\le\beta, \tag{2}
++(\rho-\sigma)r_p-\nu[r_p=2]-W_p\le\beta, \tag{2}
 $$
 
 $$
 W_G\le3\rho C_G+\sum_{T\subset G}z_{d_T}\bigl(a(d_T)-h_G(T)\bigr). \tag{3}
 $$
 
-| Table | $\bar c_p$ | $\alpha$ | $\beta$ | $b$ | $c$ | $\rho$ | $\sigma$ | $(z_1,z_2,z_3,z_4,z_6)$ |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| [S](grid106/small_cells.txt) | $c_p$ | 80 | 768 | 2 | 2 | 0 | 56 | $(2,2,0,0,0)$ |
-| [B](grid106/bound_cells.txt) | $c_p-\delta_p$ | 100000 | 972693 | 1597 | 3506 | 7840 | 0 | $(5103,1597,0,790,0)$ |
+| Table | $\bar c_p$ | $\alpha$ | $\beta$ | $b$ | $c$ | $\rho$ | $\sigma$ | $\nu$ | $(z_1,z_2,z_3,z_4,z_6)$ |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [S](grid106/small_cells.txt) | $c_p$ | 80 | 768 | 2 | 2 | 0 | 40 | 32 | $(2,2,0,0,0)$ |
+| [B](grid106/bound_cells.txt) | $c_p-\delta_p$ | 100000 | 972693 | 1597 | 3506 | 7840 | 0 | 0 | $(5103,1597,0,790,0)$ |
 
 S applies to every grid. In B, (3) requires that the grid does not have both at least two red rows and at least two red columns. An individual difference in (3) can be negative, but the sum of all such differences at degree $d$ is $L_d$. Both tables have $z_2=b$ and $0\le z_d\le b+c$. Whenever the chosen table applies throughout, sum (2) and use (3) to bound $\sum_G W_G$ from above. This gives
 
 $$
 \begin{aligned}
-99\beta &\ge 9\alpha g-3\sigma R
+99\beta &\ge 9\alpha g-3\sigma R-\nu J
 +c\left(L_2-4\sum_p n_2(p)+2\sum_p\bar c_p\right)
 +\sum_{d>0,\ d\ne2}(b+c-z_d)L_d\\
-&\ge 9\alpha g-3\sigma R+c\sum_p(2\bar c_p-B_p)\\
-&\ge 9\alpha g-3\sigma R.
+&\ge 9\alpha g-3\sigma R-\nu J+c\sum_p(2\bar c_p-B_p)\\
+&\ge 9\alpha g-3\sigma R-\nu J.
 \end{aligned} \tag{4}
 $$
 
 The second step uses (1). Since $c>0$, equality between the two ends requires $B_p=2\bar c_p$ at every point.
 
-## 3. The ordinary case and the remaining equality
+## 3. The global count and the remaining equality
 
-If B applies throughout, (4) gives
+Apply S, which is always valid. Equation (4) gives
+
+$$
+\boxed{720g\le76032+120R+32J\le76032+168R.} \tag{5}
+$$
+
+If $R\le2$, then $J\le1$. The middle expression in (5) is at most $76304$, less than $720\cdot106=76320$. Thus at most two red lines imply $g\le105$. This implication needs only the basic bound $B_p\le2c_p$.
+
+Now allow any number of red lines. If B applies throughout, (4) gives
 
 $$
 100000g\le11\cdot972693=10699623<10700000,
@@ -102,10 +116,10 @@ $$
 
 so $g\le106$.
 
-Otherwise a grid $G$ has at least two red rows and at least two red columns. Any crossing would hit a red line, so nothing crosses $G$. By the [lemma in Section 2 of the 107 bound](grid107.md), this and the colouring lemma force all red lines to lie in $G$. Thus $R\le6$. Apply S to get
+Otherwise a grid $G$ has at least two red rows and at least two red columns. Any crossing would hit a red line, so nothing crosses $G$. By the [lemma in Section 2 of the 107 bound](grid107.md), this and the colouring lemma force all red lines to lie in $G$. Thus $R\le6$. Apply (5) to get
 
 $$
-720g\le99\cdot768+168R\le77040=720\cdot107.
+720g\le76032+168R\le77040=720\cdot107.
 $$
 
 If $g=107$, then $R=6$, all six lines of $G$ are red and $B_p=2c_p$ at every point. We rule out this equality next.
@@ -122,7 +136,7 @@ Every point outside $G$ has a unique neighbour in $G$. Let $F_p$ be the ten poin
 - Suppose $p,q$ are adjacent in $G$. For $x\in F_q$, one of its two common neighbours with $p$ is $q$ and the other lies in $F_p$. By symmetry the edges between these sets form a perfect matching. The red line containing $pq$ spans a grid with each of the five exterior lines through $q$. In this grid a pair of mates on the $q$ side is matched to a pair of mates on the $p$ side. Interchanging mates on both sides preserves these edges.
 - Suppose $p,q$ are nonadjacent in $G$. Both common neighbours of $x\in F_q$ and $p$ lie in $F_p$. Take $T$ containing $qx$. As all twenty choices occur, there exist $U,V$ giving repetitions with $T$ as above. Each of the two line pairs gives a matching of the mates on $T$ to the mates on $U$ or on $V$. This exhausts both neighbours in $F_p$ of each exterior point of $T$. These edges are again preserved under the simultaneous interchange.
 
-Hence $S$ is an automorphism. Write $S$ also for its permutation matrix and $A$ for the adjacency matrix. Then $\operatorname{tr}S=9$ and $\operatorname{tr}(SA)=90$, since each exterior point moves to a neighbour. By $A^2+A=12I+2J$ the only possible eigenvalues on the orthogonal complement of the constants are $3,-4$. As $S$ commutes with $A$ and $S^2=I$, its traces $x,y$ on these two eigenspaces are integers. Removing the constant contribution gives
+Hence $S$ is an automorphism. Write $S$ also for its permutation matrix and $A$ for the adjacency matrix. Then $\operatorname{tr}S=9$ and $\operatorname{tr}(SA)=90$, since each exterior point moves to a neighbour. By $A^2+A=12I+2\mathbf1\mathbf1^\top$ the only possible eigenvalues on the orthogonal complement of the constants are $3,-4$. As $S$ commutes with $A$ and $S^2=I$, its traces $x,y$ on these two eigenspaces are integers. Removing the constant contribution gives
 
 $$
 x+y=8,\qquad 3x-4y=76.
@@ -134,6 +148,15 @@ This yields $7x=108$, a contradiction. $\square$
 
 **Points.** In the cell files [S](grid106/small_cells.txt) and [B](grid106/bound_cells.txt) each line gives $\min(i,j),\max(i,j)$ and eleven weights for $k=0,\ldots,10$. Python fixes the degrees in nondecreasing order, [chooses neighbours successively](double_hits.py) and uses $m_p=\binom{e_p}2-\sum_{T\ni p}\binom{d_T}2$. The two restrictions of Section 1 leave 11,657 graphs in this order. Restoring labels using degree multiplicities gives the same counts as the C++ loop over all $2^{21}$ edge sets. C++ counts disjoint edges directly at each edge, giving $2m_p$ in total.
 
+For S, omit $-\sigma r_p-\nu[r_p=2]$ in (2) and subtract $\beta$ from the left side. Grouping these differences by the number of red lines explains why intersections are counted separately.
+
+| $r_p$ | 0 | 1 | 2 | 3 | 7 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Maximum difference | 0 | 40 | 112 | 72 | −768 |
+| $\sigma r_p+\nu[r_p=2]$ | 0 | 40 | 112 | 120 | 280 |
+
+No other $r_p$ occurs among the point graphs tested.
+
 **Grids.** Move the hits in (3) to the left. Each hit contributes $z_{d_T}$. For every directional tip $(T,q)$ take a nonnegative integer $\lambda(T,q)$. Change the contribution per hit to $z_{d_T}-\lambda(T,q)$ and add back $\lambda(T,q)u_T$ once. This gives an upper bound since there are at most $u_T$ hits at that tip in this grid. There are eighteen terms to add back, one row tip and one column tip per cell.
 
 Maximize independently at each cell. Let $x$ crossings centred there hit the other two rows, and $y$ hit the other two columns. Take nonnegative integers $x,y$ with $x+y\le10$. Require $x=0$ if either other row is red and $y=0$ if either other column is red. Let $s$ sum $z-\lambda$ on the two target rows in the current column, and $t$ on the two target columns in the current row. Take
@@ -144,7 +167,7 @@ $$
 
 Check that the nine maxima plus the eighteen terms above are at most $3\rho C_G+\sum_{T\subset G} z_{d_T}a(d_T)$. C++ tries every split. At fixed $k=x+y$, Python assigns all $k$ crossings to the allowed direction with the better coefficient by linearity. If both directions are forbidden only $k=0$ is allowed.
 
-**Tip files.** Sort row and column degrees separately and put the lexicographically smaller triple first, breaking ties either way. The [22 entries for S](grid106/small_tips.txt) and [471 for B](grid106/bound_tips.txt) give these two triples, the side (0 for the first, 1 for the second), the degree of the line, the transverse degree and $\lambda$. Count repeated degrees with multiplicity. Unlisted terms vanish with one exception. For S, if there is no intersection of a degree-two row and a degree-two column, set $\lambda=z_{d_T}$ at every tip. Indeed the only positive weight in S is $w(2,2,6)=8$, and its only positive $z$ occur at degrees one and two, both with $a(d)=3u_T$.
+**Tip files.** Sort row and column degrees separately and put the lexicographically smaller triple first, breaking ties either way. The [107 entries for S](grid106/small_tips.txt) and [471 for B](grid106/bound_tips.txt) give these two triples, the side (0 for the first, 1 for the second), the degree of the line, the transverse degree and $\lambda$. Count repeated degrees with multiplicity. Unlisted values are zero in both tables.
 
 For example the first entry `111 222 0 1 2 820` in B assigns $\lambda=820$ to every row tip when all rows have degree one and all columns degree two. The column tips have price zero. Thus $s=2(5103-820)=8566$ and $t=2\cdot1597=3194$. Each maximum occurs at $(x,y)=(10,0)$ and equals $85660-30055=55605$. We get
 
@@ -157,12 +180,12 @@ The slack 9 here is the smallest in the grid check for B.
 
 | Table | Labeled point graphs | Tight in (2) | Grid patterns | Ordered assignments | Tight ordered grid bounds | Minimum grid slack |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| S | 1,106,813 | 31,521 | 630 | 15,625 | 12,118 | 0 |
+| S | 1,106,813 | 35,091 | 630 | 15,625 | 2,081 | 0 |
 | B | 1,106,813 | 105 | 615 | 15,456 | 0 | 9 |
 
 There are 35 multisets of degrees per parallel triple, giving 630 patterns up to exchange of rows and columns. B omits the 15 patterns treated separately in Section 3, accounting for 169 ordered assignments. Tightness concerns only the bounds tested and makes no assertion of realizability.
 
-Linear and integer programming helped find the weights. Verification needs only the standard libraries and the text files in this repository. Run either route in this directory. The first step checks the [corner lemma](density/opposite.md) and the second checks the two local inequalities. The graph reductions and the construction in Section 4 are mathematical arguments.
+Linear and integer programming helped find the weights. Verification needs only the standard libraries and the text files in this repository. Run either route in this directory. The first step checks the [corner lemma](density/opposite.md) and the second checks the two local inequalities. Only the second step is needed for the case of at most two red lines. The graph reductions and the construction in Section 4 are mathematical arguments.
 
 ```sh
 python3 -B density/opposite.py
