@@ -1,4 +1,4 @@
-"""Build the eight-page Chinese note on the last four tables and the grid bound."""
+"""Build the ten-page Chinese note on the last four tables and the grid bound."""
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 import sys
@@ -22,6 +22,7 @@ def load(name, path):
 
 art = load("note_art", HERE.parent / "four" / "build.py")
 proof = load("block_certificate", NINE / "four.py")
+sign = load("sign_certificate", NINE / "endpoints.py")
 INK, SEA, RUST, QUIET, RULE, MIST = art.INK, art.SEA, art.RUST, art.QUIET, art.RULE, art.MIST
 edge, label, node = art.edge, art.label, art.node
 
@@ -134,6 +135,55 @@ def tables(work):
     (work / "counts.tex").write_text("\n".join(lines)+"\n", encoding="ascii")
 
 
-PREPARE = (graphs, choices, tables)
+def partitions(work):
+    c = sheet(work, "partitions", 103)
+    for x in (160, 320):
+        edge(c, (x, 3), (x, 100), RULE, .6)
+    for partner in (1, 2, 3):
+        x = 80 + 160*(partner-1)
+        pts = [(x-34, 82), (x+34, 82), (x-34, 36), (x+34, 36)]
+        left, right = (i for i in (1, 2, 3) if i != partner)
+        edge(c, pts[left], pts[right], RUST, 2)
+        if partner == 3:
+            edge(c, pts[0], pts[partner], art.HexColor("#FFFFFF"), 6)
+        edge(c, pts[0], pts[partner], SEA, 2)
+        for j, pos in enumerate(pts):
+            same = j in (0, partner)
+            node(c, pos, j, SEA if same else RUST, 10, MIST if same else None)
+        label(c, (x, 8), f"0{partner}  |  {left}{right}", INK, 11)
+    c.save()
+
+
+def endpoint_table(work):
+    # Recompute the breakdown by partner, including the joint row tests.
+    rows = []
+    for k, table in enumerate(sign.inputs(), 1):
+        if len(set(table[sign.SHARED])) != 4:
+            raise ValueError("shared group contains duplicate rows")
+        values = [tuple(map(sign.pack, block)) for block in table]
+        base = sign.reduce_rows(sign.initial(table), values)
+        if base is None:
+            raise ValueError("unexpected rejection before the sign test")
+        active = []
+        for label0 in (4, 5):
+            count, options = sign.signings(table, values, label0, False)
+            live = [s for s in options if sign.reduce_rows(base, values, s) is not None]
+            active.append(live)
+            partners = [sign.partition(s) for s in live]
+            row = [k, label0, count, len(options), len(live), *(partners.count(i) for i in (1, 2, 3))]
+            rows.append(" & ".join(map(str, row)) + r" \\")
+        trials = 0
+        for y in active[0]:
+            for z in active[1]:
+                if sign.partition(y) != sign.partition(z):
+                    trials += 1
+                    if sign.reduce_rows(base, values, y, z) is not None:
+                        raise ValueError("a sign pair survived")
+        if trials != (60 if k <= 2 else 0):
+            raise ValueError("unexpected number of compatible pairs")
+    (work / "signs.tex").write_text("\n".join(rows)+"\n", encoding="ascii")
+
+
+PREPARE = (graphs, choices, tables, partitions, endpoint_table)
 if __name__ == "__main__":
-    art.build_supplement(HERE, "conway-grid99-zh.pdf", PREPARE, pages=8)
+    art.build_supplement(HERE, "conway-grid99-zh.pdf", PREPARE, pages=10)
