@@ -10,6 +10,8 @@ $$
 
 Consequently a 99-graph with $n\le1287$ would contain a red line. Its 36 exterior neighbours would induce six disjoint triangular prisms. Each grid on the line supplies one prism. There is no edge between different prisms since each vertex of one already has its unique neighbour in the other grid on the red line.
 
+The [twenty-line proof by hand](red_cube.md) gives $n\ge1350$ when a red line exists, excluding that possibility. Combined with the computation on this page this gives $n\ge1290$ unconditionally.
+
 [Wu and Peng's preprint](https://doi.org/10.5281/zenodo.24834119) and [associated code v1.1.0](https://github.com/zxcipo753/conway99-symmetry-free-exclusions/tree/v1.1.0) report an exclusion of this six-prism configuration. Invoking that result removes the extra hypothesis here. The large computation in that work has not been independently replayed in this directory. The [bound of 1,284](four.md) allows red lines and can be checked separately.
 
 ## 1. Point and grid tests
