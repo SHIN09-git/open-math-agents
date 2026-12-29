@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,unicode-math,booktabs,graphicx,xcolor}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=17pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{192E42}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{rust}{HTML}{A43D18}
+\definecolor{quiet}{HTML}{4B5F72}
+\definecolor{rulegray}{HTML}{BBCBCF}
+\definecolor{mist}{HTML}{EAF5F2}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Conway 99 图中的四线限制},
+  pdfsubject={三角形对的下界与六点诱导子图计数},
+  pdfauthor={计算机辅助证明补充稿},pdfdisplaydoctitle=true}
+\newcommand{\baseurl}[1]{https://github.com/SHIN09-git/open-math-agents/#1/c546db4c73ca2e906a42686f1a797f3d683e9fe7/research/Conway99Crossings}
+\newcommand{\src}[2]{\href{\baseurl{blob}/#1}{#2}}
+\makeatletter
+\def\ps@note{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\color{quiet}%
+    \textbf{\color{sea}CONWAY 99}\quad\textbar\quad 四线限制\hfil \rightmark}%
+    \vskip5pt{\color{rulegray}\hrule height .5pt}}}
+  \def\@oddfoot{\hbox to\textwidth{\sffamily\small\color{quiet}%
+    计算机辅助证明补充稿\quad\textbar\quad 2026 年 12 月 29 日\hfil
+    \textbf{\color{sea}\thepage}\, / 8}}
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\raggedbottom
+\linespread{1.27}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.06}
+\newcommand{\opening}[2]{\markright{#2}\pdfbookmark[1]{#2}{page#1}}
+\newcommand{\sheet}[3]{\clearpage\opening{#1}{#2}%
+  {\sffamily\bfseries\LARGE\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{8pt}{\large\sffamily\bfseries\color{sea}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\textbf{\sffamily\color{sea}#1}}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\newcommand{\capline}[1]{\par{\small\color{quiet}#1\par}}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}%
+  \noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\casehead}[1]{\par\addvspace{6pt}{\normalsize\sffamily\bfseries
+    \color{sea}代表 #1\quad{\color{rulegray}\leaders\hrule height .5pt\hfill}\kern0pt\par}}
+\begin{document}
+\opening{1}{问题与结论}
+{\sffamily\bfseries\fontsize{24}{32}\selectfont\color{ink}Conway 99 图中的四线限制\par}
+{\sffamily\large\color{quiet}三角形对的下界与六点诱导子图计数\par}
+\medskip
+
+假设存在强正则图 $\Gamma=\operatorname{srg}(99,14,1,2)$。它有 99 个点，每点度数为 14，相邻两点恰有一个公共邻点，不相邻的不同两点恰有两个。以下结论都以此为前提，不假设对称性。
+
+称三角形为\key{线}。每条边恰在一条线上，故任一点 $p$ 的十四个邻点恰好配成七对。称每对为一条过 $p$ 的线的两个端点。称诱导的 $3\times3$ 车图为\key{网格}，同行或同列的两格相邻。以过 $p$ 的七条线为顶点，两条线同在某个网格中就连边，得到图 $D_p$。
+
+\band{\key{四线定理}\quad 任一点 $p$ 处都有 $\omega(D_p)\le 3$。换言之，任取过 $p$ 的四条线，总有两条不共网格。\\[4pt]
+\key{计数推论}\quad 记 $n$ 为互不相交且恰有两条边相连的无序三角形对数。记 $L$ 和 $P$ 为诱导六边形数和诱导三棱柱数。则
+\[
+n\ge 1\,284,\qquad L\ge 210\,570,\qquad P\le 958 .
+\]}
+\fig{grids}
+\capline{左图中 $ij$ 是端点 $a_i,b_j$ 在 $p$ 之外的公共邻点，弧线补全每行每列的三角形。右图是假想的四条线，六条边表示六个网格。同色的两条边没有公共端点。}
+
+\sub{为什么两条线至多确定一个网格}
+过 $p$ 的不同线各取一个端点 $a_i,b_j$，二者不相邻。它们除 $p$ 外的公共邻点叫作\key{角点}。角点不与 $p$ 相邻，否则 $p$ 的邻域就不再是七条孤立的边。每个角点在这个邻域里恰有两个邻点。二者若来自同一条线，它们就会同时以 $p$ 和该角点为公共邻点，违反相邻点对的条件。因此 $\binom72\cdot4=84$ 个角点互异，恰好覆盖 $p$ 的全部非邻点。若两线共网格，另外四格只能是它们的四个角点。
+
+\key{网格外的每个点恰有一个邻点在网格内。}格内任意两点的公共邻点已经齐全，外点至多看见一格。九格各有十条边通向外部，正好对应九十个外点。
+
+\capline{第 2 至 5 页给出四线定理及整数证据。第 6 页调用前文的求和引理，第 7 页直接推导六点计数。复算命令和证明来源见第 8 页。}
+
+\sheet{2}{从六个网格到十二个角点}{四条线迫使另三条线的角点排成环}
+反设 $D_p$ 有四点团。把团中的四条线记为集合 $S$，余下三条记为集合 $T$。按一个角点所见的两个端点来自哪些线，把角点分成 $X,Y,Z$ 三类。表中后三列给出每个点在各类中的邻点数。
+
+\begin{center}
+\begin{tabular}{clrrrr}
+\toprule
+类 & 两条线的来源 & 点数 & 邻点在 $X$ & 在 $Y$ & 在 $Z$\\
+\midrule
+$X$ & 都在 $T$ & 12 & 2 & 4 & 6\\
+$Y$ & 各一条 & 48 & 1 & 8 & 3\\
+$Z$ & 都在 $S$ & 24 & 3 & 6 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{先数每个点在六个正方形中的邻点}
+$Z$ 分成六个正方形，每个正方形由相应网格内的四个角点组成。一个 $X$ 点在六个网格中都看不见端点，故在每个正方形中各看见一点。一个 $Y$ 点在包含它的 $S$ 侧标号的三个网格中已经看见端点，只在另外三个正方形中各看见一点。
+
+一个 $Z$ 点在本正方形中看见两点。它在与本组共用一个标号的四个网格中已看见端点，在余下的正方形中恰看见一点。因此\key{标号互补的两个正方形之间恰有一个完美匹配}。
+
+\sub{再利用公共邻点数补全表格}
+设角点 $v$ 看见 $T$ 的 $t$ 个端点，在 $X,Y,Z$ 中分别看见 $a,b,c$ 个点。对 $T$ 的六个端点逐一数与 $v$ 的公共邻点，共计 $12-t$ 次。所见端点的配偶关系贡献 $t$ 次，每个 $X$ 邻点贡献两次，每个 $Y$ 邻点贡献一次。故
+\[
+ a+b+c=12,\qquad 2a+b=12-2t,\qquad a=c-2t .
+\]
+三类点分别有 $t=2,1,0$，代入即得全表。特别地，$X$ 的内部度数恒为二，因而它是若干个互不相交的环。记 $p$、$T$ 的六个端点和 $X$ 诱导的十九点图为 $H$。
+
+\fig{supports}
+\capline{两张图画出通过第 3 页匹配检查的两种 $H$ 在 $X$ 上的边。编号规则见第 5 页。斜线前后分别为可行的划分多重集数和匹配组合数。开始枚举时允许所有环长，不预设图中的四环。}
+
+\sub{两张图的区别在哪里}
+把线的标号暂时忘掉，两个图里的 $X$ 都由三个四环组成。但左图的每个环都只用一对线的角点，右图只有第一个环如此。例如右图中的 $4,6,11,10$ 在同一环上，其中 $4,6$ 属于第 1、2 条线，$11,10$ 属于第 2、0 条线。这说明为什么确定 $H$ 时必须保留角点与端点之间的边。
+
+\sheet{3}{有限枚举}{从六次划分恢复六个正方形}
+对任意已确定的诱导子图 $F$ 及不同顶点 $u,v$，必须有
+\begin{equation}
+|N_F(u)\cap N_F(v)|+[u\sim v]\le 2. \tag{1}
+\end{equation}
+方括号在条件成立时等于一，否则为零。遍历 $X$ 上所有简单二正则图，补上 $H$ 中已知的边，按式 (1) 筛选。允许任意排列 $T$ 的三条线，独立交换每条线的两个端点。每个轨道保留一个代表。这里只重排标号。
+
+\sub{每对角点要在一起出现几次}
+每个 $z\in Z$ 给出一个三元组 $B_z=N(z)\cap X$。同一正方形的四个三元组将 $X$ 恰好划分一次。对不同的 $x,y\in X$，含有这两个点的三元组数恰为
+\begin{equation}
+q(x,y)=2-[x\sim y]-|N_H(x)\cap N_H(y)|. \tag{2}
+\end{equation}
+这是等式，因为 $Y$ 中每点只看见一个 $X$ 点，$S$ 的端点看不见 $X$。所以 $H$ 外的公共邻点全部在 $Z$ 中，所需次数只能是零、一或二。
+
+先要求三元组 $B$ 对每个 $v\in H$ 满足 $|N_H(v)\cap B|+[v\in B]\le2$。取四个不交三元组，试遍三种对角配法。若 $x$ 在某个三元组里已有两个邻点，含 $x$ 的格必须与该格相对，否则违反式 (1)。
+
+每次选一对尚未满足式 (2) 的点，试遍含有此对且没有任何一对超额的划分。任何补全方案中必有这种划分，故不会遗漏。每个 $x$ 的需求之和为 $2\cdot11-2-2\cdot3-2=12$，依次扣除了两条边、两个端点各自邻接的另外三个角点、两条经 $X$ 邻点的两步路径。共有 $12\cdot12/2=72$ 对需求，每次填入 $4\binom32=12$ 对。允许重复使用划分，最终每个六次划分的多重集只保留一次。
+
+\sub{逐对匹配，再给四条线分配端点}
+遍历六个正方形的所有配对。对每对正方形，把四格各编号为 $0,1,2,3$。两边的三元组为 $B_i,C_j$，对角格分别为 $i\oplus k,j\oplus l$，其中 $\oplus$ 是按位异或，$k,l$ 各取 $1,2,3$。遍历 $4!$ 种匹配 $i\mapsto m(i)$。对两格及对 $x\in X$ 与第一格应用式 (1) 得
+\[
+\begin{aligned}
+ |B_i\cap C_j|+[j=m(i)]&+[j\notin\{m(i),m(i\oplus k)\}]\\
+ &+[j\notin\{m(i),m(i)\oplus l\}]\le2,\\
+ |N_H(x)\cap B_i|+1&-[x\in B_{i\oplus k}]+[x\in C_{m(i)}]\le2.
+\end{aligned}
+\]
+第二边作同样检查。第一式末两项分别数经过两侧正方形的两步路径。第二式的 $1-[x\in B_{i\oplus k}]$ 计入直接相邻或经侧邻格的两步路径。
+
+每条线从三对正方形中各取一个，用三位串记录。两条线恰有一个共同正方形，故对应串相差两位。四条线必取全体偶校验串或全体奇校验串。两种都试。每格所见的两个端点由行和列指定。逐线遍历方向和两侧的指派，仅固定该线在首个正方形中 0 号格所见端点的名字。两条线在同一正方形中必须一条用行、一条用列。若某个端点与某个 $X$ 点已有三个公共邻点，则立即排除。
+
+\sheet{4}{谱条件与整数证据}{把最后 192 张图归为四类}
+补上 $S$ 的八个端点，得到一个 51 点诱导子图 $F$。它包括 $p$、全部十四个端点、十二个 $X$ 点和二十四个 $Z$ 点。对每对顶点再次检查式 (1)。
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+检查阶段 & 数量\\
+\midrule
+满足式 (1) 的带标号十九点图 $H$ & 483,041\\
+允许重排三条线并交换端点后的代表 & 10,544\\
+可排成正方形的划分数之和 & 10,146,732\\
+能完成六次划分的 $H$ 代表 & 312\\
+满足式 (2) 的六次划分多重集 & 2,696\\
+存在互补正方形匹配的多重集 & 107\\
+配对、对角关系和匹配的组合 & 432\\
+通过端点初筛的编号 & 1,344\\
+通过 51 点公共邻点检查的候选 & 192\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{为什么一个负整数足够排除一张图}
+设 $A$ 是 $\Gamma$ 的邻接矩阵，$J$ 是全一矩阵。由参数有 $A^2+A=12I+2J$。在常数向量的正交补上，特征值只能取 $3,-4$，常数向量的特征值为 14。所以 $4I+A$ 半正定，它的每个主子矩阵 $4I+A_F$ 也应半正定。
+
+取下一页的整数向量 $w$，记 $s=\sum_v w_v^2$，$b=\sum_{uv\in E(F)}w_u w_v$，每条边只计一次。迹也可以用整数求出。因 $A_F$ 对称，$\operatorname{tr}(A_F^{10})$ 是 $A_F^5$ 的所有元素的平方和。
+
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+代表 & $\operatorname{tr}(A_F^{10})$ & $s$ & $b$ & $w^\top(4I+A_F)w=4s+2b$\\
+\midrule
+\input{minors}
+\end{tabular}
+\end{center}
+
+四个迹互不相同，故四张图两两不同构。对每个候选，程序先按迹选择代表，再遍历两组线和端点的置换，由端点确定角点的像。程序核对所得映射为双射，且逐项保持全部邻接关系。四个代表分别对应 48 张候选图。\key{每个二次型都等于 $-2$，与半正定性矛盾。}四线定理得证。\hfill{\color{sea}\rule{.65em}{.65em}}
+
+\capline{另一次核对直接对每个 $4I+A_F$ 作整数消元。按程序中的顺序，首个负主子式的阶数为 44、45、46、47 的候选各有 44、32、92、24 张。详见\src{clique/README.zh.md}{消元说明及两套枚举程序}。}
+
+\sheet{5}{逐边复核}{四张代表图与四个短向量}
+{\small
+编号 $0$ 至 $11$ 为 $X$，$12$ 至 $17$ 为 $T$ 的端点，$18$ 为 $p$，$19$ 至 $26$ 为 $S$ 的端点。两组线各从第 0 条开始编号。同一条线的两个端点按 0、1 连续编号，彼此相邻且都邻接 $p$。
+
+$X$ 中的第 $4i+2s+t$ 点邻接 $T$ 中第 $i$ 条线的端点 $s$ 和第 $i+1$ 条线的端点 $t$，线号模三。$Z$ 的正方形按 $01,02,03,12,13,23$ 从 27 编至 50。每组四点按端点组合 $00,01,10,11$ 排列，组内相差一位的两点相邻。这里四个代表的 $X$ 都采用第 2 页左图。
+
+每个代表的前三行各有左右两组。每组先写正方形标号，再依次列出四格的三个 $X$ 邻点，A、B 表示 10、11。$m$ 的三个串按顺序给出 $01\to23,02\to13,03\to12$ 的匹配，数字依次是格 $0,1,2,3$ 的像。除此以外没有边。$w$ 后的两位数是本行首坐标的编号。\par}
+\begingroup
+\setlength{\parskip}{0pt}
+\setlength{\topsep}{3pt}
+\setlength{\partopsep}{0pt}
+\linespread{1.02}\fontsize{10.5}{12.8}\selectfont
+\input{vectors}
+\endgroup
+\capline{以代表 1 为例，点 27 是 $01$ 组的第 0 格。它邻接端点 19、21，同组的 28、29，$X$ 中的 0、7、8 和 $23$ 组的第 3 格，即点 50。每个代表都有 213 条边。}
+
+\sheet{6}{三角形对下界}{用四线定理把下界提高到 1,284}
+\sub{先把三角形对改写成逐线计数}
+固定线 $i$。它的三个点各有十二个线外邻点，构成互不相交的三组。任意两组间的边是完美匹配。事实上，一组中的点与另一组的基点有两个公共邻点，一个在线上，另一个在另一组内。落在跨越三组的三角形中的点称为活跃点。由于三组间是匹配，每组的非活跃点数相同，记为 $a_i$。
+
+在一对计入 $n$ 的线上，两条连接边没有共同端点。称每条线上未接这两条边的点为尖点。在 $i$ 上选定尖点，用另外两组之间的任意匹配边补出唯一的三角形。其第三点与尖点相邻当且仅当这条匹配边的两端活跃。故每个尖点恰给出 $a_i$ 种选法。对所有线求和得
+\[
+       2n=3\sum_i a_i,\qquad 3\mid n.
+\]
+记 $g$ 为网格数，$e_p$ 为 $D_p$ 的边数。每个网格在九个点处各计一次，故 $\sum_p e_p=9g$。令
+\[
+ D=\sum_p\left(\sum_{i\ni p}a_i-2(21-e_p)\right)=2(n-2079+9g).
+\]
+
+\sub{在原来的求和不等式中换入新表}
+这一步使用\src{balance.zh.md}{点与网格求和的式 (30)}、\src{interval.zh.md}{汇总式 (38)} 和\src{deficits.zh.md}{缺额枚举的局部引理}。此前点检查的 587 个代表中，有 100 个含四点团。由四线定理，可把点检查限制在余下的 487 个代表上。网格检查保留原有的 350 种格子类型，扩大最小值的取值范围只会加强检查要求。
+
+设 $d_i$ 为含线 $i$ 的网格数。\src{four/bound_shapes.txt}{新表的 64 行}各指定七个 $(d_i,a_i)$。若 $i,j$ 不共网格，令 $t_{ij}$ 为 $j$ 的两个端点中相对 $i$ 非活跃的点数。逐一遍历带标号补图，在每条补图边上枚举
+\[
+ t_{ij},t_{ji}\in\{0,1,2\},\qquad \epsilon_{ij}=t_{ij}+t_{ji}-2\ge0,\qquad \sum_jt_{ij}=a_i .
+\]
+线 $i$ 的超额是它的三个点处所有涉及 $i$ 的 $\epsilon_{ij}$ 之和。数值行给出经过该点的七条线的超额之和的下界 $b_p$，短横线排除该行。若 $C_i$ 是\src{excess.zh.md}{线的基本下界}，则把 $\tau(b_p-\sum_{i\ni p}C_i)$ 加入式 (30) 中 $J_p$ 的候选值。只取最大值，旧表的 26 行不再累加。
+
+取收缩系数为零。\href{\baseurl{tree}/four}{整数表}使用 $\alpha=100000000$，$\beta=-805742782$，$\eta=12755696$，$\tau=6207384$。点和网格检查的余量均为正，故式 (38) 给出
+\[
+ QD>9\alpha g+99\beta,\qquad Q=\eta+6\tau=50000000.
+\]
+因 $2Q=\alpha$，代入 $D$ 后两侧的网格项相消。于是
+\[
+ 100000000(n-1281)>99\beta+100000000(2079-1281)=31464582 .
+\]
+\band{因此 $n>1281.31464582$。结合 $3\mid n$ 得到 \key{$n\ge1284$}。}
+
+\sheet{7}{六点诱导子图}{从非邻点对数六边形和三棱柱}
+每对非邻点确定一个诱导正方形，每个正方形有两条对角线，故正方形共有 $99\cdot84/4=2079$ 个。选一组对边，在两边上各补出唯一的三角形。两个第三点互异且都在正方形外，也不能再与其余格点相邻，否则某条边会有两个公共邻点。若两点不相邻，得到计入 $n$ 的一对线。若相邻，得到三棱柱。前者确定一次选择，后者有三个侧面，故 $n+3P=4158$。
+
+\fig{six}
+\capline{左图中 $x,y$ 是六边形的一对对顶点。右图中 $x,c,y,d$ 构成正方形，连接两个第三点的边 $uv$ 把两条线补成三棱柱。}
+
+\sub{固定无序非邻点对 $x,y$}
+设 $x,y$ 的两个公共邻点为 $c,d$。它们不相邻，否则已有两个公共邻点。令 $U=N(x)\setminus\{c,d\}$，$V=N(y)\setminus\{c,d\}$。在每侧，与 $c,d$ 分别配对的两点称为特殊点，其余十点组成五对。只取 $U,V$ 间的边得到二部图 $B$。每个 $u\in U$ 与 $y$ 有两个公共邻点，特殊点在 $c,d$ 中已经看见一个。所以每侧特殊点度为一，其他点度为二，共 22 条边。
+
+记 $s_{xy}$ 为两端都特殊的边数，$m_{xy}$ 为两条不交边在两侧都各自落在一对配偶点上的选法数。若 $x,y$ 在诱导六边形上相对，另外四点都不能是 $c,d$，只能由 $B$ 中两条不交边给出。反之，只要这四个端点之间没有其他边，补上它们到 $x,y$ 的边就恰得一个诱导六边形。
+
+\key{同侧的弦。}不交边有 $\binom{22}{2}-20=211$ 对。在 $U$ 侧互为配偶的两点不能再有共同的 $V$ 邻点，因为它们已经有公共邻点 $x$。故要扣去 $5\cdot2^2=20$ 对，$V$ 侧同理。扣去两次的部分加回 $m_{xy}$。
+
+\key{跨侧的弦。}额外跨侧边是一条三边路的中间边。它至多一条，否则出现四环，同侧两点便至少有三个公共邻点。它也不能和同侧配偶同时出现，否则配偶点会多一个公共邻点。只有两端都非特殊的边能作中间边，每条恰对应一对不交边。四个特殊点各贡献一个边端，两端都特殊的边被计了两次。因此还要扣去 $22-4+s_{xy}=18+s_{xy}$ 对。
+
+每对 $x,y$ 得到 $153+m_{xy}-s_{xy}$ 个六边形。两侧都选中配偶点时，补上 $x,y$ 就得一对计入 $n$ 的线，$x,y$ 正是两尖点。反过来，每对这样的线只在两尖点处贡献一次 $m_{xy}$。特殊点间的边只能连接分别与 $c,d$ 配对的点，否则破坏同一邻域内的配偶关系。这正给出右图的三棱柱，每个三棱柱按三个侧面、每面两条对角线计六次。
+
+全图有 $99\cdot84/2=4158$ 对非邻点。每个六边形有三对对顶点。将各对非邻点的计数相加，再消去 $P$，得到
+\[
+ 3L=4158\cdot153+n-6P,\qquad
+ \boxed{L=209286+n\ge210570},\qquad \boxed{P=(4158-n)/3\le958}.
+\]
+
+\sheet{8}{复算与来源}{两套程序怎样互相核对}
+在仓库的 \href{\baseurl{tree}}{\texttt{research/Conway99Crossings}} 目录运行。下列命令使用 Bash、C++20 和 Python 3.10 或更高版本。数学检查只用标准库，不需要线性规划软件。下方链接指向同一份源代码，提交号为 \texttt{c546db4}。
+
+\sub{第一步\quad 结构枚举}
+{\small\linespread{1.06}\selectfont
+\begin{verbatim}
+cd clique
+g++ -O3 -std=c++20 covers.cpp -o covers
+./covers > covers.txt
+python3 -B witnesses.py covers.txt
+
+g++ -O3 -std=c++20 cycles.cpp -o cycles
+g++ -O3 -std=c++20 forms.cpp -o forms
+./cycles > cycles.txt
+./forms < cycles.txt
+diff <(LC_ALL=C sort covers.txt) <(LC_ALL=C sort cycles.txt)
+\end{verbatim}}
+\src{clique/covers.cpp}{第一套枚举}逐点补足度数。\src{clique/cycles.cpp}{第二套枚举}从最小未用点开始逐环构造，预先列出全部 15,400 种三元组划分。两份输出排序后逐行相同，含 2,696 份记录和一行统计。必须重新生成记录，末行统计本身不能证明枚举完整。
+
+\src{clique/witnesses.py}{向量核对程序}调用\src{clique/finish.py}{整数消元程序}，再核对四个代表和 192 个同构映射。省略文件名则只检查四张代表图。\src{clique/forms.cpp}{另一套检查}独立恢复端点，为每个候选直接寻找负二次型的整数向量。
+
+\sub{第二步\quad 下界的整数检查}
+{\small\linespread{1.06}\selectfont
+\begin{verbatim}
+cd ..
+python3 -B four.py
+cd incidence
+g++ -O3 -std=c++20 audit.cpp -o audit
+./audit --four
+\end{verbatim}}
+两套程序均得到 809 张带标号补图、32,811 张双向缺额表。逐线检查后有 13,325 张，向量检查后剩 10,687 张。两套程序均保留 3,081 种网格模板，最小网格余量为 609。
+
+\src{four.py}{Python} 用分支定界得到点余量下界 279。\src{incidence/audit.cpp}{C++} 逐一检查 316,157,137 种赋值，得到的最小值为 3,837。两者都足以验证严格不等式。数学推导和全部依赖见\src{four.zh.md}{下界证明}及\src{README.zh.md}{证明索引}。
+
+\sub{相关工作与适用范围}
+\capline{网格和交叉方法见 \href{https://github.com/1337isnot1337/conway-99/blob/483b97d5f3799a25b64244ab7a628b11eacfd485/research/grids-and-triangles/grid_intersections.md}{Cinna Davis 的网格笔记}与 \href{https://itsdavis.com/solved-conjectures/docs/conway-99-crossings/proof/}{orda-aska 的交叉计数}。六边形的恒等式亦见 \href{https://arxiv.org/pdf/2508.03377v2\#page=6}{Reimbayev 的六点计数，第 3、6 页}。\src{output/pdf/conway-crossings.pdf}{前一份英文稿}讨论下界 1,272。99 图是否存在仍未解决。}
+\end{document}
