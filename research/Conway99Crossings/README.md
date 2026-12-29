@@ -12,6 +12,8 @@ The first inequality implies at least **210,570 induced hexagons** and at most *
 
 **[At most eleven grids contain any given vertex.](density/README.md)** This second consequence of the four-line theorem is independent of the triangle-pair bound. At least twelve grids would leave 44 possible graphs on the seven lines. Two implementations agree on all 30,670 tables of corner values. Adjacency tests leave just one table, in which two nonadjacent vertices can share at most one neighbour instead of the required two. If [exactly eleven grids contain a vertex](density/eleven.md), a line through it must lie on six grids. This additional check covers 140,388 tables.
 
+**[A red line forces at most 102 grids.](red_rows.md)** If at least two lines of a ruling are red, then $g\le90$. With exactly two, $g\le87$, hence $n\ge1296$. This proof uses signs of prism matchings and permutations of five objects. In particular $g\ge103$ forces no red lines, $n\ge1290$ and at most ten grids through each vertex.
+
 **[At most 104 grids, allowing any number of red lines.](grid104.md)** A red line is a triangle on six grids. Let $R$ be their number and $P,C$ the counts of pairs of red lines parallel in a grid and intersecting, respectively. A repetition involves two blocks of corners. A corner serving as a tip cannot also be a diagonal endpoint for another repetition in the same block. Together with the [colouring lemma](colour.md) and [15 rows of weights](grid104.txt), this gives
 
 $$
