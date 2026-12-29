@@ -222,7 +222,8 @@ def minimum(shape, *, refine=None):
     return smallest, counts
 
 
-def verify_shapes(prefix, *, refine=None):
+def verify_shapes(prefix, *, refine=None, deduct_base=True):
+    """Return surplus over line charges, or the raw table for a weighted score."""
     """Check each row before using it. A dash denotes an impossible assignment."""
     rules = {}
     totals = [0] * 4
@@ -238,7 +239,7 @@ def verify_shapes(prefix, *, refine=None):
         expected = None if goal == "-" else int(goal)
         ensure(counts[0] > 0 and best == expected, f"local bound: {line}")
         base = sum(charge(6 - d, a) for d, a in shape)
-        rules[shape] = None if best is None else best - base
+        rules[shape] = None if best is None else best - (base if deduct_base else 0)
         totals = [u + v for u, v in zip(totals, counts)]
     print(f"{len(rules)} shapes: {totals[0]} labeled graphs, {totals[1]} deficit tables, "
           f"{totals[2]} after line tests, {totals[3]} after vector tests")

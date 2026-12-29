@@ -3,12 +3,14 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge1314,\qquad g\le103.
+n\ge1317,\qquad g\le103.
 $$
 
-The first inequality implies at least **210,600 induced hexagons** and at most **948 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
+The first inequality implies at least **210,603 induced hexagons** and at most **947 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
 
 [中文说明](README.zh.md) · [Earlier proof of 1,305 in Chinese (PDF)](output/pdf/conway-odd-zh.pdf) · [Source and page guide](paper/odd/) · [Previous bound of 104 in Chinese (PDF)](output/pdf/conway-grid104-zh.pdf) · [Source](paper/diagonals/) · [Previous proof of 105 in Chinese (PDF)](output/pdf/conway-grid105-zh.pdf) · [Source](paper/total/) · [Vertex bound in Chinese (PDF)](output/pdf/conway-grid-bounds-zh.pdf) · [Source](paper/grids/) · [Four-line theorem in Chinese (PDF)](output/pdf/conway-four-lines-zh.pdf) · [Source](paper/four/) · [Proof of 1,284](four.md) · [Four-line theorem and checks](clique/README.md) · [64 local cases](four/bound_shapes.txt) · [Python numerical check](four.py) · [C++20 numerical check](incidence/audit.cpp) · [Integer tables](four/)
+
+**[Selection capacity gives 1,317.](capacity.md)** The smaller of the two grid degrees limits how often crossings can select a line pair. Counting the loss across two thresholds gives a single point inequality. Summing yields $78(n-1314)\ge72$, then use $3\mid n$. This uses the [four-line theorem](clique/README.md) and needs no prior local grid bound. Start with [Python](capacity.py) or [C++20](incidence/capacity.cpp) to check the [210 scores](capacity/bound_shapes.txt) and all 454 point graphs.
 
 **[Counting both joining edges gives 1,314.](bridges.md)** Contract the mate pairs on either side of a joining edge and remove the double-edge components. Counting changes of degree class around the remaining even cycles bounds the loss at grid crossings. Checking [92 local cases](bridges/bound_shapes.txt) and the [integer coefficients](bridges/) gives $20000000(n-1311)>150000$. Use $3\mid n$. The [Python](bridges.py) and [C++20](incidence/audit.cpp) checks independently enumerate 13,479 deficit tables.
 

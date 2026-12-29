@@ -242,7 +242,7 @@ struct Test {
     }
 };
 
-void verify(const string &file, Test::Refinement refine = nullptr) {
+void verify(const string &file, Test::Refinement refine = nullptr, bool deduct_base = true) {
     ifstream in(file);
     check(bool(in), "shape table missing");
     unsigned masks[7]{}, bit = 1;
@@ -287,7 +287,7 @@ void verify(const string &file, Test::Refinement refine = nullptr) {
                   "invalid bound");
             int bound = stoi(key);
             check(test.best < 1000 && test.best == bound && bound >= base, "shape bound: " + line);
-            gain = bound - base;
+            gain = bound - (deduct_base ? base : 0);
         }
         surplus.emplace(test.shape, gain);
     }
