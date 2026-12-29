@@ -171,7 +171,8 @@ def trials(par, deg, edges, weights, keys):
             yield labels, ng, need, fixed, coeff
 
 
-def point_bound(par, deg, labels, ng, need, fixed, coeff, *, point_rule=extra):
+def point_bound(par, deg, labels, ng, need, fixed, coeff, *, point_rule=extra,
+                point_addition=None):
     """Return a lower bound on the point margin by an integer branch and bound."""
     cap = [CAP[t] for t in labels]
     choices = []
@@ -235,6 +236,9 @@ def point_bound(par, deg, labels, ng, need, fixed, coeff, *, point_rule=extra):
             if par.odd_weight and (remaining == 0 or par.limit_marks):
                 marks = sum(d == 0 and a == 3 for d, a in zip(deg, values))
                 total += 3 * par.odd_weight * max(0, marks + remaining)
+            # A nonnegative term funded separately from the maximum above.
+            if point_addition is not None:
+                total += point_addition(deg, ng, values)
             return total + cost
         i = order[k]
         bit = 1 << i
@@ -295,7 +299,7 @@ def grid_bound(par, grid, weights, prices, keys):
     return surplus
 
 
-def check_local(par, prefix, *, point_rule=extra):
+def check_local(par, prefix, *, point_rule=extra, point_addition=None):
     """Check every point and grid inequality for this set of multipliers."""
     weights, prices = read_tables(prefix)
     ensure(min(par.b, par.eta, par.tau, par.gamma, par.mu, par.odd_weight,
@@ -313,7 +317,8 @@ def check_local(par, prefix, *, point_rule=extra):
         if deg != (0, 0, 4, 4, 4, 4, 4):
             count += 1
         for test in trials(par, deg, edges, weights, keys):
-            value = point_bound(par, deg, *test, point_rule=point_rule)
+            value = point_bound(par, deg, *test, point_rule=point_rule,
+                                point_addition=point_addition)
             ensure(value > 0, "point test", deg, edges, test[0], value)
             bounds.append(value)
     ensure(sum(map(len, keys.values())) == len(weights), "unused cell weight")

@@ -1,8 +1,10 @@
 # Conway 99 图中两条边相连的三角形对
 
-如果存在强正则图 $\operatorname{srg}(99,14,1,2)$，那么至少有 **[1,308 对](cuts.zh.md)**互不相交、恰好由两条边相连的三角形。这里按无序对计数。全图至多有 **[103 个网格](grid103.zh.md)**，即诱导的 $3\times3$ 车图。由三角形对数可得，图里至少有 **210,594 个诱导六边形**，至多有 **950 个诱导三棱柱**。这些结论不要求图有对称性，也不要求事先存在某个棱柱。99 图是否存在仍未解决。
+如果存在强正则图 $\operatorname{srg}(99,14,1,2)$，那么至少有 **[1,314 对](bridges.zh.md)**互不相交、恰好由两条边相连的三角形。这里按无序对计数。全图至多有 **[103 个网格](grid103.zh.md)**，即诱导的 $3\times3$ 车图。由三角形对数可得，图里至少有 **210,600 个诱导六边形**，至多有 **948 个诱导三棱柱**。这些结论不要求图有对称性，也不要求事先存在某个棱柱。99 图是否存在仍未解决。
 
 [此前下界 1,305（20 页中文 PDF）](output/pdf/conway-odd-zh.pdf) · [源文件和页码](paper/odd/) · [此前上界 104（中文 PDF）](output/pdf/conway-grid104-zh.pdf) · [源文件和页码](paper/diagonals/) · [此前上界 105（中文 PDF）](output/pdf/conway-grid105-zh.pdf) · [源文件和页码](paper/total/) · [单点上界 11（中文 PDF）](output/pdf/conway-grid-bounds-zh.pdf) · [源文件和页码](paper/grids/) · [四线限制（中文 PDF）](output/pdf/conway-four-lines-zh.pdf) · [源文件和页码](paper/four/) · [下界 1,284 的证明](four.zh.md) · [四线定理和复算方法](clique/README.zh.md) · [64 种局部赋值](four/bound_shapes.txt) · [Python 数值检查](four.py) · [C++20 数值检查](incidence/audit.cpp) · [整数表](four/) · [英文主文](README.md)
+
+**[沿两条连接边计数，得到下界 1,314。](bridges.zh.md)** 把连接边两侧的配偶对各缩成一个顶点，删去重边分支，剩下若干偶圈。沿圈数度数跨过零和一的次数，就能估计网格交叉用不上的线对。核对[92 行局部表](bridges/bound_shapes.txt)和[整数系数](bridges/)，得到 $20000000(n-1311)>150000$。由 $3\mid n$ 得结论。[Python](bridges.py) 和 [C++20](incidence/audit.cpp) 独立检查了 13,479 张缺额表。
 
 **[七个标号的分组恒等式给出下界 1,308。](cuts.zh.md)** 把过一点的七条线分成两组，两边各自内部的角点向量之和相等。这限定了几个角点组之间的连边数。再限制同一份超额可以计入几条标记线，核对[162 行局部表](cuts/bound_shapes.txt)，得到 $20000000(n-1305)>3600$。由 $3\mid n$ 得结论。[Python](cuts.py) 和 [C++20](incidence/cuts.hpp) 从 24,602 张缺额表独立复算，使用同一套[整数系数](cuts/)。
 

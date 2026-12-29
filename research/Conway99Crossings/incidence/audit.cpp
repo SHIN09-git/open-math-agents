@@ -1,6 +1,6 @@
 // Independent verification. Use ./audit for the incidence certificates and
 // ./audit --ruling, --patch, --cycle, --interval, --separation, --products,
-// --deficits, --four, --red-free, --oriented, --odd, --mates or --cuts for later certificates.
+// --deficits, --four, --red-free, --oriented, --odd, --mates, --cuts or --bridges.
 // Compile with g++ -O3 -std=c++20 audit.cpp -o audit, then run ./audit in this directory.
 #include <algorithm>
 #include <array>
@@ -49,7 +49,7 @@ struct Cert {
     bool use_clique;
     string title;
     I alpha, beta, b, eta, tau, gamma = 0, mu = 0, bonus[5]{}, u[8]{}, f[8][8]{};
-    I transfer = 0, odd_weight = 0;
+    I transfer = 0, odd_weight = 0, split_weight = 0;
     bool limit_marks = false;
     I weight[8][8][11][3];
     using Prices = array<array<array<I, 8>, 8>, 2>;
@@ -98,7 +98,17 @@ struct Cert {
             finish(rate);
             check(transfer >= 0 && transfer <= 2 * tau, "contraction multiplier");
         }
-        limit_marks = folder == "cuts";
+        limit_marks = folder == "cuts" || folder == "bridges";
+        if (folder == "bridges") {
+            ifstream split(prefix + "split.txt");
+            split_weight = read_value(split);
+            finish(split);
+            check(0 <= split_weight && split_weight <= b, "low-degree mixed pair");
+            for (int label : {2, 3, 4, 7})
+                check(2 * split_weight <= b + u[label], "mixed pair capacity");
+            for (I price : bonus)
+                check(price == 0, "duplicate unused side allowance");
+        }
         if (folder == "odd" || folder == "mates" || limit_marks) {
             ifstream mark(prefix + "mark.txt");
             odd_weight = read_value(mark);
@@ -470,6 +480,22 @@ struct AxisGraph {
         U required = small | type34 | (diff ? 0u : two_active);
         return required && fails(required, positive, small, type34) ? 2 : 0;
     }
+    // Count the guaranteed singles among split pairs, at one degree threshold.
+    int singles(int threshold) const {
+        U used = 0, partners = 0;
+        int sum = 0, largest = 0;
+        for (int i = 0; i < 7; ++i)
+            if (d[i] <= threshold && a[i]) {
+                used |= bit(i);
+                partners |= miss[i];
+                sum += a[i];
+                largest = max(largest, a[i]);
+            }
+        int bound = max(0, 2 * largest - sum);
+        if (popcount(used) == 2 && (partners & used))
+            bound = max(bound, 2 + (sum & 1));
+        return bound;
+    }
     // Return 3[N] - z_p and use only the largest applicable gain.
     int adjustment(int &units) const {
         if (!four_free && (d[0] > 2 || (d[0] > 0 && d[6] != 6)))
@@ -631,6 +657,8 @@ struct AxisGraph {
                 int hit = p.limit_marks ? min(marked, diff) : (diff ? marked : 0);
                 margin += p.odd_weight * (marked - 3 * hit);
             }
+            if (p.split_weight)
+                margin += p.split_weight * (singles(0) + singles(1));
             if (margin <= 0)
                 throw runtime_error("point inequality");
             p.point_min = min(p.point_min, margin);
@@ -751,7 +779,8 @@ struct AxisGraph {
 int main(int argc, char **argv) {
     const bool ruling = argc == 2 && string(argv[1]) == "--ruling";
     const bool patch = argc == 2 && string(argv[1]) == "--patch";
-    const bool use_cuts = argc == 2 && string(argv[1]) == "--cuts";
+    const bool bridges = argc == 2 && string(argv[1]) == "--bridges";
+    const bool use_cuts = bridges || (argc == 2 && string(argv[1]) == "--cuts");
     const bool use_mates = use_cuts || (argc == 2 && string(argv[1]) == "--mates");
     const bool use_odd = use_mates || (argc == 2 && string(argv[1]) == "--odd");
     const bool use_oriented = use_odd || (argc == 2 && string(argv[1]) == "--oriented");
@@ -764,13 +793,14 @@ int main(int argc, char **argv) {
     cycles = at_bound || (argc == 2 && string(argv[1]) == "--cycle");
     check(ruling || patch || cycles || argc == 1,
           "usage: audit [--ruling|--patch|--cycle|--interval|--separation|--products"
-          "|--deficits|--four|--red-free|--oriented|--odd|--mates|--cuts]");
+          "|--deficits|--four|--red-free|--oriented|--odd|--mates|--cuts|--bridges]");
     if (cycles)
         resolution::verify();
     if (separation) {
         if (red_free)
             cout << "Assume no line on six grids. Check clique/ and density/ separately." << endl;
-        const string folder = use_cuts     ? "cuts"
+        const string folder = bridges      ? "bridges"
+                              : use_cuts     ? "cuts"
                               : use_mates    ? "mates"
                               : use_odd      ? "odd"
                               : use_oriented ? "oriented"
@@ -870,7 +900,8 @@ int main(int argc, char **argv) {
     if (separation) {
         const auto &p = certs.front();
         const I Q = p.eta + 6 * p.tau;
-        const I limit = use_cuts     ? 1305
+        const I limit = bridges      ? 1311
+                        : use_cuts     ? 1305
                         : use_mates    ? 1302
                         : use_odd      ? 1299
                         : use_oriented ? 1293

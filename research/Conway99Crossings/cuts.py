@@ -104,7 +104,7 @@ def evaluator(totals):
     return evaluate
 
 
-def verify(prefix):
+def read_rules(prefix):
     mixed_case()
     totals = Counter()
     rules = verify_shapes(prefix, refine=evaluator(totals))
@@ -116,7 +116,12 @@ def verify(prefix):
     ensure(int((BASE / f"{prefix}rate.txt").read_text(encoding="ascii")) == 0,
            "unexpected contraction term")
     weight = int((BASE / f"{prefix}mark.txt").read_text(encoding="ascii"))
-    check(prefix, red_free_rule(rules | extra), 1308, odd_weight=weight, limit_marks=True)
+    return red_free_rule(rules | extra), weight
+
+
+def verify(prefix):
+    rule, weight = read_rules(prefix)
+    check(prefix, rule, 1308, odd_weight=weight, limit_marks=True)
 
 
 if __name__ == "__main__":
