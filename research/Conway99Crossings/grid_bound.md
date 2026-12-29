@@ -1,6 +1,6 @@
 # At most 107 grids in the absence of red lines
 
-[中文](grid_bound.zh.md) · [Python check](grid_bound.py) · [C++20 check](grid_bound.cpp) · [Triangle pairs](README.md) · [Projections](patch.md)
+[中文](grid_bound.zh.md) · [Stronger bound of 105 using nine degree sequences](double_hits.md) · [Python check](grid_bound.py) · [C++20 check](grid_bound.cpp) · [Triangle pairs](README.md) · [Projections](patch.md)
 
 **Theorem.** In a putative $\operatorname{srg}(99,14,1,2)$ call triangles lines and induced $3\times3$ rook graphs grids. Write $d_T$ for the number of grids containing line $T$ and $g$ for the total number of grids. If no line is red, meaning that no $d_T$ equals six, then
 

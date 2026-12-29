@@ -1,6 +1,6 @@
 # 没有红线时，全图至多有 107 个网格
 
-[English](grid_bound.md) · [Python 检查](grid_bound.py) · [C++20 检查](grid_bound.cpp) · [三角形对计数](README.zh.md) · [行列投影](patch.zh.md)
+[English](grid_bound.md) · [检查九个度序列得到 105](double_hits.zh.md) · [Python 检查](grid_bound.py) · [C++20 检查](grid_bound.cpp) · [三角形对计数](README.zh.md) · [行列投影](patch.zh.md)
 
 **定理。** 设存在强正则图 $\operatorname{srg}(99,14,1,2)$。称三角形为线，称诱导的 $3\times3$ 车图为网格。记 $d_T$ 为包含线 $T$ 的网格数，$g$ 为全图网格数。若没有红线，即没有一条线属于六个网格，则
 
