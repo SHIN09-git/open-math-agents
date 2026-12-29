@@ -1,6 +1,6 @@
 # 四对配偶怎样被拆开，及三角形对数的下界 1,305
 
-[English](mates.md) · [107 行局部表](mates/bound_shapes.txt) · [整数系数](mates/) · [Python](mates.py) · [C++20](incidence/mates.hpp) · [中文索引](README.zh.md)
+[English](mates.md) · [20 页中文 PDF](output/pdf/conway-odd-zh.pdf) · [107 行局部表](mates/bound_shapes.txt) · [整数系数](mates/) · [Python](mates.py) · [C++20](incidence/mates.hpp) · [中文索引](README.zh.md)
 
 假设存在强正则图 $\operatorname{srg}(99,14,1,2)$。记 $n$ 为互不相交且恰有两条边相连的三角形无序对数。则
 

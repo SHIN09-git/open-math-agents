@@ -1,6 +1,6 @@
 # Splitting four mate pairs gives at least 1,305 pairs of triangles
 
-[中文](mates.zh.md) · [107 local cases](mates/bound_shapes.txt) · [Integer data](mates/) · [Python](mates.py) · [C++20](incidence/mates.hpp) · [Index](README.md)
+[中文](mates.zh.md) · [Chinese supplement (PDF)](output/pdf/conway-odd-zh.pdf) · [107 local cases](mates/bound_shapes.txt) · [Integer data](mates/) · [Python](mates.py) · [C++20](incidence/mates.hpp) · [Index](README.md)
 
 Suppose an $\operatorname{srg}(99,14,1,2)$ exists. Let $n$ count unordered pairs of disjoint triangles with exactly two edges between them. Then
 
