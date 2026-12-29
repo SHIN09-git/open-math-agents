@@ -1,5 +1,5 @@
 // Independent verification. Use ./audit for the incidence certificates and
-// ./audit --ruling, --patch, --cycle, --interval, --separation, --products, --deficits, --four or --red-free for later certificates.
+// ./audit --ruling, --patch, --cycle, --interval, --separation, --products, --deficits, --four, --red-free or --oriented for later certificates.
 // Compile with g++ -O3 -std=c++20 audit.cpp -o audit, then run ./audit in this directory.
 #include <algorithm>
 #include <array>
@@ -28,6 +28,7 @@ void check(bool ok, const string &why) {
 }
 #include "resolution.hpp"
 #include "deficits.hpp"
+#include "oriented.hpp"
 
 I read_value(istream &file) {
     I x = 0;
@@ -731,7 +732,8 @@ struct AxisGraph {
 int main(int argc, char **argv) {
     const bool ruling = argc == 2 && string(argv[1]) == "--ruling";
     const bool patch = argc == 2 && string(argv[1]) == "--patch";
-    red_free = argc == 2 && string(argv[1]) == "--red-free";
+    const bool use_oriented = argc == 2 && string(argv[1]) == "--oriented";
+    red_free = use_oriented || (argc == 2 && string(argv[1]) == "--red-free");
     four_free = red_free || (argc == 2 && string(argv[1]) == "--four");
     use_deficits = four_free || (argc == 2 && string(argv[1]) == "--deficits");
     products = use_deficits || (argc == 2 && string(argv[1]) == "--products");
@@ -739,19 +741,22 @@ int main(int argc, char **argv) {
     at_bound = separation || (argc == 2 && string(argv[1]) == "--interval");
     cycles = at_bound || (argc == 2 && string(argv[1]) == "--cycle");
     check(ruling || patch || cycles || argc == 1,
-          "usage: audit [--ruling|--patch|--cycle|--interval|--separation|--products|--deficits|--four|--red-free]");
+          "usage: audit [--ruling|--patch|--cycle|--interval|--separation|--products|--deficits|--four|--red-free|--oriented]");
     if (cycles)
         resolution::verify();
     if (separation) {
         if (red_free)
             cout << "Assume no line on six grids. Check clique/ and density/ separately." << endl;
-        const string folder = red_free       ? "redfree"
+        const string folder = use_oriented   ? "oriented"
+                              : red_free       ? "redfree"
                               : four_free    ? "four"
                               : use_deficits ? "deficits"
                               : products     ? "products"
                                              : "separation";
         if (use_deficits)
             deficits::verify("../" + folder + "/bound_shapes.txt");
+        if (use_oriented)
+            oriented::verify();
         certs.emplace_back(0, true, folder, "bound");
         if (products)
             check(certs.front().transfer == 0, "product bound has no contraction term");
@@ -832,7 +837,7 @@ int main(int argc, char **argv) {
     if (separation) {
         const auto &p = certs.front();
         const I Q = p.eta + 6 * p.tau;
-        const I limit = red_free ? 1287 : four_free ? 1281 : use_deficits ? 1278
+        const I limit = use_oriented ? 1293 : red_free ? 1287 : four_free ? 1281 : use_deficits ? 1278
                                                        : products ? 1275 : 1272;
         const I gap = 99 * p.beta + 2 * Q * (2079 - limit);
         check(Q > 0 && p.alpha == 2 * Q && gap >= 0 && limit % 3 == 0, "grid cancellation");

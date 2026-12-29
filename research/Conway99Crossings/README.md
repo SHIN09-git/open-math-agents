@@ -3,14 +3,16 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge1290,\qquad g\le103.
+n\ge1296,\qquad g\le103.
 $$
 
-The first inequality implies at least **210,576 induced hexagons** and at most **956 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
+The first inequality implies at least **210,582 induced hexagons** and at most **954 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
 
 [中文说明](README.zh.md) · [Previous bound of 104 in Chinese (PDF)](output/pdf/conway-grid104-zh.pdf) · [Source](paper/diagonals/) · [Previous proof of 105 in Chinese (PDF)](output/pdf/conway-grid105-zh.pdf) · [Source](paper/total/) · [Vertex bound in Chinese (PDF)](output/pdf/conway-grid-bounds-zh.pdf) · [Source](paper/grids/) · [Four-line theorem in Chinese (PDF)](output/pdf/conway-four-lines-zh.pdf) · [Source](paper/four/) · [Proof of 1,284](four.md) · [Four-line theorem and checks](clique/README.md) · [64 local cases](four/bound_shapes.txt) · [Python numerical check](four.py) · [C++20 numerical check](incidence/audit.cpp) · [Integer tables](four/)
 
-**[A red line forces at most 86 grids and at least 1,350 triangle pairs.](red_cube.md)** A red line belongs to six grids. The remaining 60 vertices outside the line and its neighbourhood split into 20 lines. Join lines on certain grids. Six binary coordinates and a neighbour parity argument show that each component has at most one cycle. This part is by hand. Combined with [1,290 in the red-free case](redfree.md), it gives the unconditional bound above. To check the red-free part use the [four-line theorem](clique/README.md), the [vertex bound](density/README.md) and [17 local cases](redfree/bound_shapes.txt). The [six-vertex counts](four.md) give the two conversions.
+**[Directed deficits give the bound of 1,296.](oriented.md)** Two assignments to the seven lines through a vertex cannot occur. Orienting the nongrid pairs leaves three cases. [Python](oriented.py) checks three integer inequalities with corner sums bounded below by 20, 8 and 4, respectively, although each sum has to vanish. [C++20](incidence/oriented.hpp) independently excludes 21 labelled symmetric matrices. In the absence of red lines, check [38 local cases](oriented/bound_shapes.txt) and the [global count](incidence/audit.cpp). The hand proof below handles red lines. The [six-vertex counts](four.md) give the two conversions.
+
+**[A red line forces at most 86 grids and at least 1,350 triangle pairs.](red_cube.md)** A red line belongs to six grids. The remaining 60 vertices outside the line and its neighbourhood split into 20 lines. Join lines on certain grids. Six binary coordinates and a neighbour parity argument show that each component has at most one cycle. This part is by hand. Together with the earlier [red-free result](redfree.md), this also gives an unconditional bound of 1,290 with a shorter table of [17 local cases](redfree/bound_shapes.txt).
 
 **[An earlier bound of 95 for intersecting red lines.](red_points.md)** Two such lines meeting at a vertex determine a grid. Each of its four cells off both lines belongs to at most seven grids. Counting in both directions gives $3g\le287$. Also, when $g\ge91$, every point $p$ on a red line satisfies $g+e_p\le108$, where $e_p$ counts the grids through it. Both proofs are by hand.
 
