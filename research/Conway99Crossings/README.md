@@ -3,12 +3,14 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge1323,\qquad g\le103.
+n\ge1326,\qquad g\le103.
 $$
 
-The first inequality implies at least **210,609 induced hexagons** and at most **945 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
+The first inequality implies at least **210,612 induced hexagons** and at most **944 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
 
 [中文说明](README.zh.md) · [Earlier proof of 1,305 in Chinese (PDF)](output/pdf/conway-odd-zh.pdf) · [Source and page guide](paper/odd/) · [Previous bound of 104 in Chinese (PDF)](output/pdf/conway-grid104-zh.pdf) · [Source](paper/diagonals/) · [Previous proof of 105 in Chinese (PDF)](output/pdf/conway-grid105-zh.pdf) · [Source](paper/total/) · [Vertex bound in Chinese (PDF)](output/pdf/conway-grid-bounds-zh.pdf) · [Source](paper/grids/) · [Four-line theorem in Chinese (PDF)](output/pdf/conway-four-lines-zh.pdf) · [Source](paper/four/) · [Proof of 1,284](four.md) · [Four-line theorem and checks](clique/README.md) · [64 local cases](four/bound_shapes.txt) · [Python numerical check](four.py) · [C++20 numerical check](incidence/audit.cpp) · [Integer tables](four/)
+
+**[Unselected pairs from three lines give 1,326.](triads.md)** A triple of small lines can force unused pairs. Reserve a unit for each charged side, compare cells within each grid and check five additional deficit tables. The point inequalities give $316(n-1323)\ge9$, and $3\mid n$. [Python](triads.py) and [C++20](incidence/capacity.cpp) with the `--triads` option agree on the [838 scores](triads/bound_shapes.txt). A [short check](triads/local.py) tests the cycle, line-pair and grid inequalities separately.
 
 **[Repeated tips and split pairs give 1,323.](repeats.md)** A repetition needs a diagonal edge and at least two common neighbors in the point graph. Splitting the cost by the type of the high line on each cycle avoids double counting. This gives $310(n-1320)\ge66$, then use $3\mid n$. Run [Python](capacity.py) or [C++20](incidence/capacity.cpp) with `--repeats` for the [419 scores](repeats/bound_shapes.txt). The [cycle check](repeats/cycles.py) is optional.
 

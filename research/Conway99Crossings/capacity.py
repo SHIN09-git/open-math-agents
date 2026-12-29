@@ -36,6 +36,7 @@ class Bound(NamedTuple):
 CAPACITY = Bound(5, 2, 0, 9, 0, 602, 1317)
 FIBERS = Bound(12, 5, 0, 26, 1, 1508, 1320)
 REPEATS = Bound(19, 4, 4, 33, 6, 2376, 1323)
+TRIADS = Bound(20, 4, 4, 30, 0, 2413, 1326)  # See triads.py for the extra terms.
 
 
 # Two further signed product inequalities, in the convention of oriented.py.
@@ -193,13 +194,18 @@ def point(deg, edges, ng, rules, rule=CAPACITY):
     m = comb(e, 2) - sum(comb(d, 2) for d in deg)
     target = 2*(21-e)
     u, v, w = rule.line, rule.split + rule.repeat, rule.excess
-    fixed = 8*v*m - w*target + rule.offset - rule.slope*e
+    # A grid having no crossing here can cost at most two units in triads.py.
+    triads = rule == TRIADS
+    reserve = 2*sum(deg[i] + deg[j] == e+1 for i, j in edges) if triads else 0
+    fixed = 8*v*m - w*target + rule.offset - rule.slope*e - reserve
     cap = [12-2*d for d in deg]
 
     def preliminary(d, a):
         val = (w-2*v*min(2, d))*a + u*charge(6-d, a)
         if rule.marked:
             val -= 2*rule.marked*((d, a) == (0, 3)) + 8*((d, a) == (2, 4))
+        if triads and (d, a) == (2, 4):
+            val -= 22
         if rule.repeat and d == 2:
             val += 2*rule.repeat*max(0, a-4)
         return val
@@ -242,7 +248,11 @@ def point(deg, edges, ng, rules, rule=CAPACITY):
             k = u*max(basic, 2*delta) + rule.split*s
             shape = tuple(sorted(zip(deg, values)))
             if rule.repeat and not any(d == 2 and a > 4 for d, a in shape):
-                k += rule.repeat*s
+                k += (3 if triads else rule.repeat)*s
+            if triads:
+                chosen = shape.count((2, 4))
+                cost += 22*chosen + reserve
+                k -= 22*min(chosen, delta) + reserve
             if rule.marked:
                 # Undo both per-label discounts before using the joint bounds.
                 marked, chosen = shape.count((0, 3)), shape.count((2, 4))

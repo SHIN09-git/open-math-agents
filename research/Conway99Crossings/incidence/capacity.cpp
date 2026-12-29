@@ -1,4 +1,4 @@
-// Independent integer checks for capacity.md, fibers.md and repeats.md. Run from incidence/.
+// Independent integer checks for capacity.md, fibers.md, repeats.md and triads.md. Run from incidence/.
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -68,6 +68,8 @@ int diagonal_credit(const Test& q) {
     return loss - 2 * pairs;
 }
 
+#include "triads.hpp"
+
 template <int goal> int weighted(const Test& q) {
     constexpr bool fibers = goal >= 1320;
     constexpr int u = goal == 1323 ? 19 : fibers ? 12 : 5;
@@ -81,6 +83,7 @@ template <int goal> int weighted(const Test& q) {
 
     if (fibers && q.shape == Shape{{{0, 0}, {1, 4}, {1, 4}, {2, 4}, {3, 6}, {3, 6}, {4, 4}}})
         e = max(e, 8);
+    if constexpr (goal == 1326) return triads::score(q, e);
     bool extra = goal == 1323;
     for (auto [d, a] : q.shape)
         if (d == 2 && a > 4) extra = false;
@@ -143,7 +146,7 @@ int minimum = inf;
 
 // No cost-based pruning. Generate the a's in descending order of grid degree.
 template <int goal> struct Point {
-    int degrees[7]{}, a[7]{}, demand[128]{}, total[128]{}, edges = 0, base = 0;
+    int degrees[7]{}, a[7]{}, demand[128]{}, total[128]{}, edges = 0, base = 0, star = 0;
     U ng[7]{};
 
     int singles(int threshold) const {
@@ -174,7 +177,11 @@ template <int goal> struct Point {
                 if (degrees[i] == 2) over += max(0, a[i] - 4);
             }
             const int h = marked - 3 * min(marked, excess);
-            if constexpr (goal == 1323) {
+            if constexpr (goal == 1326) {
+                margin = base + 30 * excess - 16 * hits + 8 * over;
+                k = 20 * max(fees, 2 * excess) + (over ? 4 : 7) * s -
+                    22 * min(chosen, excess) - 2 * star;
+            } else if constexpr (goal == 1323) {
                 margin = base + 33 * excess - 16 * hits + 8 * over + 6 * h;
                 k = 19 * max(fees, 2 * excess) + (over ? 4 : 8) * s - 8 * min(chosen, excess);
             } else {
@@ -244,7 +251,12 @@ template <int goal> struct Point {
         }
         int m = edges * (edges - 1) / 2;
         for (int d : degrees) m -= d * (d - 1) / 2;
-        if constexpr (goal == 1323)
+        if constexpr (goal == 1326) {
+            base = 64 * m - 316 * edges + 2413;
+            for (int i = 0; i < 7; ++i)
+                for (int j = 0; j < i; ++j)
+                    star += !(ng[i] & bit(j)) && degrees[i] + degrees[j] == edges + 1;
+        } else if constexpr (goal == 1323)
             base = 64 * m - 310 * edges + 2376;
         else if constexpr (goal == 1320)
             base = 40 * m - 196 * edges + 1508;
@@ -256,15 +268,22 @@ template <int goal> struct Point {
 };
 
 template <int goal> void run() {
-    static_assert(goal == 1317 || goal == 1320 || goal == 1323);
-    const auto table = goal == 1323   ? "../repeats/bound_shapes.txt"
+    static_assert(goal == 1317 || goal == 1320 || goal == 1323 || goal == 1326);
+    const auto table = goal == 1326   ? "../triads/bound_shapes.txt"
+                       : goal == 1323 ? "../repeats/bound_shapes.txt"
                        : goal == 1320 ? "../fibers/bound_shapes.txt"
                                       : "../capacity/bound_shapes.txt";
     deficits::verify(table, weighted<goal>, false);
     mates::totals.report();
     cuts::totals.report();
     cout << "Separate " << separate << ", four mixed " << four << endl;
-    if (goal == 1323) cout << "Diagonal credit " << credits << endl;
+    if (goal == 1326) {
+        check(triads::triangles == 12 && triads::directed == 6 && deficits::surplus.size() == 838,
+              "additional cases");
+        cout << "Triangle cuts " << triads::triangles << ", signed products " << triads::directed
+             << endl;
+    }
+    if (goal >= 1323) cout << "Diagonal credit " << credits << endl;
     if (goal >= 1320) cout << "Positive " << positive << ", negative " << negative << endl;
     oriented::verify(true);
     oriented::exclude({{{1, 0}, {2, 4}, {2, 4}, {2, 8}, {3, 0}, {4, 4}, {4, 4}}}, 6, 30);
@@ -306,6 +325,12 @@ template <int goal> void run() {
     check(graphs == 454 && assignments > 0, "census");
     cout << graphs << " graphs, " << assignments << " assignments, " << lookups << " lookups, "
          << tight << " tight, minimum " << minimum << endl;
+    if constexpr (goal == 1326) {
+        static_assert(2 * (30 + 8 + 6 * 20) == 316 && 316 * (2079 - 1323) - 99 * 2413 == 9);
+        cout << "With no red line and the four-line theorem, 316(n - 1323) >= 9. Hence n >= 1326."
+             << endl;
+        return;
+    }
     if constexpr (goal == 1323) {
         static_assert(33 + 6 * 19 + 8 == 155 && 2 * 155 == 310 &&
                       310 * (2079 - 1320) - 99 * 2376 == 66);
@@ -333,8 +358,10 @@ int main(int argc, char** argv) {
             capacity::run<1320>();
         else if (argc == 2 && string(argv[1]) == "--repeats")
             capacity::run<1323>();
+        else if (argc == 2 && string(argv[1]) == "--triads")
+            capacity::run<1326>();
         else
-            throw runtime_error("usage: capacity [--fibers | --repeats]");
+            throw runtime_error("usage: capacity [--fibers | --repeats | --triads]");
     } catch (const exception& ex) {
         cerr << ex.what() << endl;
         return 1;

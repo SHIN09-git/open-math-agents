@@ -39,8 +39,8 @@ struct Test {
     explicit Test(const vector<Arc>& f)
         : arcs(f), n(int(f.size())), data(n), grid_low(n * n), grid_high(n * n), chosen(n) {}
 
-    void group(int a, int b) {
-        int own = -1;
+    vector<Row> enumerate(int a, int b, int& own) const {
+        own = -1;
         int last[14]{}, total[14]{};
         for (int k = 0; k < n; ++k) {
             auto [i, j] = arcs[k];
@@ -74,7 +74,12 @@ struct Test {
             }
         };
         visit(visit, 0);
+        return rows;
+    }
 
+    void group(int a, int b) {
+        int own;
+        auto rows = enumerate(a, b, own);
         // Permuting the four rows cannot change these sums and products.
         Bounds grid;
         array<Row, 4> block;

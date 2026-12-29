@@ -4,7 +4,7 @@
 
 [中文证明和复算方法](stars/README.zh.md) · [英文完整证明](stars/README.md) · [逐起点计数](stars/results.csv)
 
-另一份[三角形对计数](../Conway99Crossings/README.zh.md)不要求棱柱结构，证明至少有 1,323 对互不相交的三角形恰由两条边相连。Conway 99 图是否存在仍未解决。
+另一份[三角形对计数](../Conway99Crossings/README.zh.md)不要求棱柱结构，证明至少有 1,326 对互不相交的三角形恰由两条边相连。Conway 99 图是否存在仍未解决。
 
 ## 此前的七列定理和外围邻域搜索
 
