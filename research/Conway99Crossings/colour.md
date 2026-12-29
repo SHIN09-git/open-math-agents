@@ -90,3 +90,5 @@ The first inequality gives $L\le126$. On that range the second polynomial is dec
 If $G$ has three red rows, its 90 exterior points split into three colour classes of size 30. Each class is the disjoint union of five induced triangular prisms, with no edges between these prisms. Indeed the other five grids on its row partition these points into groups of six. A point of one group already has its unique neighbor in every other grid on the row, lying on the row itself.
 
 Between any two of these six-point groups of different colours there is a perfect matching. A point of one group has no neighbor on the other group's row, so its unique neighbor in the corresponding grid belongs to the other group. The same argument in reverse proves bijectivity. This supplies a necessary structure for a single ruling of three red lines. The proposition above by itself does not exclude one such ruling.
+
+The [bound on degrees of prism faces](parallel.md) shows that at most one of the five prisms of a given colour can have a triangular face on four grids. The ten degrees sum to at most 32.
