@@ -1,5 +1,5 @@
 // Independent verification. Use ./audit for the incidence certificates and
-// ./audit --ruling, --patch, --cycle, --interval, --separation, --products, --deficits or --four for later certificates.
+// ./audit --ruling, --patch, --cycle, --interval, --separation, --products, --deficits, --four or --red-free for later certificates.
 // Compile with g++ -O3 -std=c++20 audit.cpp -o audit, then run ./audit in this directory.
 #include <algorithm>
 #include <array>
@@ -265,8 +265,8 @@ bool at_bound = false;
 bool separation = false;
 bool products = false;
 bool use_deficits = false;
-bool four_free = false;
-int omitted = 0;
+bool four_free = false, red_free = false;
+int omitted = 0, omitted_red = 0, omitted_dense = 0;
 constexpr U bit(int i) { return 1u << i; }
 int edge_id[7][7]{};
 int graphs = 0, ordered = 0;
@@ -663,7 +663,7 @@ struct AxisGraph {
         }
     }
     void verify(bool patches) {
-        // For --four only, invoke the separate result in clique/README.md.
+        // Both --four and --red-free invoke the result in clique/README.md.
         if (four_free) {
             for (U subset = 0; subset < 128; ++subset) {
                 if (popcount(subset) != 4)
@@ -676,6 +676,16 @@ struct AxisGraph {
                     return;
                 }
             }
+        }
+        // The first exclusion is the explicit hypothesis of --red-free.
+        // The second uses the vertex bound in density/README.md.
+        if (red_free && d[6] == 6) {
+            ++omitted_red;
+            return;
+        }
+        if (red_free && e >= 12) {
+            ++omitted_dense;
+            return;
         }
         // Count disjoint nonedges directly from adjacency masks.
         if (patches) {
@@ -721,18 +731,22 @@ struct AxisGraph {
 int main(int argc, char **argv) {
     const bool ruling = argc == 2 && string(argv[1]) == "--ruling";
     const bool patch = argc == 2 && string(argv[1]) == "--patch";
-    four_free = argc == 2 && string(argv[1]) == "--four";
+    red_free = argc == 2 && string(argv[1]) == "--red-free";
+    four_free = red_free || (argc == 2 && string(argv[1]) == "--four");
     use_deficits = four_free || (argc == 2 && string(argv[1]) == "--deficits");
     products = use_deficits || (argc == 2 && string(argv[1]) == "--products");
     separation = products || (argc == 2 && string(argv[1]) == "--separation");
     at_bound = separation || (argc == 2 && string(argv[1]) == "--interval");
     cycles = at_bound || (argc == 2 && string(argv[1]) == "--cycle");
     check(ruling || patch || cycles || argc == 1,
-          "usage: audit [--ruling|--patch|--cycle|--interval|--separation|--products|--deficits|--four]");
+          "usage: audit [--ruling|--patch|--cycle|--interval|--separation|--products|--deficits|--four|--red-free]");
     if (cycles)
         resolution::verify();
     if (separation) {
-        const string folder = four_free      ? "four"
+        if (red_free)
+            cout << "Assume no line on six grids. Check clique/ and density/ separately." << endl;
+        const string folder = red_free       ? "redfree"
+                              : four_free    ? "four"
                               : use_deficits ? "deficits"
                               : products     ? "products"
                                              : "separation";
@@ -804,6 +818,12 @@ int main(int argc, char **argv) {
         check(omitted == 100, "four-line graph count");
         cout << omitted << " representatives excluded by the four-line theorem" << endl;
     }
+    if (red_free) {
+        check(omitted_red == 33 && omitted_dense == 33, "red-free census");
+        cout << omitted_red << " further representatives with red lines, "
+             << omitted_dense << " further representatives with twelve or more grids, "
+             << graphs - omitted - omitted_red - omitted_dense << " retained" << endl;
+    }
     cout << graphs << " representatives, " << assignments << " assignments" << endl;
     for (auto &p : certs) {
         p.grids();
@@ -812,9 +832,12 @@ int main(int argc, char **argv) {
     if (separation) {
         const auto &p = certs.front();
         const I Q = p.eta + 6 * p.tau;
-        const I limit = four_free ? 1281 : (use_deficits ? 1278 : (products ? 1275 : 1272));
+        const I limit = red_free ? 1287 : four_free ? 1281 : use_deficits ? 1278
+                                                       : products ? 1275 : 1272;
         const I gap = 99 * p.beta + 2 * Q * (2079 - limit);
         check(Q > 0 && p.alpha == 2 * Q && gap >= 0 && limit % 3 == 0, "grid cancellation");
+        if (red_free)
+            cout << "Under the no-red-line hypothesis, ";
         cout << "Q = " << Q << ", gap at n = " << limit << " is " << gap
              << ", hence n >= " << limit + 3 << "." << endl;
         return 0;
