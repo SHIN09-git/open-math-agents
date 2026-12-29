@@ -213,7 +213,7 @@ def negative_pivot(graph):
     raise ValueError("surviving candidate")
 
 
-def main(stream):
+def main(stream, on_graph=None):
     seen = set()
     supports = set()
     paired = Counter()
@@ -240,6 +240,8 @@ def main(stream):
                 adj = extension(graph, parts, matching, assignment)
                 if quota_ok(adj):
                     pivots[negative_pivot(adj)] += 1
+                    if on_graph is not None:
+                        on_graph(adj)
         if found:
             paired[key] += 1
     ensure(trailer == (483041, 10544, 10146732, 312, 2696), "missing or incorrect trailer")

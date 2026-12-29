@@ -133,3 +133,25 @@ The two generators produce the same records, possibly in a different order. The 
 Two supports account for the last 107 multisets, contributing 79 and 28 multisets and 328 and 104 matchings. In the first elimination order the first negative principal minor has order 44, 45, 46 or 47 in 44, 32, 92 or 24 cases respectively.
 
 [The first generator](covers.cpp) fills degrees one vertex at a time and stores residual quotas as bit masks. [The second generator](cycles.cpp) builds cycles from the least unused vertex. It precomputes all 15,400 partitions into four triples and subtracts individual pair counts. [The second final check](forms.cpp) assigns the first two complementary pairs to $01/23,02/13$ and tries both orders for $03/12$. Relabeling the four lines always permits this choice. It uses equality in the first inequality of Section 3. Two cells in complementary squares have no common neighbour in $Y$, since the $S$ label of a member of $Y$ cannot avoid both complementary pairs.
+
+## 6. A check with four short integer witnesses
+
+The last 192 candidates fall into exactly four isomorphism classes of size 48. [The short table](witnesses.txt) gives all four representatives and their integer vectors. Write $s=\sum_v w_v^2$ and $b=\sum_{uv\in E(F)}w_u w_v$, with every edge counted once.
+
+| Case | $\operatorname{tr}(A_F^{10})$ | $s$ | $b$ | $4s+2b$ |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 2,025,575,766 | 60 | -121 | -2 |
+| 2 | 2,025,657,686 | 58 | -117 | -2 |
+| 3 | 2,025,576,086 | 74 | -149 | -2 |
+| 4 | 2,025,661,526 | 66 | -133 | -2 |
+
+Distinct traces prove that these representatives are pairwise nonisomorphic. For each candidate the code uses the trace to select a representative, constructs a bijection from endpoint permutations, and checks the entire adjacency relation. Each coordinate has absolute value at most two. The four quadratic forms all equal $-2$ and can be checked by summing over edges.
+
+**Numbering in the short table.** Vertices 0 through 11 form $X$ as in Section 5. Each of its three groups of four is a square here. The endpoints on $T$ are 12 through 17, $p$ is 18 and the endpoints on $S$ are 19 through 26, consecutive in pairs. The six squares in $Z$ correspond to $01,02,03,12,13,23$ in order, with vertices 27 through 50. Within each square use the endpoint combinations $00,01,10,11$ in order, with adjacency at Hamming distance one.
+
+After each `case` header, six rows give the three neighbours in $X$ for each cell of the six squares. A and B denote 10 and 11. The next row gives the matchings $01\to23,02\to13,03\to12$. For example `3210` joins cell 0 to cell 3, cell 1 to cell 2 and so on. The last five rows list the 51 coordinates in order.
+
+```sh
+python3 -B witnesses.py             # check the four representatives and vectors
+python3 -B witnesses.py covers.txt  # also verify all 192 isomorphisms
+```
