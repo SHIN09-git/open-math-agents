@@ -1,5 +1,6 @@
-"""Prove n >= 1,317 using only point inequalities. See capacity.md."""
+"""Prove n >= 1,317 or, with --fibers, n >= 1,320. See capacity.md and fibers.md."""
 
+from argparse import ArgumentParser
 from collections import Counter
 from itertools import combinations, product
 from math import comb
@@ -64,9 +65,24 @@ EARLIER = {
 }
 FOUR_MIXED = ((0, 2), (0, 2), (2, 4), (2, 6), (2, 6), (4, 4), (4, 4))
 SPECIAL = "0111 0211 0302 0402 0502 0602 1211 1302 1402 1502 1602 2311 2411 3411"
+SECOND_PRODUCT = ((0, 0), (1, 4), (1, 4), (2, 4), (3, 6), (3, 6), (4, 4))
 
 
-def split_bounds(shape, ng, t):
+def fiber_value(shape, ng, t):
+    """A lone double pair linked twice requires a single link somewhere on the line."""
+    value = 0
+    for i, label in enumerate(shape):
+        if label != (2, 4):
+            continue
+        reverse = [t[j][i] for j in ng[i] if t[i][j] == 2]
+        if 1 in reverse:
+            value -= 8
+        elif reverse.count(0) == 1:
+            value += 4
+    return value
+
+
+def split_bounds(shape, ng, t, *, fibers=False):
     """Minimize the sum of both singleton counts, also under sum E = 0."""
     relaxed = at_zero = 0
     for i in range(7):
@@ -79,8 +95,11 @@ def split_bounds(shape, ng, t):
             sides = [fixed + [j for j, bit in zip(once, bits) if bit == k] for k in (0, 1)]
             if any(len(side) == 1 for side in sides):
                 continue
-            score = sum(sum(shape[j][0] <= h for j in side) == 1
-                        for h in (0, 1) for side in sides)
+            score = 0
+            for h in (0, 1):
+                for side in sides:
+                    n = sum(shape[j][0] <= h for j in side)
+                    score += n == 1 or (fibers and len(side)-n == 1)
             best = min(best, score)
             if not separate or bits[0] != bits[1]:
                 conditional = min(conditional, score)
@@ -91,7 +110,8 @@ def split_bounds(shape, ng, t):
     return relaxed, at_zero
 
 
-def evaluator(totals):
+def evaluator(totals, *, fibers=False):
+    u, v = (12, 5) if fibers else (5, 2)
     previous = cuts.evaluator(totals)
 
     def evaluate(shape, ng, t, costs):
@@ -99,34 +119,49 @@ def evaluator(totals):
         if lower is None:
             return None
         e = max(lower, EARLIER.get(shape, 0))
-        scores = split_bounds(shape, ng, t)
+        if fibers and shape == SECOND_PRODUCT:
+            e = max(e, 8)
+        scores = split_bounds(shape, ng, t, fibers=fibers)
         if scores is None:
             return None
         s, z = scores
-        result = 5*e + 2*s
+        result = u*e + v*s
         if e == 0:
             # Positive total E is even here, since all line bounds are zero.
-            result = min(2*z, 10 + 2*s)
+            result = min(v*z, 2*u + v*s)
             totals["separate"] += z > s
         if shape == FOUR_MIXED and e < 8:
             key = " ".join(f"{i}{j}{t[i][j]}{t[j][i]}" for i, j in combinations(range(7), 2)
                            if j in ng[i])
             ensure(key == SPECIAL and e == 6 and s == 4, "unexpected four-mixed table")
-            result = max(result, min(5*6 + 2*8, 5*8 + 2*4))
+            result = max(result, min(u*6 + v*8, u*8 + v*4))
             totals["four"] += 1
+        if fibers:
+            value = fiber_value(shape, ng, t)
+            totals["positive"] += value > 0
+            totals["negative"] += value < 0
+            result += value
         return result
 
     return evaluate
 
 
-def point(deg, edges, ng, rules):
+def point(deg, edges, ng, rules, *, fibers=False):
     """Check every completion with negative preliminary margin at this point."""
     e = len(edges)
     m = comb(e, 2) - sum(comb(d, 2) for d in deg)
     target = 2*(21-e)
-    fixed = 16*m - 9*target - 78*e + 602
+    u, v, w = (12, 5, 26) if fibers else (5, 2, 9)
+    fixed = 8*v*m - w*target + (1508-196*e if fibers else 602-78*e)
     cap = [12-2*d for d in deg]
-    options = [[(a, (9-4*min(2, d))*a + 5*charge(6-d, a))
+
+    def preliminary(d, a):
+        val = (w-2*v*min(2, d))*a + u*charge(6-d, a)
+        if fibers:
+            val -= 2*((d, a) == (0, 3)) + 8*((d, a) == (2, 4))
+        return val
+
+    options = [[(a, preliminary(d, a))
                 for a in range(cap[i]+1) if a != 1] for i, d in enumerate(deg)]
 
     # Ignore all constraints on the remaining values except their minimum sum.
@@ -160,12 +195,18 @@ def point(deg, edges, ng, rules):
                 return 10**9
             basic = sum(charge(6-d, a) for d, a in zip(deg, values))
             s = singles(deg, ng, values, 0) + singles(deg, ng, values, 1)
-            k = 5*max(basic, 2*(total-target)) + 2*s
+            delta = total-target
+            k = u*max(basic, 2*delta) + v*s
             shape = tuple(sorted(zip(deg, values)))
+            if fibers:
+                # Undo both per-label discounts before using the joint bounds.
+                marked, chosen = shape.count((0, 3)), shape.count((2, 4))
+                cost += 2*marked + 8*chosen + marked - 3*min(marked, delta)
+                k -= 8*min(chosen, delta)
             other = rules.get(shape, 0)
             if other is None:
                 return 10**9
-            return cost - 5*basic + max(k, other)
+            return cost - u*basic + max(k, other)
 
         best = 10**9
         bit = 1 << i
@@ -182,11 +223,11 @@ def point(deg, edges, ng, rules):
     return visit(0, fixed, 0)
 
 
-def verify(prefix):
+def verify(prefix, *, fibers=False):
     mixed_case()
     earlier = oriented.exclusions() | alternating_square() | check_arrows()
     totals = Counter()
-    rules = verify_shapes(prefix, refine=evaluator(totals), deduct_base=False)
+    rules = verify_shapes(prefix, refine=evaluator(totals, fibers=fibers), deduct_base=False)
     print("Refinements", dict(sorted(totals.items())))
     ensure(rules.keys().isdisjoint(earlier), "overlapping exclusions")
     rules.update(earlier)
@@ -200,18 +241,26 @@ def verify(prefix):
         for i, j in f:
             ng[i].add(j)
             ng[j].add(i)
-        margin = point(d, edges, ng, rules)
+        margin = point(d, edges, ng, rules, fibers=fibers)
         ensure(margin >= 0, "point inequality", d, edges, margin)
         margins.append(margin)
     ensure(len(margins) == 454, "point census")
     print(len(margins), "point graphs, minimum margin bound", min(margins))
+    if fibers:
+        gap = 196*(2079-1317) - 99*1508
+        ensure(26+6*12 == 98 and 2*98 == 196 and gap == 60, "summation")
+        print("196(n - 1317) >= 60, hence n >= 1320 by divisibility by 3.")
+        return
     gap = 78*(2079-1314) - 99*602
     ensure(9+6*5 == 39 and 2*39 == 78 and gap == 72, "summation")
     print("78(n - 1314) >= 72, hence n >= 1317 by divisibility by 3.")
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--fibers", action="store_true", help="use the three fibers of each line")
+    args = parser.parse_args()
     print("Assume no red line. Check clique/ separately.")
     verify_resolutions()
     verify_products()
-    verify("capacity/bound_")
+    verify("fibers/bound_" if args.fibers else "capacity/bound_", fibers=args.fibers)

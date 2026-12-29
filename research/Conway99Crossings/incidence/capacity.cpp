@@ -1,4 +1,4 @@
-// Independent integer check for capacity.md. Run from the incidence directory.
+// Independent integer checks for capacity.md and fibers.md. Run from incidence/.
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -33,9 +33,28 @@ constexpr U bit(int i) {
     return 1u << i;
 }
 constexpr int inf = 1000;
-int separate = 0, four = 0;
+int separate = 0, four = 0, positive = 0, negative = 0;
 
-int weighted(const Test& q) {
+int fiber_value(const Test& q) {
+    int result = 0;
+    for (int i = 0; i < 7; ++i) {
+        if (q.shape[i] != pair{2, 4}) continue;
+        int links[3]{};
+        for (int j : q.ng[i])
+            if (q.t[i][j] == 2) ++links[2 - q.t[j][i]];
+        if (links[1])
+            result -= 8;
+        else if (links[2] == 1)
+            result += 4;
+    }
+    positive += result > 0;
+    negative += result < 0;
+    return result;
+}
+
+template <bool fibers> int weighted(const Test& q) {
+    constexpr int u = fibers ? 12 : 5;
+    constexpr int v = fibers ? 5 : 2;
     int e = cuts::refine(q);
     if (e == mates::impossible) return inf;
     if (q.shape == Shape{{{0, 0}, {0, 4}, {2, 4}, {2, 4}, {2, 8}, {4, 4}, {4, 4}}} ||
@@ -43,6 +62,8 @@ int weighted(const Test& q) {
         e = max(e, 6);
     if (q.shape == Shape{{{0, 0}, {1, 4}, {1, 4}, {2, 4}, {2, 8}, {4, 4}, {4, 4}}}) e = max(e, 8);
 
+    if (fibers && q.shape == Shape{{{0, 0}, {1, 4}, {1, 4}, {2, 4}, {3, 6}, {3, 6}, {4, 4}}})
+        e = max(e, 8);
     U low[2]{};
     for (int i = 0; i < 7; i++)
         for (int h = 0; h < 2; h++)
@@ -63,7 +84,9 @@ int weighted(const Test& q) {
             if (popcount(left) != 1 && popcount(right) != 1) {
                 int price = 0;
                 for (U mask : low)
-                    price += (popcount(left & mask) == 1) + (popcount(right & mask) == 1);
+                    for (U side : {left, right})
+                        price +=
+                            popcount(side & mask) == 1 || (fibers && popcount(side & ~mask) == 1);
                 best = min(best, price);
                 if (!force || popcount(sub) == 1) conditional = min(conditional, price);
             }
@@ -73,9 +96,10 @@ int weighted(const Test& q) {
         s += best;
         z += conditional;
     }
+    const int bonus = fibers ? fiber_value(q) : 0;
     if (!e) {
         separate += z > s;
-        return min(2 * z, 10 + 2 * s);
+        return bonus + min(v * z, 2 * u + v * s);
     }
     const Shape special{{{0, 2}, {0, 2}, {2, 4}, {2, 6}, {2, 6}, {4, 4}, {4, 4}}};
     if (q.shape == special && e < 8) {
@@ -86,16 +110,16 @@ int weighted(const Test& q) {
                       false),
               "four mixed pairs");
         ++four;
-        return min(5 * 6 + 2 * 8, 5 * 8 + 2 * 4);
+        return bonus + min(u * 6 + v * 8, u * 8 + v * 4);
     }
-    return 5 * e + 2 * s;
+    return bonus + u * e + v * s;
 }
 
 I assignments = 0, lookups = 0, tight = 0;
 int minimum = inf;
 
 // No cost-based pruning. Generate the a's in descending order of grid degree.
-struct Point {
+template <bool fibers> struct Point {
     int degrees[7]{}, a[7]{}, demand[128]{}, total[128]{}, edges = 0, base = 0;
     U ng[7]{};
 
@@ -117,8 +141,20 @@ struct Point {
     void evaluate(int n, int fees, int hits) const {
         ++assignments;
         const int excess = n - demand[127];
-        int margin = base + 9 * excess - 4 * hits;
-        int k = 5 * max(fees, 2 * excess) + 2 * (singles(0) + singles(1));
+        const int s = singles(0) + singles(1);
+        int margin, k;
+        if constexpr (fibers) {
+            int marked = 0, chosen = 0;
+            for (int i = 0; i < 7; ++i) {
+                marked += degrees[i] == 0 && a[i] == 3;
+                chosen += degrees[i] == 2 && a[i] == 4;
+            }
+            margin = base + 26 * excess - 10 * hits + marked - 3 * min(marked, excess);
+            k = 12 * max(fees, 2 * excess) + 5 * s - 8 * min(chosen, excess);
+        } else {
+            margin = base + 9 * excess - 4 * hits;
+            k = 5 * max(fees, 2 * excess) + 2 * s;
+        }
         if (margin + k <= 0) {
             ++lookups;
             Shape shape{};
@@ -178,17 +214,19 @@ struct Point {
         }
         int m = edges * (edges - 1) / 2;
         for (int d : degrees) m -= d * (d - 1) / 2;
-        base = 16 * m - 78 * edges + 602;
+        base = fibers ? 40 * m - 196 * edges + 1508 : 16 * m - 78 * edges + 602;
         assign(6, 0, 0, 0, 0);
         return true;
     }
 };
 
-void run() {
-    deficits::verify("../capacity/bound_shapes.txt", weighted, false);
+template <bool fibers> void run() {
+    const auto table = fibers ? "../fibers/bound_shapes.txt" : "../capacity/bound_shapes.txt";
+    deficits::verify(table, weighted<fibers>, false);
     mates::totals.report();
     cuts::totals.report();
     cout << "Separate " << separate << ", four mixed " << four << endl;
+    if (fibers) cout << "Positive " << positive << ", negative " << negative << endl;
     oriented::verify(true);
     oriented::exclude({{{1, 0}, {2, 4}, {2, 4}, {2, 8}, {3, 0}, {4, 4}, {4, 4}}}, 6, 30);
 
@@ -199,7 +237,7 @@ void run() {
     vector<bool> seen(bit(21));
     for (U mask = 0; mask < bit(21); ++mask) {
         if (seen[mask]) continue;
-        Point p;
+        Point<fibers> p;
         for (int i = 0; i < 7; ++i)
             for (int j = 0; j < i; ++j) {
                 if (edge[i][j] & mask) {
@@ -229,15 +267,26 @@ void run() {
     check(graphs == 454 && assignments > 0, "census");
     cout << graphs << " graphs, " << assignments << " assignments, " << lookups << " lookups, "
          << tight << " tight, minimum " << minimum << endl;
+    if constexpr (fibers) {
+        static_assert(26 + 6 * 12 == 98 && 2 * 98 == 196 && 196 * (2079 - 1317) - 99 * 1508 == 60);
+        cout << "With no red line and the four-line theorem, 196(n - 1317) >= 60. Hence n >= 1320."
+             << endl;
+        return;
+    }
     static_assert(9 + 6 * 5 == 39 && 2 * 39 == 78 && 78 * (2079 - 1314) - 99 * 602 == 72);
     cout << "With no red line and the four-line theorem, 78(n - 1314) >= 72. Hence n >= 1317."
          << endl;
 }
 } // namespace capacity
 
-int main() {
+int main(int argc, char** argv) {
     try {
-        capacity::run();
+        if (argc == 1)
+            capacity::run<false>();
+        else if (argc == 2 && string(argv[1]) == "--fibers")
+            capacity::run<true>();
+        else
+            throw runtime_error("usage: capacity [--fibers]");
     } catch (const exception& ex) {
         cerr << ex.what() << endl;
         return 1;

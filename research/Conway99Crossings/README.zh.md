@@ -1,8 +1,10 @@
 # Conway 99 图中两条边相连的三角形对
 
-如果存在强正则图 $\operatorname{srg}(99,14,1,2)$，那么至少有 **[1,317 对](capacity.zh.md)**互不相交、恰好由两条边相连的三角形。这里按无序对计数。全图至多有 **[103 个网格](grid103.zh.md)**，即诱导的 $3\times3$ 车图。由三角形对数可得，图里至少有 **210,603 个诱导六边形**，至多有 **947 个诱导三棱柱**。这些结论不要求图有对称性，也不要求事先存在某个棱柱。99 图是否存在仍未解决。
+如果存在强正则图 $\operatorname{srg}(99,14,1,2)$，那么至少有 **[1,320 对](fibers.zh.md)**互不相交、恰好由两条边相连的三角形。这里按无序对计数。全图至多有 **[103 个网格](grid103.zh.md)**，即诱导的 $3\times3$ 车图。由三角形对数可得，图里至少有 **210,606 个诱导六边形**，至多有 **946 个诱导三棱柱**。这些结论不要求图有对称性，也不要求事先存在某个棱柱。99 图是否存在仍未解决。
 
 [此前下界 1,305（20 页中文 PDF）](output/pdf/conway-odd-zh.pdf) · [源文件和页码](paper/odd/) · [此前上界 104（中文 PDF）](output/pdf/conway-grid104-zh.pdf) · [源文件和页码](paper/diagonals/) · [此前上界 105（中文 PDF）](output/pdf/conway-grid105-zh.pdf) · [源文件和页码](paper/total/) · [单点上界 11（中文 PDF）](output/pdf/conway-grid-bounds-zh.pdf) · [源文件和页码](paper/grids/) · [四线限制（中文 PDF）](output/pdf/conway-four-lines-zh.pdf) · [源文件和页码](paper/four/) · [下界 1,284 的证明](four.zh.md) · [四线定理和复算方法](clique/README.zh.md) · [64 种局部赋值](four/bound_shapes.txt) · [Python 数值检查](four.py) · [C++20 数值检查](incidence/audit.cpp) · [整数表](four/) · [英文主文](README.md)
+
+**[同一条线的三个纤维给出下界 1,320。](fibers.zh.md)** 如果一个纤维中恰有一对双非活跃点带两个连接，则三个纤维中至少有一对双非活跃点只连一次。把这条限制与连接边两侧的拆开次数合用，得到 $196(n-1317)\ge60$，再用 $3\mid n$。[Python](capacity.py) 和 [C++20](incidence/capacity.cpp) 均用 `--fibers` 核对[332 行整数表](fibers/bound_shapes.txt)和 454 个点图代表。
 
 **[每对线最多能选几次？下界 1,317。](capacity.zh.md)** 交叉选中一对线的次数受两侧较小的网格数限制。用两个门槛计算损失后，只需检查一条逐点不等式。对 99 个点求和得到 $78(n-1314)\ge72$，再用 $3\mid n$。证明用到[四线定理](clique/README.zh.md)，无需预先知道单点网格数上界。[Python](capacity.py) 和 [C++20](incidence/capacity.cpp) 在 454 个点图代表上复核了[210 行整数表](capacity/bound_shapes.txt)，可直接从这里开始复算。
 
