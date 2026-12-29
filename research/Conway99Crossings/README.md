@@ -3,18 +3,20 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge1284,\qquad g\le104.
+n\ge1284,\qquad g\le103.
 $$
 
 The first inequality implies at least **210,570 induced hexagons** and at most **958 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
 
-[中文说明](README.zh.md) · [104 grids in Chinese (PDF)](output/pdf/conway-grid104-zh.pdf) · [Source](paper/diagonals/) · [Previous proof of 105 in Chinese (PDF)](output/pdf/conway-grid105-zh.pdf) · [Source](paper/total/) · [Vertex bound in Chinese (PDF)](output/pdf/conway-grid-bounds-zh.pdf) · [Source](paper/grids/) · [Four-line theorem in Chinese (PDF)](output/pdf/conway-four-lines-zh.pdf) · [Source](paper/four/) · [Proof of 1,284](four.md) · [Four-line theorem and checks](clique/README.md) · [64 local cases](four/bound_shapes.txt) · [Python numerical check](four.py) · [C++20 numerical check](incidence/audit.cpp) · [Integer tables](four/)
+[中文说明](README.zh.md) · [Previous bound of 104 in Chinese (PDF)](output/pdf/conway-grid104-zh.pdf) · [Source](paper/diagonals/) · [Previous proof of 105 in Chinese (PDF)](output/pdf/conway-grid105-zh.pdf) · [Source](paper/total/) · [Vertex bound in Chinese (PDF)](output/pdf/conway-grid-bounds-zh.pdf) · [Source](paper/grids/) · [Four-line theorem in Chinese (PDF)](output/pdf/conway-four-lines-zh.pdf) · [Source](paper/four/) · [Proof of 1,284](four.md) · [Four-line theorem and checks](clique/README.md) · [64 local cases](four/bound_shapes.txt) · [Python numerical check](four.py) · [C++20 numerical check](incidence/audit.cpp) · [Integer tables](four/)
+
+**[At most 103 grids in total.](grid103.md)** At two fixed tips, draw each line pair selected twice as a bipartite edge. A correction for reversing the tips cancels globally. With no red lines this gives $511\cdot9g\le4831\cdot99$, violated by 27 at $g=104$. [Python](grid103.py) and [C++20](grid103.cpp) use [29 certificates](grid103.txt) for the seven-vertex inequality. All 321 rows of the distributions on 1,021,888 labelled graphs agree byte for byte. The row count below handles red lines.
 
 **[At most eleven grids contain any given vertex.](density/README.md)** This second consequence of the four-line theorem is independent of the triangle-pair bound. At least twelve grids would leave 44 possible graphs on the seven lines. Two implementations agree on all 30,670 tables of corner values. Adjacency tests leave just one table, in which two nonadjacent vertices can share at most one neighbour instead of the required two. If [exactly eleven grids contain a vertex](density/eleven.md), a line through it must lie on six grids. This additional check covers 140,388 tables.
 
 **[A red line forces at most 102 grids.](red_rows.md)** A red line is a triangle on six grids. If at least two lines of a ruling are red, then $g\le90$. With exactly two, $g\le87$, hence $n\ge1296$. This proof uses signs of prism matchings and permutations of five objects. In particular $g\ge103$ forces no red lines, $n\ge1290$ and at most ten grids through each vertex.
 
-**[Short proof of 104 without weights.](slots.md)** Count distinct ordered pairs of tips of open arrows, then count extra uses at the other end. With the red-line bound above this needs just one integer inequality on seven-vertex graphs of maximum degree at most four. [Python](slots.py) and [C++20](slots.cpp) agree on all 115 rows of the distribution. If $g=104$, at most 120 hits are unused in total on lines of degrees one, three and four.
+**[Short proof of 104 without weights.](slots.md)** Count distinct ordered pairs of tips of open arrows, then count extra uses at the other end. With the red-line bound above this needs just one integer inequality on seven-vertex graphs of maximum degree at most four. [Python](slots.py) and [C++20](slots.cpp) agree on all 115 rows of the distribution.
 
 **[Another proof of 104, treating red lines directly.](grid104.md)** Let $R$ count red lines and $P,C$ the counts of pairs of red lines parallel in a grid and intersecting, respectively. A repetition involves two blocks of corners. A corner serving as a tip cannot also be a diagonal endpoint for another repetition in the same block. Together with the [colouring lemma](colour.md) and [15 rows of weights](grid104.txt), this gives
 
