@@ -1,5 +1,5 @@
 // Independent verification. Use ./audit for the incidence certificates and
-// ./audit --ruling, --patch, --cycle or --interval for the later certificates.
+// ./audit --ruling, --patch, --cycle, --interval or --separation for later certificates.
 // Compile with g++ -O3 -std=c++20 audit.cpp -o audit, then run ./audit in this directory.
 #include <algorithm>
 #include <array>
@@ -261,6 +261,7 @@ struct Cert {
 vector<Cert> certs;
 bool cycles = false;
 bool at_bound = false;
+bool separation = false;
 constexpr U bit(int i) { return 1u << i; }
 int edge_id[7][7]{};
 int graphs = 0, ordered = 0;
@@ -463,6 +464,17 @@ struct AxisGraph {
             zero += d[i] == 0 && a[i] == 0;
         }
         sort(shape.begin(), shape.end());
+        if (separation) {
+            // The degree-four separation and two surplus bounds in separation.md.
+            if (shape == Shape{{{0, 2}, {0, 4}, {3, 2}, {3, 6}, {4, 2}, {4, 4}, {4, 4}}}) {
+                units = -1;
+                return 0;
+            }
+            if (shape == Shape{{{0, 2}, {0, 2}, {2, 6}, {3, 4}, {3, 6}, {4, 4}, {4, 4}}})
+                units = max(units, 2);
+            if (shape == Shape{{{0, 0}, {2, 4}, {2, 4}, {2, 5}, {4, 4}, {4, 4}, {4, 4}}})
+                units = max(units, 4);
+        }
         bool small_pair = d[1] == 0 && d[2] == 3 && d[3] == 3 && d[4] == 4 && d[6] == 4 &&
                           shape[0].second == 2 && shape[1].second == 3 &&
                           a[2] + a[3] + a[4] + a[5] + a[6] == 20;
@@ -661,13 +673,16 @@ struct AxisGraph {
 int main(int argc, char **argv) {
     const bool ruling = argc == 2 && string(argv[1]) == "--ruling";
     const bool patch = argc == 2 && string(argv[1]) == "--patch";
-    at_bound = argc == 2 && string(argv[1]) == "--interval";
+    separation = argc == 2 && string(argv[1]) == "--separation";
+    at_bound = separation || (argc == 2 && string(argv[1]) == "--interval");
     cycles = at_bound || (argc == 2 && string(argv[1]) == "--cycle");
     check(ruling || patch || cycles || argc == 1,
-          "usage: audit [--ruling|--patch|--cycle|--interval]");
+          "usage: audit [--ruling|--patch|--cycle|--interval|--separation]");
     if (cycles)
         resolution::verify();
-    if (at_bound) {
+    if (separation) {
+        certs.emplace_back(0, true, "separation", "bound");
+    } else if (at_bound) {
         certs.emplace_back(0, true, "interval", "low");
         certs.emplace_back(0, true, "interval", "high");
     } else if (patch || cycles) {
@@ -730,6 +745,14 @@ int main(int argc, char **argv) {
     for (auto &p : certs) {
         p.grids();
         cout << p.title << " point minimum " << p.point_min << endl;
+    }
+    if (separation) {
+        const auto &p = certs.front();
+        const I Q = p.eta + 6 * p.tau;
+        const I gap = 99 * p.beta + 2 * Q * (2079 - 1272);
+        check(Q > 0 && p.alpha == 2 * Q && gap >= 0 && 1272 % 3 == 0, "separation bound");
+        cout << "Q = " << Q << ", gap at n = 1272 is " << gap << ", hence n >= 1275." << endl;
+        return 0;
     }
     if (at_bound) {
         for (const auto &p : certs) {
