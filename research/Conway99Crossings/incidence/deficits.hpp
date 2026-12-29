@@ -15,6 +15,8 @@ int basic(int d, int a) {
 }
 
 struct Test {
+    using Refinement = int (*)(const Test &);
+    Refinement refine = nullptr;
     Shape shape;
     int best = 1000;
     int t[7][7]{}, index[7][7]{};
@@ -196,7 +198,7 @@ struct Test {
             counts[2]++;
             if (vectors()) {
                 counts[3]++;
-                best = min(best, sum);
+                best = min(best, refine ? refine(*this) : sum);
             }
             return;
         }
@@ -240,7 +242,7 @@ struct Test {
     }
 };
 
-void verify(const string &file) {
+void verify(const string &file, Test::Refinement refine = nullptr) {
     ifstream in(file);
     check(bool(in), "shape table missing");
     unsigned masks[7]{}, bit = 1;
@@ -253,6 +255,7 @@ void verify(const string &file) {
     while (getline(in, line)) {
         istringstream stream(line);
         Test test;
+        test.refine = refine;
         int base = 0;
         string key;
         for (auto &[d, a] : test.shape) {

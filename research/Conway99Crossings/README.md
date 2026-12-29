@@ -3,12 +3,14 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge1296,\qquad g\le103.
+n\ge1302,\qquad g\le103.
 $$
 
-The first inequality implies at least **210,582 induced hexagons** and at most **954 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
+The first inequality implies at least **210,588 induced hexagons** and at most **952 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
 
 [中文说明](README.zh.md) · [Previous bound of 104 in Chinese (PDF)](output/pdf/conway-grid104-zh.pdf) · [Source](paper/diagonals/) · [Previous proof of 105 in Chinese (PDF)](output/pdf/conway-grid105-zh.pdf) · [Source](paper/total/) · [Vertex bound in Chinese (PDF)](output/pdf/conway-grid-bounds-zh.pdf) · [Source](paper/grids/) · [Four-line theorem in Chinese (PDF)](output/pdf/conway-four-lines-zh.pdf) · [Source](paper/four/) · [Proof of 1,284](four.md) · [Four-line theorem and checks](clique/README.md) · [64 local cases](four/bound_shapes.txt) · [Python numerical check](four.py) · [C++20 numerical check](incidence/audit.cpp) · [Integer tables](four/)
+
+**[Odd line excess gives the bound of 1,302.](odd.md)** A line on no grid with three inactive vertices per fibre has odd excess. Its three vertices cannot all have zero local excess. Together with three matching rules and a forced alternating square, the [63 local cases](odd/bound_shapes.txt) give $n>1299.177$ in the absence of red lines. [Python](odd.py) and [C++20](incidence/audit.cpp) check the integer inequalities. Now use $3\mid n$ and the bound of 1,350 with a red line below.
 
 **[Directed deficits give the bound of 1,296.](oriented.md)** Two assignments to the seven lines through a vertex cannot occur. Orienting the nongrid pairs leaves three cases. [Python](oriented.py) checks three integer inequalities with corner sums bounded below by 20, 8 and 4, respectively, although each sum has to vanish. [C++20](incidence/oriented.hpp) independently excludes 21 labelled symmetric matrices. In the absence of red lines, check [38 local cases](oriented/bound_shapes.txt) and the [global count](incidence/audit.cpp). The hand proof below handles red lines. The [six-vertex counts](four.md) give the two conversions.
 

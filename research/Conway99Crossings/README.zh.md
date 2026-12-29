@@ -1,8 +1,10 @@
 # Conway 99 图中两条边相连的三角形对
 
-如果存在强正则图 $\operatorname{srg}(99,14,1,2)$，那么至少有 **[1,296 对](oriented.zh.md)**互不相交、恰好由两条边相连的三角形。这里按无序对计数。全图至多有 **[103 个网格](grid103.zh.md)**，即诱导的 $3\times3$ 车图。由三角形对数可得，图里至少有 **210,582 个诱导六边形**，至多有 **954 个诱导三棱柱**。这些结论不要求图有对称性，也不要求事先存在某个棱柱。99 图是否存在仍未解决。
+如果存在强正则图 $\operatorname{srg}(99,14,1,2)$，那么至少有 **[1,302 对](odd.zh.md)**互不相交、恰好由两条边相连的三角形。这里按无序对计数。全图至多有 **[103 个网格](grid103.zh.md)**，即诱导的 $3\times3$ 车图。由三角形对数可得，图里至少有 **210,588 个诱导六边形**，至多有 **952 个诱导三棱柱**。这些结论不要求图有对称性，也不要求事先存在某个棱柱。99 图是否存在仍未解决。
 
 [此前上界 104（中文 PDF）](output/pdf/conway-grid104-zh.pdf) · [源文件和页码](paper/diagonals/) · [此前上界 105（中文 PDF）](output/pdf/conway-grid105-zh.pdf) · [源文件和页码](paper/total/) · [单点上界 11（中文 PDF）](output/pdf/conway-grid-bounds-zh.pdf) · [源文件和页码](paper/grids/) · [四线限制（中文 PDF）](output/pdf/conway-four-lines-zh.pdf) · [源文件和页码](paper/four/) · [下界 1,284 的证明](four.zh.md) · [四线定理和复算方法](clique/README.zh.md) · [64 种局部赋值](four/bound_shapes.txt) · [Python 数值检查](four.py) · [C++20 数值检查](incidence/audit.cpp) · [整数表](four/) · [英文主文](README.md)
+
+**[在一条线的三个点上使用奇偶性，得到 1,302 下界。](odd.zh.md)** 一条不属于网格、每个纤维有三个非活跃点的线，总超额必为奇数。它经过的三个点不能都没有局部超额。再用三条匹配限制和一个交替变号的四边形，核对[63 行局部表](odd/bound_shapes.txt)。[Python](odd.py) 和 [C++20](incidence/audit.cpp) 用整数验证了无红线时的 $n>1299.177$。因为 $3\mid n$，下界为 1,302。有红线时使用下文的 1,350 下界。
 
 **[用有向缺额得到 1,296 下界。](oriented.zh.md)** 过一点的七条线有两种赋值无法出现。给不共网格的线对标出方向，只剩三个情形。[Python](oriented.py) 给出三条整数不等式，角点上的总和必须为零，逐组求下界却分别得到 20、8、4。[C++20](incidence/oriented.hpp) 另行排除 21 张带标号的对称矩阵。无红线时再核对[38 行局部表](oriented/bound_shapes.txt)及[整体计数](incidence/audit.cpp)，有红线时用下面的手算证明。诱导六点子图的换算见[基本恒等式](four.zh.md)。
 

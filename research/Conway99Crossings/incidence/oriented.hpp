@@ -1,5 +1,5 @@
-// Check the two oriented exclusions independently of the product weights in
-// oriented.py. Included after deficits.hpp. See oriented.md.
+// Check the directed exclusions independently of the weights in oriented.py.
+// Included after deficits.hpp. See oriented.md and odd.md.
 #pragma once
 
 namespace oriented {
@@ -34,6 +34,7 @@ struct Test {
     Row grid_low, grid_high;
     vector<const Catalog::value_type*> chosen;
     int matrices = 0;
+    bool square = false;
 
     explicit Test(const vector<Arc>& f)
         : arcs(f), n(int(f.size())), data(n), grid_low(n * n), grid_high(n * n), chosen(n) {}
@@ -107,6 +108,25 @@ struct Test {
 
     void reject() {
         ++matrices;
+        if (square) {
+            // Each diagonal is 4. Four consecutive products of -4 force
+            // alternating signs on a square, impossible by alternation.md.
+            const int labels[] = {0, 1, 3, 4, 0};
+            int edge[4]{};
+            for (int t = 0; t < 4; ++t) {
+                int a = labels[t], b = labels[t + 1];
+                auto pos = find_if(arcs.begin(), arcs.end(), [&](Arc f) {
+                    return f == Arc{a, b} || f == Arc{b, a};
+                });
+                check(pos != arcs.end(), "missing square edge");
+                edge[t] = int(pos - arcs.begin());
+            }
+            for (int t = 0; t < 4; ++t) {
+                int i = edge[t], j = edge[(t + 1) % 4];
+                check(chosen[i]->first[i] == 4 && chosen[i]->first[j] == -4, "square product");
+            }
+            return;
+        }
         for (int i = 0; i < n; ++i)
             for (int j = i; j < n; ++j) {
                 int k = i * n + j;
@@ -159,8 +179,8 @@ struct Test {
     }
 };
 
-inline void exclude(const deficits::Shape& shape, int expected, int grams) {
-    // All deficits on our two shapes must be even. Only two labels have
+inline void exclude(const deficits::Shape& shape, int expected, int grams, bool square = false) {
+    // All deficits on these shapes must be even. Only two labels have
     // intermediate row sums, so a mixed pair cannot occur (see oriented.md).
     int sum = 0, partial = 0, in[7]{}, out[7]{};
     for (int i = 0; i < 7; ++i) {
@@ -182,7 +202,9 @@ inline void exclude(const deficits::Shape& shape, int expected, int grams) {
                 for (int k = 0; k < 7; ++k)
                     if ((targets[j] >> k) & 1u) arcs.emplace_back(j, k);
             ++graphs;
-            matrices += Test(arcs).count();
+            Test test(arcs);
+            test.square = square;
+            matrices += test.count();
             return;
         }
         unsigned allowed = 0;
@@ -202,8 +224,10 @@ inline void exclude(const deficits::Shape& shape, int expected, int grams) {
     cout << graphs << " oriented assignments, " << matrices << " symmetric matrices, none left" << endl;
 }
 
-inline void verify() {
+inline void verify(bool include_square = false) {
     exclude({{{1, 0}, {1, 4}, {2, 4}, {2, 8}, {4, 0}, {4, 4}, {4, 4}}}, 3, 7);
     exclude({{{0, 4}, {1, 0}, {2, 4}, {2, 8}, {3, 6}, {4, 0}, {4, 4}}}, 1, 14);
+    if (include_square)
+        exclude({{{0, 4}, {2, 0}, {2, 4}, {2, 8}, {4, 0}, {4, 4}, {4, 4}}}, 2, 2, true);
 }
 } // namespace oriented

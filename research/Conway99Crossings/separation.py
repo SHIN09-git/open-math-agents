@@ -28,10 +28,10 @@ def separation_rule(par, deg, ng, a):
     return max(gain, par.tau * GAIN.get(shape, 0))
 
 
-def check(prefix, point_rule, bound):
+def check(prefix, point_rule, bound, *, odd_weight=0):
     transfer = int((BASE / f"{prefix}rate.txt").read_text(encoding="ascii"))
     par = replace(read_ruling(prefix, use_clique=True), use_patch=True,
-                  axes=read_axes(prefix), transfer=transfer)
+                  axes=read_axes(prefix), transfer=transfer, odd_weight=odd_weight)
     ensure(0 <= transfer <= 2 * par.tau, "contraction multiplier")
     check_local(par, prefix, point_rule=point_rule)
     q = par.eta + 6 * par.tau

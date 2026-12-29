@@ -194,7 +194,7 @@ def vector_test(edges, ng, a, t):
     return True
 
 
-def minimum(shape):
+def minimum(shape, *, refine=None):
     d, a = zip(*shape)
     smallest = None
     counts = [0] * 4
@@ -214,13 +214,13 @@ def minimum(shape):
             if not vector_test(edges, ng, a, t):
                 continue
             counts[3] += 1
-            value = sum(costs)
+            value = sum(costs) if refine is None else refine(shape, ng, t, costs)
             if smallest is None or value < smallest:
                 smallest = value
     return smallest, counts
 
 
-def verify_shapes(prefix):
+def verify_shapes(prefix, *, refine=None):
     """Check each row before using it. A dash denotes an impossible assignment."""
     rules = {}
     totals = [0] * 4
@@ -232,7 +232,7 @@ def verify_shapes(prefix):
         ensure(tuple(sorted(shape)) == shape and shape not in rules, "shape order")
         ensure(all(d in (0, 1, 2, 3, 4, 6) and a != 1 and a <= 12 - 2 * d
                    for d, a in shape), "line labels")
-        best, counts = minimum(shape)
+        best, counts = minimum(shape, refine=refine)
         expected = None if goal == "-" else int(goal)
         ensure(counts[0] > 0 and best == expected, f"local bound: {line}")
         base = sum(charge(6 - d, a) for d, a in shape)

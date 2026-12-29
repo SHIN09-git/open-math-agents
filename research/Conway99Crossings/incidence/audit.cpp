@@ -1,5 +1,6 @@
 // Independent verification. Use ./audit for the incidence certificates and
-// ./audit --ruling, --patch, --cycle, --interval, --separation, --products, --deficits, --four, --red-free or --oriented for later certificates.
+// ./audit --ruling, --patch, --cycle, --interval, --separation, --products,
+// --deficits, --four, --red-free, --oriented or --odd for later certificates.
 // Compile with g++ -O3 -std=c++20 audit.cpp -o audit, then run ./audit in this directory.
 #include <algorithm>
 #include <array>
@@ -29,6 +30,7 @@ void check(bool ok, const string &why) {
 #include "resolution.hpp"
 #include "deficits.hpp"
 #include "oriented.hpp"
+#include "odd.hpp"
 
 I read_value(istream &file) {
     I x = 0;
@@ -45,7 +47,7 @@ struct Cert {
     bool use_clique;
     string title;
     I alpha, beta, b, eta, tau, gamma = 0, mu = 0, bonus[5]{}, u[8]{}, f[8][8]{};
-    I transfer = 0;
+    I transfer = 0, odd_weight = 0;
     I weight[8][8][11][3];
     using Prices = array<array<array<I, 8>, 8>, 2>;
     map<string, Prices> prices;
@@ -92,6 +94,12 @@ struct Cert {
             transfer = read_value(rate);
             finish(rate);
             check(transfer >= 0 && transfer <= 2 * tau, "contraction multiplier");
+        }
+        if (folder == "odd") {
+            ifstream mark(prefix + "mark.txt");
+            odd_weight = read_value(mark);
+            finish(mark);
+            check(odd_weight >= 0, "negative mark weight");
         }
         for (int i = 1; i <= 4; i++) {
             I spare = i == 4 ? 4 * b : 2 * b + min(i, 2) * u[i];
@@ -612,6 +620,12 @@ struct AxisGraph {
             if (factor > 0 && (diff || c || plus))
                 throw runtime_error("overlapping charges");
             margin += factor * p.transfer;
+            if (p.odd_weight) {
+                int marked = 0;
+                for (int i = 0; i < 7; ++i)
+                    marked += d[i] == 0 && a[i] == 3;
+                margin += p.odd_weight * marked * (diff ? -2 : 1);
+            }
             if (margin <= 0)
                 throw runtime_error("point inequality");
             p.point_min = min(p.point_min, margin);
@@ -732,7 +746,8 @@ struct AxisGraph {
 int main(int argc, char **argv) {
     const bool ruling = argc == 2 && string(argv[1]) == "--ruling";
     const bool patch = argc == 2 && string(argv[1]) == "--patch";
-    const bool use_oriented = argc == 2 && string(argv[1]) == "--oriented";
+    const bool use_odd = argc == 2 && string(argv[1]) == "--odd";
+    const bool use_oriented = use_odd || (argc == 2 && string(argv[1]) == "--oriented");
     red_free = use_oriented || (argc == 2 && string(argv[1]) == "--red-free");
     four_free = red_free || (argc == 2 && string(argv[1]) == "--four");
     use_deficits = four_free || (argc == 2 && string(argv[1]) == "--deficits");
@@ -741,22 +756,24 @@ int main(int argc, char **argv) {
     at_bound = separation || (argc == 2 && string(argv[1]) == "--interval");
     cycles = at_bound || (argc == 2 && string(argv[1]) == "--cycle");
     check(ruling || patch || cycles || argc == 1,
-          "usage: audit [--ruling|--patch|--cycle|--interval|--separation|--products|--deficits|--four|--red-free|--oriented]");
+          "usage: audit [--ruling|--patch|--cycle|--interval|--separation|--products"
+          "|--deficits|--four|--red-free|--oriented|--odd]");
     if (cycles)
         resolution::verify();
     if (separation) {
         if (red_free)
             cout << "Assume no line on six grids. Check clique/ and density/ separately." << endl;
-        const string folder = use_oriented   ? "oriented"
-                              : red_free       ? "redfree"
+        const string folder = use_odd      ? "odd"
+                              : use_oriented ? "oriented"
+                              : red_free     ? "redfree"
                               : four_free    ? "four"
                               : use_deficits ? "deficits"
                               : products     ? "products"
                                              : "separation";
         if (use_deficits)
-            deficits::verify("../" + folder + "/bound_shapes.txt");
+            deficits::verify("../" + folder + "/bound_shapes.txt", use_odd ? odd::refine : nullptr);
         if (use_oriented)
-            oriented::verify();
+            oriented::verify(use_odd);
         certs.emplace_back(0, true, folder, "bound");
         if (products)
             check(certs.front().transfer == 0, "product bound has no contraction term");
@@ -837,8 +854,13 @@ int main(int argc, char **argv) {
     if (separation) {
         const auto &p = certs.front();
         const I Q = p.eta + 6 * p.tau;
-        const I limit = use_oriented ? 1293 : red_free ? 1287 : four_free ? 1281 : use_deficits ? 1278
-                                                       : products ? 1275 : 1272;
+        const I limit = use_odd      ? 1299
+                        : use_oriented ? 1293
+                        : red_free     ? 1287
+                        : four_free    ? 1281
+                        : use_deficits ? 1278
+                        : products     ? 1275
+                                       : 1272;
         const I gap = 99 * p.beta + 2 * Q * (2079 - limit);
         check(Q > 0 && p.alpha == 2 * Q && gap >= 0 && limit % 3 == 0, "grid cancellation");
         if (red_free)

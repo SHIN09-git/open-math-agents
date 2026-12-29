@@ -61,6 +61,7 @@ class Parameters:
     use_patch: bool = False
     axes: dict | None = None
     transfer: int = 0
+    odd_weight: int = 0
 
     @property
     def refined(self):
@@ -176,7 +177,8 @@ def point_bound(par, deg, labels, ng, need, fixed, coeff, *, point_rule=extra):
     for i, t in enumerate(labels):
         low = max(LOW[t], sum(2 for j in ng[i] if cap[j] == 0))
         choices.append([(a, coeff[i] * a + par.tau * charge(6 - deg[i], a)
-                            - par.transfer * (deg[i] == 0 and a == 0))
+                            - par.transfer * (deg[i] == 0 and a == 0)
+                            - 2 * par.odd_weight * (deg[i] == 0 and a == 3))
                         for a in range(low, cap[i] + 1) if a != 1])
     order = sorted(range(7), key=lambda i: (-coeff[i], len(choices[i])))
     target = need[-1]
@@ -227,6 +229,10 @@ def point_bound(par, deg, labels, ng, need, fixed, coeff, *, point_rule=extra):
                     paid = {j for j, fee in enumerate(fees) if fee}
                     if all(not (ng[j] & paid) for j in paid):
                         cost = max(cost, 2 * par.tau)
+            # odd.md. The pessimistic -2 per marked line was included
+            # before any pruning. A zero-excess point instead receives +1.
+            if par.odd_weight and remaining == 0:
+                total += 3 * par.odd_weight * sum(d == 0 and a == 3 for d, a in zip(deg, values))
             return total + cost
         i = order[k]
         bit = 1 << i
@@ -290,7 +296,8 @@ def grid_bound(par, grid, weights, prices, keys):
 def check_local(par, prefix, *, point_rule=extra):
     """Check every point and grid inequality for this set of multipliers."""
     weights, prices = read_tables(prefix)
-    ensure(min(par.b, par.eta, par.tau, par.gamma, par.mu, *par.u.values(), *par.bonus) >= 0,
+    ensure(min(par.b, par.eta, par.tau, par.gamma, par.mu, par.odd_weight,
+               *par.u.values(), *par.bonus) >= 0,
            "negative multiplier")
     ensure(par.reference is not None or par.gamma == 0, "missing reference")
     ensure(max(par.bonus) <= 2 * par.tau and par.bonus[4] <= 4 * par.b, "triple charge")
