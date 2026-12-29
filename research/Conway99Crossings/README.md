@@ -3,12 +3,14 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge1305,\qquad g\le103.
+n\ge1308,\qquad g\le103.
 $$
 
-The first inequality implies at least **210,591 induced hexagons** and at most **951 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
+The first inequality implies at least **210,594 induced hexagons** and at most **950 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
 
-[中文说明](README.zh.md) · [Proof of 1,305 in Chinese (PDF)](output/pdf/conway-odd-zh.pdf) · [Source and page guide](paper/odd/) · [Previous bound of 104 in Chinese (PDF)](output/pdf/conway-grid104-zh.pdf) · [Source](paper/diagonals/) · [Previous proof of 105 in Chinese (PDF)](output/pdf/conway-grid105-zh.pdf) · [Source](paper/total/) · [Vertex bound in Chinese (PDF)](output/pdf/conway-grid-bounds-zh.pdf) · [Source](paper/grids/) · [Four-line theorem in Chinese (PDF)](output/pdf/conway-four-lines-zh.pdf) · [Source](paper/four/) · [Proof of 1,284](four.md) · [Four-line theorem and checks](clique/README.md) · [64 local cases](four/bound_shapes.txt) · [Python numerical check](four.py) · [C++20 numerical check](incidence/audit.cpp) · [Integer tables](four/)
+[中文说明](README.zh.md) · [Earlier proof of 1,305 in Chinese (PDF)](output/pdf/conway-odd-zh.pdf) · [Source and page guide](paper/odd/) · [Previous bound of 104 in Chinese (PDF)](output/pdf/conway-grid104-zh.pdf) · [Source](paper/diagonals/) · [Previous proof of 105 in Chinese (PDF)](output/pdf/conway-grid105-zh.pdf) · [Source](paper/total/) · [Vertex bound in Chinese (PDF)](output/pdf/conway-grid-bounds-zh.pdf) · [Source](paper/grids/) · [Four-line theorem in Chinese (PDF)](output/pdf/conway-four-lines-zh.pdf) · [Source](paper/four/) · [Proof of 1,284](four.md) · [Four-line theorem and checks](clique/README.md) · [64 local cases](four/bound_shapes.txt) · [Python numerical check](four.py) · [C++20 numerical check](incidence/audit.cpp) · [Integer tables](four/)
+
+**[A cut identity on seven labels gives 1,308.](cuts.md)** Split the seven lines through a point into two sets. Their internal corner vectors have equal sums, restricting edge counts between corner groups. Bounding the number of marks hit per unit of excess and checking [162 local cases](cuts/bound_shapes.txt) gives $20000000(n-1305)>3600$. Use $3\mid n$. The [Python](cuts.py) and [C++20](incidence/cuts.hpp) checks independently enumerate 24,602 deficit tables and use the same [integer coefficients](cuts/).
 
 **[Four mate pairs give the bound of 1,305.](mates.md)** A line on two grids leaves four mate pairs per fibre. If there are no edges between two corresponding corner groups, any matching splitting both pairs must split all four. Together with vector cancellation on five labels, the [107 local cases](mates/bound_shapes.txt) give $n>1302.048$. Now use $3\mid n$. The [Python](mates.py) and [C++20](incidence/mates.hpp) tests agree on the counts starting from 11,595 deficit tables.
 

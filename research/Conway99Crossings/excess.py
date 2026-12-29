@@ -62,6 +62,7 @@ class Parameters:
     axes: dict | None = None
     transfer: int = 0
     odd_weight: int = 0
+    limit_marks: bool = False
 
     @property
     def refined(self):
@@ -229,10 +230,11 @@ def point_bound(par, deg, labels, ng, need, fixed, coeff, *, point_rule=extra):
                     paid = {j for j, fee in enumerate(fees) if fee}
                     if all(not (ng[j] & paid) for j in paid):
                         cost = max(cost, 2 * par.tau)
-            # odd.md. The pessimistic -2 per marked line was included
-            # before any pruning. A zero-excess point instead receives +1.
-            if par.odd_weight and remaining == 0:
-                total += 3 * par.odd_weight * sum(d == 0 and a == 3 for d, a in zip(deg, values))
+            # The pessimistic -2 per marked line was included before pruning.
+            # In cuts.md at most -remaining marks can incur this penalty.
+            if par.odd_weight and (remaining == 0 or par.limit_marks):
+                marks = sum(d == 0 and a == 3 for d, a in zip(deg, values))
+                total += 3 * par.odd_weight * max(0, marks + remaining)
             return total + cost
         i = order[k]
         bit = 1 << i
