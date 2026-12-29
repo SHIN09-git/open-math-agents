@@ -1,4 +1,4 @@
-"""Check grid104.md. No red lines. Only Python's standard library is needed."""
+"""Check grid104.md. Red lines are allowed. Only Python's standard library is needed."""
 
 from collections import Counter
 from functools import cache
@@ -9,6 +9,8 @@ import sys
 
 from double_hits import PAIRS, realizations
 
+DEGREES = (1, 2, 3, 4, 6)
+
 
 def weights():
     w = {}
@@ -17,7 +19,7 @@ def weights():
         if len(values) != 11 or (i, j) in w:
             raise ValueError(line)
         w[i, j] = tuple(values)
-    if set(w) != set(multisets(range(1, 5), 2)):
+    if set(w) != set(multisets(DEGREES, 2)):
         raise ValueError("weight keys")
     return w
 
@@ -59,13 +61,15 @@ def repetition_bound(adj, edges, missing):
 def check_points(w):
     fixed = 0
     hist, charges = Counter(), Counter()
-    for d in multisets(range(5), 7):
+    maxima = {}
+    for d in multisets((0,) + DEGREES, 7):
         if sum(d) % 2:
             continue
         e = sum(d)//2
         m = comb(e, 2) - sum(comb(i, 2) for i in d)
         phi = sum(min(2, i)*(12-2*i) for i in d) - 4*m
-        base = 265*e + 13*phi - 28*d.count(2)
+        r = d.count(6)
+        base = 265*e + 13*phi - 28*d.count(2) - 63*r*(e-7)
         size = orders(d)
         for edges in realizations(d):
             adj = [set() for _ in d]
@@ -79,22 +83,28 @@ def check_points(w):
             charge = repetition_bound(adj, edges, missing)
             total = sum(w[d[i], d[j]][e+1-d[i]-d[j]] for i, j in edges)
             slack = 2529 - (base - 4*closed + charge - total)
+            maxima[r] = max(maxima.get(r, 2529-slack), 2529-slack)
+            slack -= 118*comb(r, 2)
             if slack < 0:
                 raise ValueError(("point", d, edges, slack))
             fixed += 1
             hist[slack] += size
             charges[charge] += size
     print("Point graphs / labeled / tight:", fixed, sum(hist.values()), hist[0])
-    if (fixed, sum(hist.values()), hist[0]) != (11133, 1021888, 10500):
+    print("Point maxima before the intersection term:", dict(sorted(maxima.items())))
+    if (fixed, sum(hist.values()), hist[0]) != (11657, 1106813, 11361):
         raise ValueError("point tally")
     return hist, charges
 
 
 def check_grids(w):
-    z = (0, 13, 5, 0, 0)
+    z = (0, 13, 5, 0, 0, 0, 0)
 
     @cache
     def column(rows, cols, j, price):
+        other_cols = list(cols)
+        other_cols.remove(j)
+        ymax = min(12-2*b for b in other_cols)
         options = []
         for i in rows:
             left = sum(z[a] for a in rows) - z[i]
@@ -102,8 +112,12 @@ def check_grids(w):
             if i == 2:
                 right -= price*(cols.count(2) - (j == 2))
             v = w[tuple(sorted((i, j)))]
-            options.append([left*x + max(v[x+y] + right*y for y in range(11-x))
-                            for x in range(11)])
+            missed = rows.count(6) - (i == 6) + other_cols.count(6)
+            options.append([
+                left*x + max(v[x+y] + right*y + 63*missed*(i+j+x+y-10)
+                             for y in range(min(10-x, ymax)+1))
+                for x in range(11)
+            ])
         return max(options[0][a] + options[1][b] + options[2][c]
                    for a, b, c in product(range(11), repeat=3)
                    if b+c <= 12-2*rows[0] and a+c <= 12-2*rows[1] and a+b <= 12-2*rows[2])
@@ -113,9 +127,10 @@ def check_grids(w):
                 + 8*price*rows.count(2)*cols.count(2))
 
     hist, patterns = Counter(), Counter()
-    for rows, cols in multisets(multisets(range(1, 5), 3), 2):
+    for rows, cols in multisets(multisets(DEGREES, 3), 2):
         price = 2 if rows == cols == (2, 2, 3) else 0
-        cap = sum(3*z[i]*(12-2*i) for i in rows+cols)
+        paired = comb(rows.count(6), 2) + comb(cols.count(6), 2)
+        cap = sum(3*z[i]*(12-2*i) for i in rows+cols) + 756*paired
         bound = min(by_columns(rows, cols, price), by_columns(cols, rows, price))
         if cap < bound:
             raise ValueError(("grid", rows, cols, cap, bound))
@@ -128,7 +143,7 @@ def check_grids(w):
         patterns[cap-bound] += 1
     print("Grid patterns / labeled / tight / labeled tight:",
           sum(patterns.values()), sum(hist.values()), patterns[0], hist[0])
-    if (sum(patterns.values()), sum(hist.values()), patterns[0], hist[0]) != (210, 4096, 30, 304):
+    if (sum(patterns.values()), sum(hist.values()), patterns[0], hist[0]) != (630, 15625, 44, 383):
         raise ValueError("grid tally")
     return hist
 
@@ -143,6 +158,6 @@ if __name__ == "__main__":
         for tag, hist in (("B", charges), ("P", points), ("G", grids)):
             for value, n in sorted(hist.items()):
                 print(tag, value, n)
-    if 9*265*105 - 99*2529 != 54:
+    if (9*265, 3*63, 4*189, 2385*105 - 99*2529) != (2385, 189, 756, 54):
         raise ArithmeticError("final sum")
-    print("The local checks for at most 104 grids with no red lines pass.")
+    print("The local checks for at most 104 grids pass, allowing red lines.")

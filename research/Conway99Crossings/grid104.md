@@ -1,20 +1,28 @@
-# At most 104 grids in a putative Conway graph with no red lines
+# At most 104 grids in a putative Conway graph
 
-[中文](grid104.zh.md) · [Ten rows of weights](grid104.txt) · [Python](grid104.py) · [C++20](grid104.cpp) · [105 allowing red lines](grid105.md) · [Index](README.md)
+[中文](grid104.zh.md) · [15 rows of weights](grid104.txt) · [Python](grid104.py) · [C++20](grid104.cpp) · [Previous bound of 105](grid105.md) · [Index](README.md)
 
-**Theorem.** In an $\operatorname{srg}(99,14,1,2)$ call triangles lines and induced $3\times3$ rook graphs grids. Suppose that there is no line on six grids, i.e. no red line. Then the total number of grids satisfies
+**Theorem.** In an $\operatorname{srg}(99,14,1,2)$ the total number $g$ of induced $3\times3$ rook graphs satisfies
 
 $$
 \boxed{g\le104.}
 $$
 
-Consequently 105 grids would force a red line. The proof is independent of the external exclusion of red lines, the four-line theorem and the pointwise bound. It improves on the [shorter argument for 105 with no red lines](double_hits.md). Each repetition involves two blocks of corners. Keeping track of the direction from one block to the other shows why certain diagonals cannot be used together.
+Call these rook graphs grids, triangles lines, and lines on six grids red. Write $R$ for the number of red lines, $P$ for the number of unordered pairs of red lines parallel in a grid, and $C$ for the number of unordered pairs of intersecting red lines. We prove the stronger inequality
+
+$$
+(2385+189R)(105-g)\ge54+756(R-P)+118C.
+$$
+
+The [colouring lemma](colour.md) gives $P\le R$, so the right side is strictly positive. In particular, if $g=104$ and $P=0$ then $R\le4$, and if there are four red lines in this case they are pairwise disjoint.
+
+The argument permits any number of red lines. It is independent of the external exclusion of red lines, the four-line theorem, the pointwise bound and the prism lemma from the [earlier proof](grid105.md). Each repetition involves two blocks of corners. Keeping track of the direction from one block to the other shows why certain diagonals cannot be used together.
 
 ## 1. Crossings, tips and repetitions
 
 We recall the ingredients from [Sections 1 and 3 of the basic counts](README.md) and [Sections 1–3 of the repeated-tip argument](double_hits.md).
 
-Two adjacent vertices have one common neighbour, two distinct nonadjacent vertices have two. Each point outside a grid has exactly one neighbour inside it. Two intersecting lines determine at most one grid. On the seven lines through $p$ form the point graph $D_p$ by joining lines in a common grid. The number $d_T$ of grids on a line $T$ is its degree in every $D_p$ with $p\in T$. Degree five is impossible, so in the absence of red lines $0\le d_T\le4$.
+Two adjacent vertices have one common neighbour, two distinct nonadjacent vertices have two. Each point outside a grid has exactly one neighbour inside it. Two intersecting lines determine at most one grid. On the seven lines through $p$ form the point graph $D_p$ by joining lines in a common grid. The number $d_T$ of grids on a line $T$ is its degree in every $D_p$ with $p\in T$. Degree five is impossible, hence $d_T\in\{0,1,2,3,4,6\}$.
 
 **The ends of any nonedge have at most three common neighbours.** Otherwise both have degree four and have a common nonneighbour among the five other vertices, contrary to the [degree-four lemma](double_hits.md). This fact holds even with red lines since a degree-six vertex is on no nonedge.
 
@@ -106,14 +114,14 @@ L_d&=\sum_{T:\,d_T=d}\ \sum_{q\in T}
 \end{aligned} \tag{3}
 $$
 
-The equality counts four hits per crossing. Individual $\Phi_p$ can be negative. Use (1) seven times for all degree-two tips, and once more just for the closed ones. Each unused hit is counted at most eight times. Counting repetitions as arrows at the opposite tip $p$ and applying (2) gives
+Degree-zero lines lie on no grids and red lines have $u_T=0$, so $L_0=L_6=0$. The equality counts four hits per crossing. Individual $\Phi_p$ can be negative. Use (1) seven times for all degree-two tips, and once more just for the closed ones. Each unused hit is counted at most eight times. Counting repetitions as arrows at the opposite tip $p$ and applying (2) gives
 
 $$
 8L_2\ge\sum_p(28n_2(p)+4t_p-7B_p-B_p^\triangle)
 \ge\sum_p(28n_2(p)+4t_p-\Lambda_p). \tag{4}
 $$
 
-Let $z_1=13,z_2=5,z_3=z_4=0$. Let $h_G(T)$ count hits on $T$ in grid $G$ at all three tips, and put
+Let $z_1=13,z_2=5,z_3=z_4=z_6=0$. Let $h_G(T)$ count hits on $T$ in grid $G$ at all three tips, and put
 
 $$
 K_G=\sum_{T\subset G}z_{d_T}(3u_T-h_G(T)).
@@ -129,39 +137,70 @@ $$
 \end{aligned} \tag{5}
 $$
 
-## 4. Two local inequalities and the global sum
+## 4. Red lines, two local inequalities and the global sum
+
+Let $r_p$ count red lines through $p$, and $j(G,p)$ red lines of $G$ missing $p$. Then $\sum_p r_p=3R$ and $\sum_p\binom{r_p}{2}=C$. Write $P_G$ for the number of parallel pairs of red lines in $G$. With $a$ red rows and $b$ red columns we have
+
+$$
+P_G=\binom a2+\binom b2,\qquad P=\sum_G P_G\le R.
+$$
+
+Indeed, by the [colouring lemma](colour.md) each red line is parallel to another red line in at most one grid. A parallel triple with two red lines contributes one pair and a triple with three contributes three. Neither exceeds the number of red lines in the triple.
+
+We also use a shifted form of the [red-line identity (17)](incidence.md),
+
+$$
+\begin{aligned}
+\sum_G\sum_{p\in G}j(G,p)(e_p-9)
+&=\sum_p r_p(g+e_p-108).
+\end{aligned}
+$$
+
+For a direct proof, each grid containing $p$ contains four of its neighbours, and each other grid contains one. Hence $\sum_{q\sim p}e_q=g+3e_p$. Sum over the three points of a red line $T$ and subtract the two contributions of each point on the line to get $3g+\sum_{p\in T}e_p$. The 36 neighbours outside the line are partitioned by the six grids on $T$. Subtracting 9 per outside neighbour leaves $\sum_{p\in T}(g+e_p-108)$ for $T$. Now sum over all red lines.
 
 Weight each incidence $p\in G$. Let the row and column through $p$ have degrees $i,j$. The corresponding edge of $D_p$ has $k=e_p+1-i-j$ disjoint edges, at most ten on the other five vertices. Use $w(i,j,k)$ in the [table](grid104.txt). Each row lists $\min(i,j),\max(i,j)$ followed by eleven integers for $k=0,\ldots,10$. Summing by point and by grid gives $W_p$ and $W_G$ with $\sum_p W_p=\sum_G W_G$.
 
 Section 5 checks the integer inequalities
 
 $$
-265e_p+13\Phi_p-28n_2(p)-4t_p+\Lambda_p-W_p\le2529, \tag{6}
+\begin{aligned}
+&265e_p+13\Phi_p-28n_2(p)-4t_p+\Lambda_p\\
+&\qquad-63r_p(e_p-7)+118\binom{r_p}{2}-W_p\le2529 .
+\end{aligned} \tag{6}
 $$
 
 $$
-W_G\le K_G. \tag{7}
+W_G+63\sum_{p\in G}j(G,p)(e_p-9)\le K_G+756P_G. \tag{7}
 $$
 
-For example, the point graph in Section 3 has $e_p=9,m_p=19,\Phi_p=20,n_2(p)=5,t_p=0$. Only edge $01$ has nonzero weight, $w(2,2,6)=18$. The left side of (6) is $265\cdot9+13\cdot20-28\cdot5+42-18=2529$.
+For example, the point graph in Section 3 has $e_p=9,m_p=19,\Phi_p=20,n_2(p)=5,t_p=r_p=0$. Only edge $01$ has nonzero weight, $w(2,2,6)=18$. The left side of (6) is $265\cdot9+13\cdot20-28\cdot5+42-18=2529$.
 
-Summing (6) and applying (5) and (7) gives
+Summing (6) and using (5), (7) and the red-line identity gives
 
 $$
-99\cdot2529\ge265\cdot9g+\sum_G(K_G-W_G)\ge265\cdot9g.
+\begin{aligned}
+99\cdot2529
+&\ge2385g-63\sum_p r_p(e_p-7)+118C+\sum_G(K_G-W_G)\\
+&\ge2385g+63\sum_p r_p(g-101)+118C-756P\\
+&=2385g+189R(g-105)+118C+756(R-P).
+\end{aligned}
 $$
 
-For $g=105$ the right side would be $250425$, exceeding the left side $250371$ by 54. Hence $g\le104$. $\square$
+Since $2385\cdot105-99\cdot2529=54$, rearrangement gives the claimed inequality. If $g=104$ and $P=0$ then $567R+118C\le2331$, forcing $R\le4$. At $R=4$ we get $118C\le63$, hence $C=0$. $\square$
 
 ## 5. Reproducing the checks
 
 ### Point graphs
 
-[Python](grid104.py) fixes a nondecreasing degree sequence and [chooses forward neighbours one vertex at a time](double_hits.py). [C++20](grid104.cpp) iterates over all $2^{21}$ edge sets and counts disjoint edges directly for each edge. Both require maximum degree at most four and at most three common neighbours for every nonedge.
+[Python](grid104.py) fixes a nondecreasing degree sequence and [chooses forward neighbours one vertex at a time](double_hits.py). [C++20](grid104.cpp) iterates over all $2^{21}$ edge sets and counts disjoint edges directly for each edge. Both exclude degree five and require at most three common neighbours for every nonedge.
 
 In (2) a source with an edge available always has weight limit 8 per arrow. Python therefore restricts $S$ to possible nonedge targets of the remaining sources. Removing other nonedges from $S$ cannot decrease the score. With $a$ sources having an edge available and $b$ sources having only nonedges available, the score for size $s$ is at most $16a+14b-7s$. C++ enumerates the complement $F_p\setminus S$. If a source in this complement scores zero, moving it to $S$ cannot decrease the score, so such complements can be skipped.
 
-There are 11,133 point graphs with the degree order fixed. Restoring the labels by degree multiplicities gives 1,021,888 graphs, of which 10,500 attain equality in (6).
+There are 11,657 point graphs with the degree order fixed. Restoring the labels by degree multiplicities gives 1,106,813 graphs, of which 11,361 attain equality in (6). The maxima before adding $118\binom{r_p}{2}$ are as follows.
+
+| $r_p$ | 0 | 1 | 2 | 3 | 7 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Maximum | 2529 | 2529 | 2411 | 891 | $-6069$ |
 
 ### Grids
 
@@ -172,34 +211,47 @@ $$
 \sum_{b\ne j}y_{ib}\le12-2\beta_j. \tag{8}
 $$
 
-For example, all crossings counted on the left hit row $i$ at the tip in column $j$. Put $\ell_i=\sum_{h\ne i}z_{\alpha_h}$ and $r_j=\sum_{b\ne j}z_{\beta_b}$. Moving the hit counts to the left makes (7) equivalent to
+For example, all crossings counted on the left hit row $i$ at the tip in column $j$. Put $\ell_i=\sum_{h\ne i}z_{\alpha_h}$ and $\rho_j=\sum_{b\ne j}z_{\beta_b}$. Let $J_{ij}$ count red lines among the other two rows and the other two columns. Since $e_p=x_{ij}+y_{ij}+\alpha_i+\beta_j-1$, moving the hit counts to the left makes (7) equivalent to
 
 $$
-\sum_{i,j}\big(w(\alpha_i,\beta_j,x_{ij}+y_{ij})
-+\ell_i x_{ij}+r_j y_{ij}\big)
-\le3\sum_{T\subset G}z_{d_T}u_T. \tag{9}
+\begin{aligned}
+\sum_{i,j}\Big(&w(\alpha_i,\beta_j,x_{ij}+y_{ij})+\ell_i x_{ij}+\rho_j y_{ij}\\
+ &+63J_{ij}(x_{ij}+y_{ij}+\alpha_i+\beta_j-10)\Big)
+\le3\sum_{T\subset G}z_{d_T}u_T+756P_G .
+\end{aligned} \tag{9}
 $$
 
 The column bound retains the first set of inequalities in (8). To use some of the second set, take $\lambda=2$ if both multisets of degrees are $\{2,2,3\}$, and $\lambda=0$ otherwise. For each position with $\alpha_i=\beta_j=2$ add the nonnegative quantity $\lambda(8-\sum_{b\ne j}y_{ib})$ to the left of (9). If $m_R,m_C$ count rows and columns of degree two, this adds a constant $8\lambda m_Rm_C$ and replaces the coefficient of $y_{ij}$ by
 
 $$
-r'_{ij}=r_j-\lambda\mathbf1_{\alpha_i=2}(m_C-\mathbf1_{\beta_j=2}).
+\rho'_{ij}=\rho_j-\lambda\mathbf1_{\alpha_i=2}(m_C-\mathbf1_{\beta_j=2}).
 $$
 
-Now maximize separately in each column. First compute, for $x=0,\ldots,10$ and integral $y$,
+For fixed $x=x_{ij}$ the second set of inequalities in (8) bounds $y_{ij}$ by
 
 $$
-F_{ij}(x)=\ell_i x+\max_{0\le y\le10-x}
-\big(w(\alpha_i,\beta_j,x+y)+r'_{ij}y\big).
+Y_j(x)=\min\left(10-x,\ \min_{b\ne j}(12-2\beta_b)\right).
+$$
+
+A hit on the other two columns uses one hit in each. In particular $Y_j(x)=0$ whenever either is red. We can now maximize separately in each column. For $x=0,\ldots,10$ and integral $y$ compute
+
+$$
+\begin{aligned}
+F_{ij}(x)=\ell_i x+\max_{0\le y\le Y_j(x)}
+\Big(&w(\alpha_i,\beta_j,x+y)+\rho'_{ij}y\\
+&+63J_{ij}(x+y+\alpha_i+\beta_j-10)\Big).
+\end{aligned}
 $$
 
 In column $j$ maximize $\sum_i F_{ij}(x_i)$ over triples of integers $0\le x_i\le10$ satisfying the first set of inequalities in (8). Sum the three column bounds and the constant. Transpose, repeat, and take the smaller upper bound. For degrees $223$ on both sides the unadjusted column bound is 500. Using the cross-column constraints before maximizing gives 472, below the right side of 480.
 
-Python checks 210 patterns up to permutations on either side and transposition, enumerating triples directly. C++ checks $4^6=4096$ ordered assignments. It fixes the first two entries, calculates the cap for the third and looks up a prefix maximum. There are 30 patterns and 304 ordered assignments tight in the upper bound. Tightness here implies no claim of realizability.
+**Example with red lines.** Take degrees $446$ on both sides, so $P_G=K_G=0$. The four positions of type $(4,4)$ support no crossings and each contributes $-252$ in (9). At each of the four positions of type $(4,6)$ or $(6,4)$ we have $k\le4$, giving at most $\max_{0\le k\le4}(63k+w(4,6,k))=242$. The remaining $(6,6)$ position contributes zero. The total is at most $-40$.
+
+Python checks 630 patterns up to permutations on either side and transposition, enumerating triples directly. C++ checks $5^6=15625$ ordered assignments. It fixes the first two entries, calculates the cap for the third and looks up a prefix maximum. There are 44 patterns and 383 ordered assignments tight in the upper bound. Tightness here implies no claim of realizability.
 
 ### Commands
 
-Optimization was used to find the weights. Verification reads only the ten rows of integers. Each route needs only its standard library. Run in this directory.
+Optimization was used to find the weights. Verification reads only the 15 rows of integers. Each route needs only its standard library. Run in this directory.
 
 ```sh
 python3 -B grid104.py
@@ -207,7 +259,7 @@ g++ -std=c++20 -O3 -Wall -Wextra -pedantic grid104.cpp -o check104
 ./check104
 ```
 
-With `--slacks`, `B` is the distribution of $\Lambda_p$ in (2), and `P` and `G` give right minus left in (6) and the grid bound, all with labels. The two implementations give 37, 220 and 109 rows respectively, 366 rows in total, identical byte for byte. The programs verify the finite checks for (6) and (7). Equations (1)–(5) have written proofs.
+With `--slacks`, `B` is the distribution of $\Lambda_p$ in (2), and `P` and `G` give right minus left in (6) and the grid bound, all with labels. The two implementations give 41, 256 and 446 rows respectively, 743 rows in total, identical byte for byte. The programs verify the finite checks for (6) and (7). Equations (1)–(5), the colouring lemma and the red-line identity have written proofs.
 
 ```sh
 python3 -B grid104.py --slacks | grep -E '^[BPG] ' > python.slacks

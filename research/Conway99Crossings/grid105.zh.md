@@ -1,6 +1,6 @@
 # 不限制红线数时，Conway 99 图至多有 105 个网格
 
-[English](grid105.md) · [三条平行红线](parallel.zh.md) · [15 行整数权重](grid105.txt) · [Python](grid105.py) · [C++20](grid105.cpp) · [中文索引](README.zh.md) · [无红线时的 104](grid104.zh.md)
+[English](grid105.md) · [三条平行红线](parallel.zh.md) · [15 行整数权重](grid105.txt) · [Python](grid105.py) · [C++20](grid105.cpp) · [中文索引](README.zh.md) · [允许红线时的 104](grid104.zh.md)
 
 **定理。** 若存在强正则图 $\operatorname{srg}(99,14,1,2)$，其中诱导的 $3\times3$ 车图总数 $g$ 满足
 

@@ -3,7 +3,7 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge1284,\qquad g\le105.
+n\ge1284,\qquad g\le104.
 $$
 
 The first inequality implies at least **210,570 induced hexagons** and at most **958 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
@@ -12,13 +12,17 @@ The first inequality implies at least **210,570 induced hexagons** and at most *
 
 **[At most eleven grids contain any given vertex.](density/README.md)** This second consequence of the four-line theorem is independent of the triangle-pair bound. At least twelve grids would leave 44 possible graphs on the seven lines. Two implementations agree on all 30,670 tables of corner values. Adjacency tests leave just one table, in which two nonadjacent vertices can share at most one neighbour instead of the required two. If [exactly eleven grids contain a vertex](density/eleven.md), a line through it must lie on six grids. This additional check covers 140,388 tables.
 
-**[At most 105 grids, allowing any number of red lines.](grid105.md)** A red line is a triangle on six grids. Write $R$ for the number of red lines. The [prism lemma](parallel.md) constrains the other grids meeting a parallel triple of red lines. Together with the crossing count and [15 rows of integer weights](grid105.txt) it gives $(360+6R)(106-g)\ge45$. This uses neither the corner enumerations nor the external exclusion of red lines. [Python](grid105.py) and [C++20](grid105.cpp) agree on the slack distributions of 1,106,813 labeled point graphs and 15,625 ordered grid assignments.
+**[At most 104 grids, allowing any number of red lines.](grid104.md)** A red line is a triangle on six grids. Let $R$ be their number and $P,C$ the counts of pairs of red lines parallel in a grid and intersecting, respectively. A repetition involves two blocks of corners. A corner serving as a tip cannot also be a diagonal endpoint for another repetition in the same block. Together with the [colouring lemma](colour.md) and [15 rows of weights](grid104.txt), this gives
+
+$$
+(2385+189R)(105-g)\ge54+756(R-P)+118C,\qquad P\le R.
+$$
+
+If $g=104$ and no two red lines are parallel in a grid, then $R\le4$. If there are four in this case they are pairwise disjoint. [Python](grid104.py) and [C++20](grid104.cpp) each check 1,106,813 labeled point graphs and 15,625 ordered grid assignments. All 743 rows of distributions agree byte for byte. The proof uses neither the large corner enumerations nor the external exclusion of red lines. The [earlier proof of 105](grid105.md) uses a [prism lemma](parallel.md) about the other grids meeting a parallel triple of red lines.
 
 The [earlier bound of 106](grid106.md) includes two other results. For degrees $2222446$ the [corner lemma](density/opposite.md) lowers the repetition limit from twelve to ten. Both implementations enumerate 2,374,040 tables. The 2,859 passing the single-corner check agree byte for byte, and none pass the block test. A separate count of points on exactly two red lines gives 105 directly for at most two red lines. The earlier bounds of [107](grid107.md) and [109](red_bound.md) also allow red lines.
 
-**With no red lines there are [at most 104 grids](grid104.md) and [at least 1,290 triangle pairs](redfree.md).** A repetition involves two blocks of corners. Once a corner serves as a tip, its diagonal cannot be used for another repetition. With [ten rows of weights](grid104.txt) this gives $265\cdot9g\le99\cdot2529$. Two implementations agree on all 366 rows of distributions for 1,021,888 labeled point graphs and 4,096 ordered grid assignments.
-
-With no red lines a [shorter proof of the grid bound of 105](double_hits.md) reduces to nine degree sequences and is independent of the four-line theorem. With no red lines a separate [hand proof gives 107](grid_bound.md). Under the same hypothesis there are at least 210,576 induced hexagons and at most 956 induced triangular prisms. [Wu and Peng](https://doi.org/10.5281/zenodo.24834119) report the exclusion of such lines. Their six-prism computation has not been independently rerun here. The bound of 1,284 above allows these lines.
+**With no red lines there are [at least 1,290 triangle pairs](redfree.md).** In this case a [shorter proof of the grid bound of 105](double_hits.md) reduces to nine degree sequences and is independent of the four-line theorem. With no red lines a separate [hand proof gives 107](grid_bound.md). Under the same hypothesis there are at least 210,576 induced hexagons and at most 956 induced triangular prisms. [Wu and Peng](https://doi.org/10.5281/zenodo.24834119) report the exclusion of such lines. Their six-prism computation has not been independently rerun here. The bound of 1,284 above allows these lines.
 
 **Four lines through a point cannot pairwise span grids.** Here a line is a triangle. The four lines would force the twelve corners on the other three lines to induce a union of cycles. Two implementations start with 483,041 labeled configurations and agree on all 2,696 covers. Square matchings and common-neighbour tests leave 192 induced graphs on 51 vertices. Each violates the least-eigenvalue bound. They fall into four isomorphism classes of 48 graphs each. Page 5 of the four-line supplement lists [four integer witnesses](clique/witnesses.txt), each giving a quadratic form of $-2$.
 

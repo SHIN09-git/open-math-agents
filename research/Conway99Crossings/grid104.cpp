@@ -14,13 +14,14 @@ namespace {
 using Hist = std::map<int,int>;
 using Triple = std::array<int,3>;
 using Neighbours = std::array<unsigned,7>;
-int w[5][5][11]{};
+constexpr int degrees[]={1,2,3,4,6};
+int w[7][7][11]{};
 std::array<std::pair<int,int>,21> pair_of{};
 int pair_id[7][7]{};
 
 void load() {
     std::ifstream in("grid104.txt");
-    for (int i=1; i<=4; ++i) for (int j=i; j<=4; ++j) {
+    for (int i : degrees) for (int j : degrees) if (i<=j) {
         int a,b;
         if (!(in>>a>>b) || a!=i || b!=j) throw std::runtime_error("weight keys");
         for (int k=0; k<=10; ++k) {
@@ -76,6 +77,7 @@ std::pair<Hist,Hist> points() {
         if (a!=c && a!=d && b!=c && b!=d) disjoint[e]|=1u<<f;
     }
     Hist charges, slacks;
+    std::map<int,int> maxima;
     int count=0;
     for (unsigned mask=0; mask<(1u<<21); ++mask) {
         Neighbours adj{};
@@ -84,11 +86,12 @@ std::pair<Hist,Hist> points() {
             adj[i]|=1u<<j;
             adj[j]|=1u<<i;
         }
-        int d[7]{}, val=265*std::popcount(mask);
+        int d[7]{}, red=0, ecount=std::popcount(mask), val=265*ecount;
         bool ok=true;
         for (int i=0; i<7; ++i) {
             d[i]=std::popcount(adj[i]);
-            if (d[i]>4) ok=false;
+            if (d[i]==5) ok=false;
+            if (d[i]==6) ++red;
             val+=13*std::min(2,d[i])*(12-2*d[i]);
             if (d[i]==2) {
                 unsigned x=adj[i];
@@ -109,19 +112,24 @@ std::pair<Hist,Hist> points() {
             val-=26*k + w[d[i]][d[j]][k]; // Sum k = twice the number of disjoint pairs.
         }
         int b=charge(mask,adj);
-        val+=b;
+        val+=b - 63*red*(ecount-7);
+        if (!maxima.contains(red) || val>maxima[red]) maxima[red]=val;
+        val+=59*red*(red-1);
         if (val>2529) throw std::logic_error("point mask "+std::to_string(mask));
         ++charges[b];
         ++slacks[2529-val];
         ++count;
     }
     std::cout << "Point graphs / tight: " << count << ' ' << slacks[0] << '\n';
-    if (count!=1021888 || slacks[0]!=10500) throw std::logic_error("point tally");
+    std::cout << "Point maxima before the intersection term:";
+    for (auto [r,x] : maxima) std::cout << ' ' << r << '=' << x;
+    std::cout << '\n';
+    if (count!=1106813 || slacks[0]!=11361) throw std::logic_error("point tally");
     return {charges,slacks};
 }
 
 int bound(const Triple& row, const Triple& col, int price) {
-    constexpr int z[]={0,13,5,0,0};
+    constexpr int z[]={0,13,5,0,0,0,0};
     int total=0;
     for (int j=0; j<3; ++j) {
         int f[3][11]{};
@@ -129,15 +137,22 @@ int bound(const Triple& row, const Triple& col, int price) {
             if (row[i]==2 && col[j]==2) total+=8*price;
             std::fill_n(f[i],11,-100000);
             for (int k=0; k<=10; ++k) for (int x=0; x<=k; ++x) {
+                int y=k-x, e=row[i]+col[j]+k-1;
                 int score=w[row[i]][col[j]][k];
+                bool allowed=true;
                 for (int t=0; t<3; ++t) {
-                    if (t!=i) score+=z[row[t]]*x;
+                    if (t!=i) {
+                        score+=z[row[t]]*x;
+                        if (row[t]==6) score+=63*(e-9);
+                    }
                     if (t!=j) {
+                        if (y>12-2*col[t]) allowed=false;
                         int sub=(row[i]==2 && col[t]==2)?price:0;
-                        score+=(z[col[t]]-sub)*(k-x);
+                        score+=(z[col[t]]-sub)*y;
+                        if (col[t]==6) score+=63*(e-9);
                     }
                 }
-                f[i][x]=std::max(f[i][x],score);
+                if (allowed) f[i][x]=std::max(f[i][x],score);
             }
         }
         for (int k=1; k<=10; ++k) f[2][k]=std::max(f[2][k],f[2][k-1]);
@@ -154,17 +169,20 @@ int bound(const Triple& row, const Triple& col, int price) {
 Hist grids() {
     Hist hist;
     int count=0, priced=0;
-    for (int num=0; num<4096; ++num) {
+    for (int num=0; num<15625; ++num) {
         int u=num, rhs=0;
         bool special=true;
         Triple R{},C{};
         for (auto side : {&R,&C}) {
+            int reds=0;
             for (int& d : *side) {
-                d=(u&3)+1;
-                u>>=2;
+                d=degrees[u%5];
+                u/=5;
+                if (d==6) ++reds;
                 if (d==1) rhs+=390;
                 if (d==2) rhs+=120;
             }
+            rhs+=378*reds*(reds-1);
             special &= std::count(side->begin(),side->end(),2)==2 &&
                        std::count(side->begin(),side->end(),3)==1;
         }
@@ -181,7 +199,7 @@ Hist grids() {
     }
     std::cout << "Ordered grids / tight / adjusted: "
               << count << ' ' << hist[0] << ' ' << priced << '\n';
-    if (count!=4096 || hist[0]!=304 || priced!=9) throw std::logic_error("grid tally");
+    if (count!=15625 || hist[0]!=383 || priced!=9) throw std::logic_error("grid tally");
     return hist;
 }
 
@@ -201,6 +219,6 @@ int main(int argc, char** argv) {
         report('P',p);
         report('G',g);
     }
-    static_assert(9*265*105 - 99*2529 == 54);
-    std::cout << "The local checks for at most 104 grids with no red lines pass.\n";
+    static_assert(9*265*105 - 99*2529 == 54 && 3*63==189 && 4*189==756);
+    std::cout << "The local checks for at most 104 grids pass, allowing red lines.\n";
 }
