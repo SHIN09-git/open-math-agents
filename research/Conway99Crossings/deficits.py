@@ -215,6 +215,8 @@ def minimum(shape, *, refine=None):
                 continue
             counts[3] += 1
             value = sum(costs) if refine is None else refine(shape, ng, t, costs)
+            if value is None:  # An optional refinement can rule out this particular table.
+                continue
             if smallest is None or value < smallest:
                 smallest = value
     return smallest, counts
