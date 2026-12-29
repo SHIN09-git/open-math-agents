@@ -12,6 +12,6 @@
 | 6 | 75 个补图的枚举范围和复核范围 | [四线定理](../../clique/README.zh.md)、[逐图计数与摘要](../../density/nine/all75.txt) |
 | 7–8 | 还原输入所需的全部数字和复算命令 | [原始输入](../../density/nine/four58.txt)、[完整复核](../../density/nine/audit.py) |
 
-只复查最后四张表时，在 [`density/nine`](../../density/nine/) 运行 `python3 -B four.py`。仅需 Python 3.10 或更新版本的标准库及仓库内的源文件。程序核对换标号，四张表合计试探 46 次，按对称性只计两张代表时为 23 次。复核完整枚举另见[第 5 节](../../density/nine.zh.md#5-结果和复算)。PDF 中的项目链接固定在提交 [40b7ed0](https://github.com/SHIN09-git/open-math-agents/tree/40b7ed0a84d8bd49c51c337f42f09601723ea4d4/research/Conway99Crossings)。
+只复查最后四张表时，在 [`density/nine`](../../density/nine/) 运行 `python3 -B four.py`。仅需 Python 3.10 或更新版本的标准库及仓库内的源文件。程序核对换标号，四张表合计试探 46 次，按对称性只计两张代表时为 23 次。另有[两条线的端点证明](../../density/nine/endpoints.zh.md)，只需[独立脚本](../../density/nine/endpoints.py)和[四张原表](../../density/nine/four58.txt)。复核完整枚举另见[第 5 节](../../density/nine.zh.md#5-结果和复算)。PDF 中的项目链接固定在提交 [40b7ed0](https://github.com/SHIN09-git/open-math-agents/tree/40b7ed0a84d8bd49c51c337f42f09601723ea4d4/research/Conway99Crossings)。
 
 在本目录运行 `python3 -B build.py` 可重新生成 PDF。构建程序读取四张原表与逐图计数，核对换标号和汇总数字，生成三幅矢量图和两张附表。矩阵图采用短复核中列出的预期值，构建时不重跑证明。编译和文字映射与[四线补充稿](../four/build.py)共用，需要 XeLaTeX、ctex、Fandol、unicode-math、Latin Modern Math 和 Python 包 ReportLab、pypdf、pdfminer.six。

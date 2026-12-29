@@ -14,7 +14,7 @@ Indeed, a red line gives $g\le86$ by the [cube argument](../red_cube.md). Otherw
 
 By the [point bound](README.md) and its [equality case](eleven.md) we need only exclude $e_p=10$ at a vertex on no red line. The [earlier local test](ten.md) needed just five complements for its theorem about a line on no grid. Here we handle all 75.
 
-For just the [last four tables](nine/four58.txt), see section 4. Full counts and commands for a fresh enumeration are in section 5.
+For just the [last four tables](nine/four58.txt), see section 4 or use the [standalone endpoint test](nine/endpoints.py) with these four records. Full counts and commands for a fresh enumeration are in section 5.
 
 ## 1. Integer tables
 
@@ -116,6 +116,8 @@ g++ -std=c++20 -O3 finish.cpp -o finish
 ./finish --separate < four58.txt || test "$?" -eq 1 || exit 2
 ./finish < four58.txt
 ```
+
+**A second proof.** [Two endpoint differences](nine/endpoints.md) give vectors $y_4,y_5$ with $By_i=0$. These row sums together with (3) exclude the four tables without using (4). Tables 3 and 4 force identical partitions on $X_{45}$, and tables 1 and 2 leave 60 pairs of sign assignments each for a joint test. Run `python3 -B endpoints.py` with only `four58.txt` alongside it.
 
 ## 5. Counts and reproduction
 

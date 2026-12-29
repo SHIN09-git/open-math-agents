@@ -4,7 +4,7 @@
 
 [上界 99（8 页中文 PDF）](output/pdf/conway-grid99-zh.pdf) · [源文件和页码](paper/nine/) · [下界 1,326（14 页中文 PDF）](output/pdf/conway-triads-zh.pdf) · [源文件和页码](paper/triads/) · [此前下界 1,305（20 页中文 PDF）](output/pdf/conway-odd-zh.pdf) · [源文件和页码](paper/odd/) · [此前上界 104（中文 PDF）](output/pdf/conway-grid104-zh.pdf) · [源文件和页码](paper/diagonals/) · [此前上界 105（中文 PDF）](output/pdf/conway-grid105-zh.pdf) · [源文件和页码](paper/total/) · [单点上界 11（中文 PDF）](output/pdf/conway-grid-bounds-zh.pdf) · [源文件和页码](paper/grids/) · [四线限制（中文 PDF）](output/pdf/conway-four-lines-zh.pdf) · [源文件和页码](paper/four/) · [下界 1,284 的证明](four.zh.md) · [四线定理和复算方法](clique/README.zh.md) · [64 种局部赋值](four/bound_shapes.txt) · [Python 数值检查](four.py) · [C++20 数值检查](incidence/audit.cpp) · [整数表](four/) · [英文主文](README.md)
 
-**[全图至多有 99 个网格。](density/nine.zh.md)** 若过一点没有红线，该点至多属于九个网格。共检查 [75 个补图](density/nine/all75.txt)的 3,146,772 张角点表。对[最后四张表](density/nine/four58.txt)，每张只需先后试两个邻接块，可用 [Python](density/nine/four.py) 或 [C++20](density/nine/finish.cpp) 单独复核。若有红线，[上界降至 86](red_cube.zh.md)。
+**[全图至多有 99 个网格。](density/nine.zh.md)** 若过一点没有红线，该点至多属于九个网格。共检查 [75 个补图](density/nine/all75.txt)的 3,146,772 张角点表。对[最后四张表](density/nine/four58.txt)，每张只需先后试两个邻接块，可用 [Python](density/nine/four.py) 或 [C++20](density/nine/finish.cpp) 单独复核。[第二种证明](density/nine/endpoints.zh.md)只给两条线的端点加符号，[独立脚本](density/nine/endpoints.py)只需原表。若有红线，[上界降至 86](red_cube.zh.md)。
 
 **[三条线留下的未选线对给出下界 1,326。](triads.zh.md)** 为三条小线强制产生的未选线对各留一个单位，再比较同一网格内的格点，手算五张关键缺额表。逐点求和得到 $316(n-1323)\ge9$，再用 $3\mid n$。用 [Python](triads.py) 或 [C++20](incidence/capacity.cpp) 的 `--triads` 选项复核[838 行整数表](triads/bound_shapes.txt)。另有[局部检查](triads/local.py)核对偶圈、线对和网格的计数。
 
