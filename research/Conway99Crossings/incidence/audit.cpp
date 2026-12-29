@@ -1,5 +1,5 @@
 // Independent verification. Use ./audit for the incidence certificates and
-// ./audit --ruling, --patch, --cycle, --interval or --separation for later certificates.
+// ./audit --ruling, --patch, --cycle, --interval, --separation or --products for later certificates.
 // Compile with g++ -O3 -std=c++20 audit.cpp -o audit, then run ./audit in this directory.
 #include <algorithm>
 #include <array>
@@ -262,6 +262,7 @@ vector<Cert> certs;
 bool cycles = false;
 bool at_bound = false;
 bool separation = false;
+bool products = false;
 constexpr U bit(int i) { return 1u << i; }
 int edge_id[7][7]{};
 int graphs = 0, ordered = 0;
@@ -464,6 +465,25 @@ struct AxisGraph {
             zero += d[i] == 0 && a[i] == 0;
         }
         sort(shape.begin(), shape.end());
+        if (products) {
+            // Local product bounds replace the two contraction allowances.
+            if (shape == Shape{{{0, 2}, {0, 4}, {3, 2}, {3, 4}, {4, 4}, {4, 4}, {4, 4}}} ||
+                shape == Shape{{{0, 3}, {0, 3}, {3, 2}, {3, 4}, {4, 4}, {4, 4}, {4, 4}}}) {
+                units = -1;
+                return 0;
+            }
+            if (shape == Shape{{{0, 0}, {1, 4}, {1, 4}, {2, 4}, {2, 8}, {4, 4}, {4, 4}}} ||
+                shape == Shape{{{0, 0}, {1, 4}, {1, 4}, {2, 4}, {3, 6}, {3, 6}, {4, 4}}})
+                units = max(units, 8);
+            if (shape == Shape{{{0, 0}, {0, 4}, {2, 4}, {3, 6}, {3, 6}, {4, 4}, {4, 4}}} ||
+                shape == Shape{{{0, 2}, {0, 2}, {2, 4}, {3, 6}, {3, 6}, {4, 4}, {4, 4}}})
+                units = max(units, 6);
+            if (shape == Shape{{{0, 2}, {0, 2}, {2, 5}, {3, 4}, {3, 6}, {4, 4}, {4, 4}}} ||
+                shape == Shape{{{0, 2}, {0, 3}, {2, 6}, {3, 2}, {3, 6}, {4, 4}, {4, 4}}} ||
+                shape == Shape{{{0, 2}, {1, 3}, {2, 6}, {3, 2}, {4, 4}, {4, 4}, {4, 4}}} ||
+                shape == Shape{{{0, 2}, {0, 3}, {2, 3}, {2, 4}, {2, 8}, {4, 4}, {4, 4}}})
+                units = max(units, 2);
+        }
         if (separation) {
             // The degree-four separation and two surplus bounds in separation.md.
             if (shape == Shape{{{0, 2}, {0, 4}, {3, 2}, {3, 6}, {4, 2}, {4, 4}, {4, 4}}}) {
@@ -486,7 +506,7 @@ struct AxisGraph {
             return 0;
         }
         if (shape == Shape{{{0, 0}, {1, 4}, {1, 4}, {2, 4}, {3, 6}, {3, 6}, {4, 4}}})
-            return 3 - zero;
+            return products ? 0 : 3 - zero;
         if (shape == Shape{{{1, 4}, {2, 4}, {2, 4}, {2, 4}, {3, 6}, {4, 0}, {6, 0}}} ||
             shape == Shape{{{1, 4}, {1, 4}, {2, 4}, {2, 4}, {2, 4}, {4, 4}, {6, 0}}} ||
             shape == Shape{{{1, 4}, {1, 4}, {2, 4}, {2, 4}, {2, 8}, {4, 0}, {6, 0}}} ||
@@ -501,7 +521,7 @@ struct AxisGraph {
             shape == Shape{{{0, 0}, {2, 4}, {2, 5}, {2, 5}, {4, 4}, {4, 4}, {4, 4}}})
             units = max(units, 4);
         if (shape == Shape{{{0, 0}, {1, 4}, {1, 4}, {2, 4}, {2, 8}, {4, 4}, {4, 4}}})
-            return 3 - zero;
+            return products ? 0 : 3 - zero;
         if (shape == Shape{{{0, 0}, {1, 6}, {1, 6}, {2, 4}, {2, 4}, {4, 4}, {4, 4}}})
             units = max(units, 2);
         if (shape == Shape{{{0, 2}, {0, 2}, {2, 4}, {3, 4}, {3, 6}, {4, 4}, {4, 4}}})
@@ -673,15 +693,18 @@ struct AxisGraph {
 int main(int argc, char **argv) {
     const bool ruling = argc == 2 && string(argv[1]) == "--ruling";
     const bool patch = argc == 2 && string(argv[1]) == "--patch";
-    separation = argc == 2 && string(argv[1]) == "--separation";
+    products = argc == 2 && string(argv[1]) == "--products";
+    separation = products || (argc == 2 && string(argv[1]) == "--separation");
     at_bound = separation || (argc == 2 && string(argv[1]) == "--interval");
     cycles = at_bound || (argc == 2 && string(argv[1]) == "--cycle");
     check(ruling || patch || cycles || argc == 1,
-          "usage: audit [--ruling|--patch|--cycle|--interval|--separation]");
+          "usage: audit [--ruling|--patch|--cycle|--interval|--separation|--products]");
     if (cycles)
         resolution::verify();
     if (separation) {
-        certs.emplace_back(0, true, "separation", "bound");
+        certs.emplace_back(0, true, products ? "products" : "separation", "bound");
+        if (products)
+            check(certs.front().transfer == 0, "product bound has no contraction term");
     } else if (at_bound) {
         certs.emplace_back(0, true, "interval", "low");
         certs.emplace_back(0, true, "interval", "high");
@@ -749,9 +772,11 @@ int main(int argc, char **argv) {
     if (separation) {
         const auto &p = certs.front();
         const I Q = p.eta + 6 * p.tau;
-        const I gap = 99 * p.beta + 2 * Q * (2079 - 1272);
-        check(Q > 0 && p.alpha == 2 * Q && gap >= 0 && 1272 % 3 == 0, "separation bound");
-        cout << "Q = " << Q << ", gap at n = 1272 is " << gap << ", hence n >= 1275." << endl;
+        const I limit = products ? 1275 : 1272;
+        const I gap = 99 * p.beta + 2 * Q * (2079 - limit);
+        check(Q > 0 && p.alpha == 2 * Q && gap >= 0 && limit % 3 == 0, "grid cancellation");
+        cout << "Q = " << Q << ", gap at n = " << limit << " is " << gap
+             << ", hence n >= " << limit + 3 << "." << endl;
         return 0;
     }
     if (at_bound) {
