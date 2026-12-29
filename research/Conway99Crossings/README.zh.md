@@ -4,6 +4,8 @@
 
 [此前上界 104（中文 PDF）](output/pdf/conway-grid104-zh.pdf) · [源文件和页码](paper/diagonals/) · [此前上界 105（中文 PDF）](output/pdf/conway-grid105-zh.pdf) · [源文件和页码](paper/total/) · [单点上界 11（中文 PDF）](output/pdf/conway-grid-bounds-zh.pdf) · [源文件和页码](paper/grids/) · [四线限制（中文 PDF）](output/pdf/conway-four-lines-zh.pdf) · [源文件和页码](paper/four/) · [下界 1,284 的证明](four.zh.md) · [四线定理和复算方法](clique/README.zh.md) · [64 种局部赋值](four/bound_shapes.txt) · [Python 数值检查](four.py) · [C++20 数值检查](incidence/audit.cpp) · [整数表](four/) · [英文主文](README.md)
 
+**[至少 36 条线同时属于至多两个网格、十个三棱柱。](split.zh.md)** 这些线覆盖全图，比每点恰好一条至少多出九次。沿每条线同时数保持和拆开的配偶对，得到 $130(3|\mathcal L|-99)\ge792$，其中 $\mathcal L$ 是满足条件的线集。若有横截线相交，则至少有 37 条。[Python](split.py) 和 [C++20](split.cpp) 核对 39,831 组三点数据和 4,032,284 个带标号的点图与标记组合，803 行分布逐字节相同。
+
 **[至少 34 条线同时属于至多两个网格、十个三棱柱。](spread.zh.md)** 下文的逐点覆盖给出 33 条。若取等，每点恰有一条。沿一条线比较三个点处保持配偶的匹配，给它们赋整数权重。按点相加至少比按线得到的上界多 198 分，矛盾。排除等号这一步可以手算。[Python](spread.py) 和 [C++20](spread.cpp) 另行核对了 82,416 种匹配和 197 种单点赋值。
 
 **[一条横截线至多有两个横截对面。](partners.zh.md)** 属于十二个三棱柱的线称为横截线，每个三棱柱的两个三角形互称对面。两条不相交且之间没有边的横截线恰有三个共同对面，它们都不是横截线。任意一条线的横截对面至多四个。证明用平方和及线外三角形的计数，无需枚举。
