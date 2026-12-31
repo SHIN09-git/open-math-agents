@@ -1,5 +1,5 @@
 """Check the last tables by propagating individual edges, without 4x4 blocks."""
-from collections import Counter, deque
+from collections import Counter
 from itertools import combinations
 from pathlib import Path
 import sys
@@ -30,7 +30,7 @@ def sums(parts):
     return table
 
 
-def check(word, text):
+def decode(word, text):
     ids = [i for i in range(21) if word[2*i] != '-']
     size = len(ids)
     ensure(len(text) == 84*size, 'corner vector length')
@@ -48,12 +48,31 @@ def check(word, text):
 
     possible = [sum(BIT[y] for y in V if x != y and demand[y][x//4] and demand[x][y//4])
                 for x in V]
+    return rows, value, demand, possible
+
+
+def counts(word, text, x, y):
+    """Count the original choices of x without and with the neighbour y."""
+    rows,value,demand,possible = decode(word,text)
+    table = Counter({(0,False):1})
+    for h,d in enumerate(demand[x]):
+        if not d:
+            continue
+        new = Counter()
+        pool = [z for z in POOLS[h] if possible[x] & BIT[z]]
+        for subset in combinations(pool,d):
+            add = sum(value[z] for z in subset)
+            for (v,yes),n in table.items():
+                new[v+add,yes or y in subset] += n
+        table = new
+    return tuple(table[-4*value[x],use] for use in (False,True))
+
+
+def check(word, text):
+    _,value,demand,possible = decode(word,text)
     must = [0]*84
-    queue = deque(sorted(V,key=lambda x:-max(rows[x])))
-    waiting = set(queue)
-    while queue:
-        x = queue.popleft()
-        waiting.remove(x)
+
+    def support(x):
         goal = -4*value[x]
         parts = [[],[]]
         sizes = [1,1]
@@ -68,7 +87,7 @@ def check(word, text):
                 if bits & fixed == fixed:
                     options.append((sum(value[y] for y in ys),bits))
             if not options:
-                return True
+                return 0,0
             k = int(sizes[0] > sizes[1])
             sizes[k] *= len(options)
             parts[k].append(options)
@@ -79,40 +98,56 @@ def check(word, text):
                 c,d = right[goal-s]
                 some |= a | c
                 all_ &= b | d
-        if not some:
-            return True
-        changed = (possible[x] ^ some) | (must[x] ^ all_)
-        possible[x],must[x] = some,all_
-        while changed:
-            bit = changed & -changed
-            changed -= bit
-            y = bit.bit_length()-1
-            if bit & all_:
-                must[y] |= BIT[x]
-            else:
-                possible[y] &= ~BIT[x]
-            if y not in waiting:
-                queue.append(y)
-                waiting.add(y)
-    return False
+        return some,all_
+
+    allowed = [0]*84
+    forced = [0]*84
+    refresh = list(V)
+    rounds = 0
+    # Use the same restrictions for all vertices of each round.
+    while refresh:
+        rounds += 1
+        for x in refresh:
+            allowed[x],forced[x] = support(x)
+            if not allowed[x]:
+                return rounds,'empty'
+        refresh = []
+        for x in V:
+            yes = sum(BIT[y] for y in V if BIT[x] & forced[y])
+            may = sum(BIT[y] for y in V if BIT[x] & allowed[y])
+            if yes & ~allowed[x]:
+                return rounds,'conflict'
+            if yes & ~must[x] or possible[x] & ~may:
+                refresh.append(x)
+            possible[x] &= may
+            must[x] |= yes
+    raise ValueError('unresolved')
 
 
 def main():
-    lines = Path(sys.argv[1]).read_text(encoding='ascii').splitlines()
-    seen = Counter()
-    counts = Path(sys.argv[3]).read_text(encoding='ascii').splitlines()
-    ensure(len(lines) == len(counts), 'record count')
+    records = Path(sys.argv[1]).read_text(encoding='ascii').splitlines()
+    summary = Path(sys.argv[3]).read_text(encoding='ascii').splitlines()
+    ensure(len(records) == len(summary), 'record count')
+    example = Path(__file__).with_name('example.txt').read_text(encoding='ascii').strip()
+    seen, outcomes = Counter(), Counter()
+    found = False
     with open(sys.argv[2],encoding='ascii') as f:
         for line in f:
             num,data = line.split()
             n = int(num)
-            ensure(1 <= n <= len(lines), 'matrix index')
-            word = lines[n-1].split()[1]
-            ensure(check(word,data), 'unresolved table', n)
+            ensure(1 <= n <= len(records), 'matrix index')
+            word = records[n-1].split()[1]
+            outcomes[check(word,data)] += 1
             seen[n] += 1
-    for i,line in enumerate(counts,1):
+            if line.strip() == example:
+                ensure(counts(word,data,25,14) == (0,22), 'forward edge')
+                ensure(counts(word,data,14,25) == (116,0), 'reverse edge')
+                found = True
+    for i,line in enumerate(summary,1):
         ensure(seen[i] == int(line.split()[3]), 'individual count', i)
-    print('Excluded by single-edge propagation:',sum(seen.values()))
+    ensure(found, 'missing example')
+    ensure(outcomes == {(1,'conflict'):446,(2,'empty'):67}, 'round counts')
+    print('Excluded by single-edge propagation:',sorted(outcomes.items()))
 
 
 if __name__ == '__main__':
