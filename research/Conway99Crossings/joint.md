@@ -243,6 +243,25 @@ All 513 individual survivors come from matrix 22, corresponding to deficit table
 
 For a [concrete example](joint/example.txt) from matrix 22, order groups lexicographically and rows within each group lexicographically, keeping distinct positions for equal rows. Number the corners from zero. Corner 25 belongs to $X_{12}$ and corner 14 to $X_{04}$. Use the prescribed group counts, disallow self-loops and neighbours with zero reverse demand, and test the vector equation in (4). All 22 choices for corner 25 require corner 14, while none of the 116 choices for corner 14 include corner 25. The example file gives the matrix number followed by the concatenated 84 rows, with four added to each entry to make one digit.
 
+### A direct obstruction in two columns
+
+The final step also has a short test that requires no neighbour search. Take a grid group $X_a$ with $a\notin F$ whose four rows $Y_x$ are individually zero. The vanishing sum of the rows of a grid group alone does not imply this hypothesis.
+
+**Lemma.** Fix such a group and a column $f$. Among the ten groups $X_b$ with $a\cap b=\varnothing$, it is impossible for exactly one group to have nonconstant entries in column $f$.
+
+**Proof.** By (4), each corner of $X_a$ has two neighbours in its own group, none in other groups sharing a label with $a$, and exactly one in each of the ten disjoint groups. Conversely $v_a=0$ since $a$ is a grid. Hence every vertex of each disjoint group also has one neighbour in $X_a$. These ten bipartite graphs are perfect matchings.
+
+Apply the last equation of (4) in coordinate $f$ at the four corners of $X_a$. The right side, both internal neighbours and the neighbours in the original neighbourhood of $p$ contribute zero. If nine groups each contribute a constant, the tenth must give the same contribution at all four corners. The matching uses its four vertices once each, so this group must also be constant. $\square$
+
+A [direct check](joint/flat.py) shows that all 513 tables have four zero rows in each of the grid groups $X_{13}$ and $X_{24}$. In each test below the nine disjoint groups other than the indicated one are individually constant in the chosen column.
+
+| Grid group | Column | Tested group | Values in the example | Nonconstant tables |
+| --- | --- | --- | --- | ---: |
+| $X_{13}$ | $05$ | $X_{46}$ | $(1,0,-1,0)$ | 489 |
+| $X_{24}$ | $06$ | $X_{35}$ | $(1,0,0,-1)$ | 485 |
+
+There are 461 violations of both conditions, 28 of the first alone and 24 of the second alone, covering all 513 tables. In the example, for the first test the nine other groups give one constant $+1$ from $X_{05}$, one constant $-1$ from $X_{25}$ and seven zeros. This would force four zeros on $X_{46}$, contrary to the displayed values. Run `python3 -B joint/flat.py` for the stored example. The full script also verifies the three counts on the regenerated tables.
+
 Thus (1) holds everywhere, proving the theorem. $\square$
 
 ## 7. Reproduction
