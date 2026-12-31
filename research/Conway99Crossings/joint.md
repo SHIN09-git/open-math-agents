@@ -5,10 +5,10 @@
 **Theorem.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles joined by exactly two edges. Then
 
 $$
-\boxed{n\ge1335.}
+\boxed{n\ge1338.}
 $$
 
-The [six-vertex identities](four.md) give at least $209286+n\ge210621$ induced hexagons and at most $(4158-n)/3\le941$ induced triangular prisms. No symmetry is assumed. Existence remains open.
+The [six-vertex identities](four.md) give at least $209286+n\ge210624$ induced hexagons and at most $(4158-n)/3\le940$ induced triangular prisms. No symmetry is assumed. Existence remains open.
 
 The key is to keep track of where the edges counted in two different calculations land. The matchings on a line prescribe the groups containing two neighbours of each corner. Another line gives a second prescription. Both must be realized by one corner table. At the last step 513 tables let each vertex choose its neighbours separately, but none let the two ends of every edge agree.
 
@@ -43,29 +43,42 @@ R_p&=B_p+K_p .
 \end{aligned}
 $$
 
-The previous proof gives $R_p\ge0$ and $\sum_pR_p\le316(n-1323)-9$. Section 2 increases $S_p$ to $S'_p$ while preserving the upper bound on the sum. Use primes also on $K'_p,R'_p$.
+The previous proof gives $R_p\ge0$ and $\sum_pR_p\le316(n-1323)-9$. Section 2 increases $S_p$ to $S'_p$ while preserving the upper bound on the sum. Use primes on $K'_p,R'_p$ after both this change and the following fibre correction.
+
+**When the fibre deduction is needed.** A positive term of $W_p$ on a $(2,4)$ line requires $E_i\ge4$. Indeed, exactly one doubly inactive pair has two links and none has one link. If the remaining two inactive points are mates they have no links, so $E_i=8$. If they belong to two mixed pairs the [four-inactive-point rule](matching.md) for degree two gives $E_i\ge4$. We can therefore omit the entire line's contributions when $E_i<4$. Each retained line still has nonpositive total by the [fibre argument](fibers.md). In the units of $K_p$ this restores 22 for each omitted negative term. The change is pointwise nonnegative, so $R'_p\ge0$.
 
 **Two corrections along lines.** Give weight $w_i=18$ to $(d_i,a_i)=(0,3)$, weight $5$ to $(2,3)$ and zero otherwise. Put
 
 $$
 H_p=\sum_{i\ni p}w_i(1-3[\ell_i(p)>0]),\qquad
-T_p=\sum_{i\ni p:\,(d_i,a_i)=(2,6)}(E_i-3\ell_i(p)).
+T_p=\sum_{i\ni p:\,(d_i,a_i)=(2,6)}\tau_i(p).
 $$
 
-On a line of positive weight $E_i$ is odd, so at least one of its points has positive $\ell_i(p)$. Hence $\sum_p H_p\le0$. Each line has three points, so $\sum_p T_p=0$. The point inequality we will verify is
+On a line of positive weight $E_i$ is odd, so at least one of its points has positive $\ell_i(p)$. Hence $\sum_p H_p\le0$. For $(2,6)$ lines use
+
+$
+\tau_i(p)=\begin{cases}
+0&E_i=0,\\
+13&E_i>0,\ \ell_i(p)=0,\\
+-7&\ell_i(p)=1,\\
+-26&\ell_i(p)\ge2.
+\end{cases}
+$
+
+Now $E_i$ is even. If one incidence has $\ell_i(p)\ge2$, its deduction of 26 covers the other two. Otherwise positive $E_i$ requires exactly two ones and the total is at most $13-7-7=-1$. Hence $\sum_p T_p\le0$. The point inequality to verify is
 
 $$
-3(R'_p+H_p+T_p)\ \ge\ 9+71(28-A_p). \tag{1}
+3(R'_p+H_p+T_p)\ \ge\ 38(30-A_p). \tag{1}
 $$
 
 Summing over the 99 points gives
 
 $$
-3[316(n-1323)-9]\ge 9\cdot99+71(28\cdot99-2n),
-\qquad 1090(n-1332)\ge54 .
+3[316(n-1323)-9]\ge 38(30\cdot99-2n),
+\qquad 1024(n-1335)\ge51 .
 $$
 
-Thus $n>1332$. As $3\mid n$, the theorem follows.
+Thus $n>1335$. As $3\mid n$, the theorem follows.
 
 ## 2. An extra loss along a bridge
 
@@ -93,36 +106,47 @@ At end $T$ allow $8-4\chi_T$ for each threshold $c\le h<r_T$, and similarly for 
 
 ## 3. Reducing the deficit tables
 
-By the [vertex bound](density/nine.md) we have $e_p\le9$. A nine-edge graph must have an isolated label by the [square search](density/squares.md). Write $z$ for the number of isolated labels. At most $\Delta_p$ weighted lines can have $\ell_i(p)>0$. Indeed, excess one has deficits $(1,2)$ or $(2,1)$, and the side with value two has $a_i\ge4$ by the [small inactive set restriction](deficits.md). Excess two touches at most two lines. Therefore
+By the [vertex bound](density/nine.md) we have $e_p\le9$. A nine-edge graph must have an isolated label by the [square search](density/squares.md). Write $z$ for the number of isolated labels. At most $\Delta_p$ weighted lines can have $\ell_i(p)>0$. Indeed, excess one has deficits $(1,2)$ or $(2,1)$, and the side with value two has $a_i\ge4$ by the [small inactive set restriction](deficits.md). Excess two touches at most two lines. Let $n_{26}$ count $(2,6)$ lines here. Each costs at most 26 and at most 13 per unit of incident excess. Thus
 
 $$
 \begin{aligned}
 H_p&\ge-36\min(z,\Delta_p)-10\max(0,\min(7,\Delta_p)-z),\\
-T_p&\ge-2\sum_i\ell_i(p)=-4\Delta_p .
+T_p&\ge-26\min(n_{26},\Delta_p).
 \end{aligned}
 $$
 
-If $e_p\le6$ or $A_p\ge35$, these bounds and $R'_p\ge0$ suffice. A [short check](joint/charges.py) uses $0\le\Delta_p\le2(21-e_p)$, $0\le z\le7$ and $e_p\le\binom{7-z}2$. Six edges on four nonisolated labels, or at least nine on five, would violate the [four-line theorem](clique/README.md). All 1,483 remaining range checks satisfy (1).
+For $e_p\le6$ or $A_p\ge33$ use the [range check](joint/ranges.cpp). Enumerate the 21-bit masks with at most nine edges, maximum degree four, no four-clique and an isolate if there are nine edges. For each distinct sorted degree sequence take $0\le a_i\le2(6-d_i)$ excluding one, sorted within equal degrees and with $\Delta_p\ge0$. For $H_p$ assign the at most $\Delta_p$ affected lines to the largest weights first. Try $R'_p\ge0$. When this does not suffice use [inequality (7) of the three-line argument](triads.md) with the [line bounds](excess.md) $C_i$ and the count $n_{24}$ of $(2,4)$ lines,
+
+$
+\begin{aligned}
+K'_p\ge{}&20\max(\sum_i C_i,2\Delta_p)
+ -22\min(n_{24},\Delta_p)-2z_0\\
+ &+(4+3[U_p=0])\sum_{h=0,1}
+ \left(2\max_{d_i\le h}a_i-\sum_{d_i\le h}a_i\right)_+ .
+\end{aligned}
+$
+
+Use zero for an empty maximum. Bound the number of negative grid terms by $z_0$, the smaller of $e_p$ and the number of label pairs with $d_i+d_j=e_p+1$. Of the [10,036,874 assignments](joint/ranges.txt), 192,059 need this second test. All satisfy (1).
 
 Sort the labels by $(d_i,a_i)$ with $0\le a_i\le 2(6-d_i)$ and $a_i\ne1$. Generate all labelled complements of the prescribed degrees. Remove four-cliques in $D_p$ and [nonadjacent degree-four labels with a common nonneighbour](double_hits.md). At seven and eight edges remove the 26 subgraphs excluded by the [earlier search](density/linebudget.md), up to relabelling. Those searches only require the specified grids to be present.
 
-The [point program](joint/points.py) uses the preliminary bound, four prior exclusions, 838-row table and full deficit tests of [Section 6 of the three-line argument](triads.md). A lower bound on $K_p$ also bounds $K'_p$ below. The only possible negative grid terms here are at degree-four pairs when $e_p=7$, costing at most two each. For a given shape, assign the at most $\Delta_p$ positive incidences to the highest weights to bound $H_p$ below. Without a $(2,6)$ line we have $T_p=0$.
+The [point program](joint/points.py) uses the preliminary bound, four prior exclusions, 838-row table and full deficit tests of [Section 6 of the three-line argument](triads.md). A lower bound on $K_p$ also bounds $K'_p$ below. For seven to nine edges the only possible negative grid terms are at degree-four pairs when $e_p=7$, costing at most two each.
 
-At a complete deficit table compute $H_p$ exactly. Substitute the [individual line bound](deficits.md) for each $E_i$ in $T_p$ to get $\underline T_p$. If (1) still needs proof, retain the table and its threshold
+At a complete deficit table compute $H_p$ exactly. On $(2,6)$ lines with $\ell_i(p)=0$, award 13 only if the [individual line bound](deficits.md) is strictly positive. Use the given deductions elsewhere to get $\underline T_p\le T_p$. If (1) still needs proof, retain the table and its threshold
 
 $$
-N=9+71(28-A_p)-3(B_p+H_p+\underline T_p).
+N=38(30-A_p)-3(B_p+H_p+\underline T_p).
 $$
 
 It suffices to show $3K'_p\ge N$ or exclude the table. Relabel only within equal $(d_i,a_i)$, reversing the deficits when the endpoints change order.
 
 | $e_p$ | Labelled graphs over sorted degrees | Assignments sent to enumeration | Complete deficit tables | Pending | Up to relabelling |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 7 | 529 | 14 | 1,204 | 4 | 2 |
-| 8 | 336 | 3,759 | 130,368 | 151 | 82 |
-| 9 | 132 | 7,584 | 236,230 | 185 | 58 |
+| 7 | 529 | 450 | 61,233 | 57 | 17 |
+| 8 | 336 | 7,189 | 718,616 | 262 | 117 |
+| 9 | 132 | 7,727 | 460,410 | 200 | 51 |
 
-Each of the [142 records](joint/pending.txt) gives 21 ordered deficit pairs in lexicographic pair order, with two dashes for a grid edge, followed by $N$ and seven $(d_i,a_i)$ labels.
+Each of the [185 records](joint/pending.txt) gives 21 ordered deficit pairs in lexicographic pair order, with two dashes for a grid edge, followed by $N$ and seven $(d_i,a_i)$ labels.
 
 ## 4. From deficits to Gram matrices
 
@@ -164,16 +188,16 @@ The [line program](joint/lines.py) now enumerates actual triples $(b,c,\pi)$. Ch
 
 Every mate pair in all three fibres must satisfy the first two conditions of (2). For a pair in $B$ count the preservations under $BA,BC$, the names fixed by $\pi$ and the names sent to their mates. These give the local $s_{ij},s_{ji},\delta_{ij}$ respectively. When testing $C$, transfer to $B$ by the inverse permutation. In all three fibres the same cyclic direction around the base gives $\pi$.
 
-Preservation counts give $E_i$. The pairs in $b,c$ give the two directed scores from Section 2. Keep the least score per $E_i$ and combine the seven lines by $P_p=\sum_iE_i$. Add $2J_p$ only for $P_p=0$. In this case maximize the number of positive degrees in a triangle of $F$ with all $a_i=2$, taking zero if no such triangle exists. The remaining corrections are already fixed by the deficit table.
+Preservation counts give $E_i$. The pairs in $b,c$ give the two directed scores from Section 2. Keep the least score per $E_i$ and combine the seven lines by $P_p=\sum_iE_i$. Add $2J_p$ only for $P_p=0$. In this case maximize the number of positive degrees in a triangle of $F$ with all $a_i=2$, taking zero if no such triangle exists. For a line with an originally negative fibre term and $E_i<4$, include the restored 22 in its score. The other corrections are fixed by the deficit table.
 
 | $e_p$ | Integral completions | Positive semidefinite | Requiring corners |
 | ---: | ---: | ---: | ---: |
-| 7 | 109 | 18 | 5 |
-| 8 | 17,592 | 7,579 | 44 |
-| 9 | 24 | 24 | 3 |
-| Total | 17,725 | 7,621 | 52 |
+| 7 | 13,880 | 11,359 | 18 |
+| 8 | 17,846 | 7,897 | 52 |
+| 9 | 25 | 25 | 4 |
+| Total | 31,751 | 19,281 | 74 |
 
-For [52 matrices](joint/last.txt) this computation does not yet give $3K'_p\ge N$. Let $u_i$ be $20E_i$ plus both directed scores on the base, let $m_i^*$ be its minimum and put $C_p=\tfrac{11}4W_p+8(\Delta_p-2Q_p)+Z_p$. In any strict counterexample, since $2J_p\ge0$, each base satisfies
+For [74 matrices](joint/last.txt) this computation does not yet give $3K'_p\ge N$. Let $u_i$ be $20E_i$ plus both directed scores and any restored amount on the base, let $m_i^*$ be its minimum and put $C_p=\tfrac{11}4W_p+8(\Delta_p-2Q_p)+Z_p$. In any strict counterexample, since $2J_p\ge0$, each base satisfies
 
 $$
 u_i-m_i^*\le\left\lfloor\frac{N-1}3\right\rfloor-C_p-\sum_j m_j^* .
@@ -210,14 +234,14 @@ The [corner program](joint/corners.cpp) applies the following necessary tests.
 
 | $e_p$ | Matrices | Complete tables | Individual equations pass | Survive shared edges |
 | ---: | ---: | ---: | ---: | ---: |
-| 7 | 5 | 0 | 0 | 0 |
-| 8 | 44 | 20,409 | 0 | 0 |
-| 9 | 3 | 94,619 | 513 | 0 |
-| Total | 52 | 115,028 | 513 | 0 |
+| 7 | 18 | 0 | 0 | 0 |
+| 8 | 52 | 20,409 | 0 | 0 |
+| 9 | 4 | 94,619 | 513 | 0 |
+| Total | 74 | 115,028 | 513 | 0 |
 
-All 513 individual survivors come from matrix 16, corresponding to deficit table 65. A separate [Python check](joint/edges.py) propagates single edges only. At each corner compute the union and intersection of its possible neighbour sets. Require the reverse of every edge in the intersection and forbid the reverse of every edge outside the union. Repeat to contradiction. Vectors are packed using powers of 128. A sum of twelve neighbour vectors plus four times the source has every entry in $[-64,32]$, so its encoding vanishes exactly when the vector does. Use the same restrictions for all vertices in one round. In round one, 446 tables have an edge required at one end and forbidden at the other. After propagating these constraints, each of the other 67 tables has a vertex with no possible choice in round two. This independently checks the final step.
+All 513 individual survivors come from matrix 22, corresponding to deficit table 98. A separate [Python check](joint/edges.py) propagates single edges only. At each corner compute the union and intersection of its possible neighbour sets. Require the reverse of every edge in the intersection and forbid the reverse of every edge outside the union. Repeat to contradiction. Vectors are packed using powers of 128. A sum of twelve neighbour vectors plus four times the source has every entry in $[-64,32]$, so its encoding vanishes exactly when the vector does. Use the same restrictions for all vertices in one round. In round one, 446 tables have an edge required at one end and forbidden at the other. After propagating these constraints, each of the other 67 tables has a vertex with no possible choice in round two. This independently checks the final step.
 
-For a [concrete example](joint/example.txt) from matrix 16, order groups lexicographically and rows within each group lexicographically, keeping distinct positions for equal rows. Number the corners from zero. Corner 25 belongs to $X_{12}$ and corner 14 to $X_{04}$. Use the prescribed group counts, disallow self-loops and neighbours with zero reverse demand, and test the vector equation in (4). All 22 choices for corner 25 require corner 14, while none of the 116 choices for corner 14 include corner 25. The example file gives the matrix number followed by the concatenated 84 rows, with four added to each entry to make one digit.
+For a [concrete example](joint/example.txt) from matrix 22, order groups lexicographically and rows within each group lexicographically, keeping distinct positions for equal rows. Number the corners from zero. Corner 25 belongs to $X_{12}$ and corner 14 to $X_{04}$. Use the prescribed group counts, disallow self-loops and neighbours with zero reverse demand, and test the vector equation in (4). All 22 choices for corner 25 require corner 14, while none of the 116 choices for corner 14 include corner 25. The example file gives the matrix number followed by the concatenated 84 rows, with four added to each entry to make one digit.
 
 Thus (1) holds everywhere, proving the theorem. $\square$
 
@@ -229,6 +253,6 @@ For the inputs from earlier work see the [three-line calculation](triads.md), [v
 bash joint/run.sh
 ```
 
-This uses Python 3.10 or later and C++20 with no external mathematics library. It regenerates and compares the [deficit tables](joint/pending.txt), [matrix counts](joint/matrix-counts.txt), [final 52 records](joint/last.txt) and [corner counts](joint/corner-counts.txt). Earlier square searches are separate.
+This uses Python 3.10 or later and C++20 with no external mathematics library. It regenerates and compares the [deficit tables](joint/pending.txt), [matrix counts](joint/matrix-counts.txt), [final 74 records](joint/last.txt) and [corner counts](joint/corner-counts.txt). Earlier square searches are separate.
 
 Matrix counts give the deficit-table number, joins on the linear equations, integral completions and positive semidefinite completions. Each final record starts with a table number, deficit word and upper triangle of $\Gamma$. Nonedges are indexed lexicographically from zero. For each base and each incident nonedge, in order, the record then gives the number of allowed multisets and eight group indices per multiset. Corner counts give the table number, search nodes, complete tables, individual survivors and unresolved tables. Record numbers start at one. Tables are counted per input, without deduplication across matrices.

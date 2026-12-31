@@ -7,6 +7,9 @@ work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 
 python3 -B charges.py
+"${CXX:-g++}" -std=c++20 -O3 -Wall -Wextra -pedantic ranges.cpp -o "$work/ranges"
+"$work/ranges" > "$work/ranges.txt"
+diff -u ranges.txt "$work/ranges.txt"
 python3 -B points.py > "$work/pending"
 diff -u pending.txt "$work/pending"
 python3 -B grams.py < "$work/pending" > "$work/grams" 2> "$work/log" || {

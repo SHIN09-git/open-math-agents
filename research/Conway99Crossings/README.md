@@ -3,14 +3,14 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge1335,\qquad g\le96.
+n\ge1338,\qquad g\le96.
 $$
 
-The first inequality implies at least **210,621 induced hexagons** and at most **941 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
+The first inequality implies at least **210,624 induced hexagons** and at most **940 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
 
 [中文说明](README.zh.md) · [Bound of 96 in Chinese (PDF)](output/pdf/conway-grid96-zh.pdf) · [Source and page guide](paper/linebudget/) · [Previous bound of 99 in Chinese (PDF)](output/pdf/conway-grid99-zh.pdf) · [Source and page guide](paper/nine/) · [Earlier proof of 1,326 in Chinese (PDF)](output/pdf/conway-triads-zh.pdf) · [Source and page guide](paper/triads/) · [Earlier proof of 1,305 in Chinese (PDF)](output/pdf/conway-odd-zh.pdf) · [Source and page guide](paper/odd/) · [Previous bound of 104 in Chinese (PDF)](output/pdf/conway-grid104-zh.pdf) · [Source](paper/diagonals/) · [Previous proof of 105 in Chinese (PDF)](output/pdf/conway-grid105-zh.pdf) · [Source](paper/total/) · [Vertex bound in Chinese (PDF)](output/pdf/conway-grid-bounds-zh.pdf) · [Source](paper/grids/) · [Four-line theorem in Chinese (PDF)](output/pdf/conway-four-lines-zh.pdf) · [Source](paper/four/) · [Proof of 1,284](four.md) · [Four-line theorem and checks](clique/README.md) · [64 local cases](four/bound_shapes.txt) · [Python numerical check](four.py) · [C++20 numerical check](incidence/audit.cpp) · [Integer tables](four/)
 
-**[Matching the fibre data to the corners gives 1,335.](joint.md)** Each base prescribes the groups of two neighbours of each corner. From 52 matrices we get 115,028 complete tables. Only 513 pass the individual equations and two checks independently exclude those 513. Summing gives $1090(n-1332)\ge54$. Use $3\mid n$ to conclude. [Code and tables](joint/)
+**[Matching the fibre data to the corners gives 1,338.](joint.md)** Each base prescribes the groups of two neighbours of each corner. From 74 matrices we get 115,028 complete tables. Only 513 pass the individual equations and two checks independently exclude those 513. Summing gives $1024(n-1335)\ge51$. Use $3\mid n$ to conclude. [Code and tables](joint/)
 
 **[At most 96 grids.](density/linebudget.md)** Seven forbidden subgraphs and a charge computed on each line bound the local scores. At nine-grid points, two methods select the same [142 high scores](density/linebudget/high.txt) from 122,359 matrices. Seven admit complete corner tables. All 24,858 tables fail the adjacency equations. With at least 97 grids the nonnegative total would be at most −12,285. [Reproduction](density/linebudget.md#6-reproduction)
 

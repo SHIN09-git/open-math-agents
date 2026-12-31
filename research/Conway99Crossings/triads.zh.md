@@ -1,6 +1,6 @@
 # 三条线留下的未选线对与下界 1,326
 
-[English](triads.md) · [中文索引](README.zh.md) · [后续下界 1,335](joint.zh.md) · [838 行整数表](triads/bound_shapes.txt) · [局部检查](triads/local.py) · [Python](triads.py) · [C++20](incidence/capacity.cpp) · [计分代码](incidence/triads.hpp)
+[English](triads.md) · [中文索引](README.zh.md) · [后续下界 1,338](joint.zh.md) · [838 行整数表](triads/bound_shapes.txt) · [局部检查](triads/local.py) · [Python](triads.py) · [C++20](incidence/capacity.cpp) · [计分代码](incidence/triads.hpp)
 
 **定理。** 若存在强正则图 $\operatorname{srg}(99,14,1,2)$，则其中互不相交、恰好由两条边相连的三角形无序对数 $n$ 满足
 

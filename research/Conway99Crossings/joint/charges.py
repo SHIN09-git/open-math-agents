@@ -29,28 +29,20 @@ def edge_test():
     print('Bridge checks:',count)
 
 
-def ranges():
+def transfers():
+    # At a point with ell=0 it is safe to use the largest potential
+    # bonus when E is positive. This covers every choice of line bound.
     count = 0
-    for e in range(10):
-        # A <= 2|F|*2, so Delta <= 2|F|.
-        for delta in range(43-2*e):
-            a = 42-2*e+delta
-            if e >= 7 and a <= 34:
-                continue
-            for isolated in range(8):
-                m = 7-isolated
-                # K4 and K5 minus one edge both contain a four-clique.
-                if 2*e > m*(m-1) or (m == 4 and e == 6) or (m == 5 and e >= 9):
-                    continue
-                # Discard all positive terms. At most delta marked lines
-                # are touched and each unit of excess costs at most 4 more.
-                loss = 36*min(isolated,delta) + 10*max(0,min(7,delta)-isolated)
-                loss += 4*delta
-                ensure(-3*loss >= 9+71*(28-a), 'range left unchecked',e,a,isolated)
-                count += 1
-    print('Omitted ranges:',count)
+    for amounts in product(range(9),repeat=3):
+        if sum(amounts) % 2:
+            continue
+        total = sum(-26 if a >= 2 else -7 if a == 1 else 13 if sum(amounts) else 0
+                    for a in amounts)
+        ensure(total <= 0, 'positive line total')
+        count += 1
+    print('Even-excess triples:',count)
 
 
 if __name__ == '__main__':
     edge_test()
-    ranges()
+    transfers()

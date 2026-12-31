@@ -74,7 +74,7 @@ def allowed(own, other, transfer, pi):
 
 
 @cache
-def options(state, between, degrees, adjacent, detailed=False):
+def options(state, between, degrees, adjacent, negative, detailed=False):
     r = len(state)
     types = [v[3] for v in state]
     # The first x names in each pair move. This just labels the endpoints.
@@ -124,8 +124,11 @@ def options(state, between, degrees, adjacent, detailed=False):
                 across = sum(c[pi[h]] == pi[k] for h,k in enumerate(b) if h < k)
                 e = 3*len(moving)-2*(ab_ac+across)
                 ensure(e >= 0, 'line excess')
+                # A positive fibre correction anywhere on a (2,4) line
+                # requires E >= 4. For smaller E cancel a negative charge.
+                adjusted = value + 22*int(negative and e < 4)
                 if not detailed:
-                    result[e] = min(result.get(e,value),value)
+                    result[e] = min(result.get(e,adjusted),adjusted)
                     continue
 
                 # Each name h in A indexes one B corner and one C corner.
@@ -138,7 +141,7 @@ def options(state, between, degrees, adjacent, detailed=False):
                     return tuple(sorted(rows))
 
                 key = tuple(four(j) for j in range(r))
-                price = 20*e + value
+                price = 20*e + adjusted
                 result[key] = min(result.get(key,price),price)
     return result
 
@@ -163,7 +166,8 @@ def bounds(word, upper, need):
         between = tuple(-g[pair(i,j),pair(i,k)] for j,k in combinations(ng[i],2))
         degrees = tuple(shape[j][0] for j in ng[i])
         adjacent = tuple(k not in ng[j] for j,k in combinations(ng[i],2))
-        args = (tuple(state),between,degrees,adjacent)
+        negative = shape[i] == (2,4) and any((x,y) == (2,1) for x,y,z,k in state)
+        args = (tuple(state),between,degrees,adjacent,negative)
         values = options(*args)
         if not values:
             return None

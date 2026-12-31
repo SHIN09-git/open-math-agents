@@ -24,7 +24,7 @@ from four import has_four
 from triads import evaluator
 from verify import ensure
 
-SLOPE, OFFSET, V0, V2 = 71, 9, 18, 5
+SLOPE, OFFSET, V0, V2 = 38, 76, 18, 5
 V = tuple(range(7))
 PAIRS = tuple(combinations(V, 2))
 SQUARES = ROOT / 'density' / 'linebudget' / 'cases.txt'
@@ -83,7 +83,7 @@ def shapes(d):
                for q in sorted(set(d))]
     for block in product(*options):
         a = sum(block, ())
-        if 42-sum(d) <= sum(a) <= 34:
+        if 42-sum(d) <= sum(a) <= 32:
             yield a
 
 
@@ -123,9 +123,9 @@ def scan():
                        for i,x in shape]
             top = OFFSET + SLOPE*(28-sum(a)) - 3*sum(weights)
             need = top + 9*sum(sorted(weights,reverse=True)[:delta])
-            # Each incident excess contributes at worst -2 to the transfer.
-            if (2,6) in shape:
-                need += 12*delta
+            # A (2,6) line costs at most 26, and at most 13 per unit
+            # of its incident excess. All incident excesses sum to 2*delta.
+            need += 78*min(shape.count((2,6)),delta)
             if need <= 0:
                 continue
             hits = sum(min(2,i)*x for i,x in shape)
@@ -156,9 +156,14 @@ def scan():
                     k = evaluate(shape,ng,t,costs)
                     touched = sum(weights[i] for i in V
                                   if any(t[i][j]+t[j][i] > 2 for j in ng[i]))
-                    # The actual E_i is at least this row's line_bound.
-                    shift = sum(costs[i] - 3*sum(t[i][j]+t[j][i]-2 for j in ng[i])
-                                for i in V if shape[i] == (2,6))
+                    shift = 0
+                    for i in V:
+                        if shape[i] == (2,6):
+                            ell = sum(t[i][j]+t[j][i]-2 for j in ng[i])
+                            if ell:
+                                shift -= 7 if ell == 1 else 26
+                            elif costs[i] > 0:
+                                shift += 13
                     cut = top + 9*touched - 3*shift
                     if k is None or 3*(base+max(previous,bound,k)) >= cut:
                         continue
