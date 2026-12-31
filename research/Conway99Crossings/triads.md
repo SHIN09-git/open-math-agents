@@ -1,6 +1,6 @@
 # Unselected pairs from three lines and a bound of 1,326
 
-[中文](triads.zh.md) · [Index](README.md) · [838 scores](triads/bound_shapes.txt) · [Local check](triads/local.py) · [Python](triads.py) · [C++20](incidence/capacity.cpp) · [Scoring](incidence/triads.hpp)
+[中文](triads.zh.md) · [Index](README.md) · [Later bound of 1,335](joint.md) · [838 scores](triads/bound_shapes.txt) · [Local check](triads/local.py) · [Python](triads.py) · [C++20](incidence/capacity.cpp) · [Scoring](incidence/triads.hpp)
 
 **Theorem.** In an $\operatorname{srg}(99,14,1,2)$, let $n$ count unordered pairs of disjoint triangles joined by exactly two edges. Then
 

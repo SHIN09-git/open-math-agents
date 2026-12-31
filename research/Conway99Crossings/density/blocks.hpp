@@ -13,7 +13,11 @@
 #include <vector>
 
 namespace grids {
-inline constexpr int width = 12;  // At most twelve non-grid pairs in these tests.
+#ifdef CONWAY_JOINT
+inline constexpr int width = 14;  // Seven, eight or nine grids through a point.
+#else
+inline constexpr int width = 12;
+#endif
 using Row = std::array<int, width>;
 using Block = std::array<Row, 4>;
 using Table = std::array<Block, 21>;

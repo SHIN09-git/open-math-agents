@@ -155,7 +155,6 @@ protected:
         std::cout << line << '\n';
     }
 
-private:
     // Enumerate directly, closing each of the seven line sums at its last edge.
     std::vector<Row> enumerate(int e) const {
         std::vector<Row> rows;
@@ -186,7 +185,6 @@ private:
         return rows;
     }
 
-protected:
     // The line-budget check also uses these blocks for prescribed first moments.
     void collect(int e) {
         auto rows = enumerate(e);
