@@ -1,6 +1,6 @@
 # At most 98 grids in a putative Conway graph
 
-[中文](squares.zh.md) · [Nine grids through a vertex](nine.md) · [Code and counts](squares/) · [Seven-vertex check](squares/audit.py) · [Repeated tips](../double_hits.md)
+[中文](squares.zh.md) · [Global bound of 97](gap.md) · [Nine grids through a vertex](nine.md) · [Code and counts](squares/) · [Seven-vertex check](squares/audit.py) · [Repeated tips](../double_hits.md)
 
 Suppose an $\operatorname{srg}(99,14,1,2)$ exists. Call a triangle a line and an induced $3\times3$ rook graph a grid. Write $g$ for the total number of grids, $e_p$ for the number through $p$, and $d_T$ for the number containing a line $T$. Call $T$ red if $d_T=6$.
 
