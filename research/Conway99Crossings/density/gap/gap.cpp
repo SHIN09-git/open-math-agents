@@ -1,53 +1,13 @@
 // C++20. Read one nine-edge graph D on seven labels per line. No data
 // tables. All bounds are integers in units of 1/24, including the output.
-#include <algorithm>
-#include <array>
-#include <cstdint>
-#include <iostream>
-#include <limits>
-#include <map>
-#include <stdexcept>
-#include <string>
-#include <utility>
-#include <vector>
+#include "matrices.hpp"
 
 namespace {
-constexpr int n = 7, width = 12, scale = 24;
-using Seven = std::array<int,n>;
-using Row = std::array<int,width>;
-using Domain = std::vector<const Row*>;
-using Pair = std::pair<int,int>;
+using namespace corners;
+constexpr int scale = 24;
 
-struct Shape {
-    std::array<Seven,n> pos{}; // nonnegative for missing pairs, -1 otherwise
-    std::array<Pair,width> edge{};
-    Seven degree{};
-    int mark = -1, crossings = 36;
-
-    explicit Shape(const std::string& code) {
-        if (code.size() != 18) throw std::invalid_argument("expected nine edges");
-        for (int i = 0; i < n; ++i) pos[i][i] = -1;
-        for (int j = 0; j < 18; j += 2) {
-            int a = code[j]-'0', b = code[j+1]-'0';
-            if (a < 0 || a >= b || b >= n || pos[a][b] < 0)
-                throw std::invalid_argument("bad graph edge");
-            pos[a][b] = pos[b][a] = -1;
-            ++degree[a];
-            ++degree[b];
-        }
-        int t = 0;
-        for (int i = 0; i < n; ++i) {
-            int d = degree[i];
-            if (d > 4 || (!d && mark >= 0)) throw std::invalid_argument("degree");
-            if (!d) mark = i;
-            crossings -= d*(d-1)/2;
-            for (int j = i+1; j < n; ++j) if (pos[i][j] >= 0) {
-                edge[t] = {i,j};
-                pos[i][j] = pos[j][i] = t++;
-            }
-        }
-        if (mark < 0 || t != width) throw std::invalid_argument("expected one isolate");
-    }
+struct Scored : Shape {
+    using Shape::Shape;
 
     int value(int i, int j, int k) const {
         constexpr int rates[]{0,24,6,24,0};
@@ -84,7 +44,7 @@ struct Option {
 using Options = std::vector<Option>;
 
 class Bound {
-    const Shape& d;
+    const Scored& d;
     const std::array<Row,width>& g;
     Seven internal[n]{}, loop[n]{};
     Options options[n];
@@ -166,7 +126,7 @@ class Bound {
     }
 
 public:
-    Bound(const Shape& shape, const std::array<Row,width>& gram, int& maximum)
+    Bound(const Scored& shape, const std::array<Row,width>& gram, int& maximum)
         : d(shape), g(gram), best(maximum) {}
 
     void run() {
@@ -187,92 +147,15 @@ public:
     }
 };
 
-class Matrices {
-    using State = std::array<Domain,width>;
-    const Shape d;
-    std::array<std::vector<Row>,width> rows;
-    std::array<Row,width> gram{};
-    std::uint64_t count = 0;
+bool check_graph(const std::string& code) {
+    const Scored d(code);
     int best = std::numeric_limits<int>::min();
-
-    void make_rows(int e) {
-        // Complete the seven sums to zero as each label occurs for the last time.
-        Seven last{}, sums{};
-        for (int j = 0; j < width; ++j) {
-            auto [a,b] = d.edge[j];
-            last[a] = last[b] = j;
-        }
-        Row row{};
-        auto [c,f] = d.edge[e];
-        auto rec = [&](auto&& self, int j) -> void {
-            if (j == width) {
-                rows[e].push_back(row);
-                return;
-            }
-            auto [a,b] = d.edge[j];
-            bool common = a==c || a==f || b==c || b==f;
-            int low = (j==e) ? 4 : common ? -8 : -12;
-            int high = (j==e) ? 8 : common ? 0 : 4;
-            for (int v = low; v <= high; v += (j==e ? 2 : 1)) {
-                if ((last[a]==j && sums[a]+v) || (last[b]==j && sums[b]+v)) continue;
-                sums[a] += v;
-                sums[b] += v;
-                row[j] = v;
-                self(self,j+1);
-                sums[a] -= v;
-                sums[b] -= v;
-            }
-        };
-        rec(rec,0);
-    }
-
-    // Assigned rows have an empty domain. All unassigned rows agree
-    // with every assigned row on the corresponding symmetric entries.
-    void enumerate(const State& choices, int depth) {
-        if (depth == width) {
-            ++count;
-            Bound(d,gram,best).run();
-            return;
-        }
-        int i = -1;
-        for (int j = 0; j < width; ++j)
-            if (!choices[j].empty() && (i < 0 || choices[j].size() < choices[i].size()))
-                i = j;
-        if (i == -1) throw std::logic_error("missing row");
-        State next;
-        for (const Row* r : choices[i]) {
-            bool ok = true;
-            for (int j = 0; j < width; ++j) if (i != j && !choices[j].empty()) {
-                next[j].clear();
-                for (const Row* s : choices[j]) if ((*r)[j] == (*s)[i]) next[j].push_back(s);
-                if (next[j].empty()) {
-                    ok = false;
-                    break;
-                }
-            }
-            if (ok) {
-                gram[i] = *r;
-                enumerate(next,depth+1);
-            }
-        }
-    }
-
-public:
-    explicit Matrices(const std::string& graph) : d(graph) {}
-
-    bool run(const std::string& code) {
-        State initial;
-        for (int i = 0; i < width; ++i) {
-            make_rows(i);
-            if (rows[i].empty()) throw std::logic_error("empty initial domain");
-            for (const Row& r : rows[i]) initial[i].push_back(&r);
-        }
-        enumerate(initial,0);
-        if (best == std::numeric_limits<int>::min()) throw std::logic_error("no score");
-        std::cout << code << ' ' << count << ' ' << best << std::endl;
-        return best <= -7*scale;
-    }
-};
+    auto visit = [&](const Gram& gram) { Bound(d,gram,best).run(); };
+    auto count = Matrices(d,visit).run();
+    if (best == std::numeric_limits<int>::min()) throw std::logic_error("no score");
+    std::cout << code << ' ' << count << ' ' << best << std::endl;
+    return best <= -7*scale;
+}
 } // namespace
 
 int main() try {
@@ -280,7 +163,7 @@ int main() try {
     bool good = true, read = false;
     while (std::cin >> code) {
         read = true;
-        if (!Matrices(code).run(code)) good = false;
+        if (!check_graph(code)) good = false;
     }
     if (!std::cin.eof() || !read) throw std::runtime_error("no valid input");
     return good ? 0 : 1;

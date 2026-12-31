@@ -8,7 +8,7 @@
 
 namespace squares {
 struct Options {
-    bool project = false, audit = false, flips = true, profile = false;
+    bool project = false, audit = false, flips = true, profile = false, branch = false;
 };
 
 class Search {
@@ -35,12 +35,29 @@ class Search {
         return true;
     }
 
+    // A singleton for every unused corner is only a necessary condition.
+    // This routine may return false only if every branch is inconsistent.
+    static bool extend(const Paths& paths, const Domains& sets) {
+        std::size_t k = sets.size();
+        for (std::size_t j = 0; j < sets.size(); ++j) {
+            if (sets[j].size() > 1 && (k == sets.size() || sets[j].size() < sets[k].size()))
+                k = j;
+        }
+        if (k == sets.size()) return true;
+        for (const auto& c : sets[k]) {
+            auto next_sets = sets;
+            next_sets[k] = {c};
+            if (paths.reduce(next_sets) && extend(paths,next_sets)) return true;
+        }
+        return false;
+    }
+
     bool possible(int n) {
         int i = 0;
         for (const Plan& plan : remaining[n]) for (int x = 0; x < 4; ++x) {
             auto& domain = pool.at(i++);
             if (!plan.choices(board[n],x,&domain)) return false;
-            if (flags.project) {
+            if (flags.project && !flags.branch) {
                 std::erase_if(domain, [&](const Choice& c) {
                     return !forms.project(n,c.row,1,board[n]) || !forms.project(n,c.row,-1,board[n]);
                 });
@@ -50,7 +67,17 @@ class Search {
         if (std::size_t(i) != pool.size()) throw std::logic_error("incomplete domains");
         Paths paths(board[n],n);
         if (!paths.reduce(pool)) return false;
+        if (flags.branch && flags.project) {
+            for (auto& domain : pool) {
+                std::erase_if(domain, [&](const Choice& c) {
+                    return !forms.project(n,c.row,1,board[n]) || !forms.project(n,c.row,-1,board[n]);
+                });
+                if (domain.empty()) return false;
+            }
+            if (!paths.reduce(pool)) return false;
+        }
         ++reduced;
+        if (flags.branch) return extend(paths,pool);
         std::cerr << "TEST " << name;
         for (int i = 0; i < n; ++i) for (int j = 0; j < i; ++j)
             if (pattern.free_of[i] & bit(j)) {
@@ -136,6 +163,7 @@ int main(int argc, char** argv) try {
     for (int i = 1; i < argc; ++i) {
         std::string_view option(argv[i]);
         if (option == "--project") flags.project = true;
+        else if (option == "--branch") flags.branch = true;
         else if (option == "--audit") flags.audit = true;
         else if (option == "--no-flips") flags.flips = false;
         else if (option == "--profile") flags.profile = true;

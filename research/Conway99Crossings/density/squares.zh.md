@@ -1,6 +1,6 @@
 # Conway 99 图至多有 98 个网格
 
-[English](squares.md) · [全图上界 97](gap.zh.md) · [逐点上界九](nine.zh.md) · [代码与计数](squares/) · [七点图复核](squares/audit.py) · [重复尖点](../double_hits.zh.md)
+[English](squares.md) · [全图上界 96](linebudget.zh.md) · [全图上界 97](gap.zh.md) · [逐点上界九](nine.zh.md) · [代码与计数](squares/) · [七点图复核](squares/audit.py) · [重复尖点](../double_hits.zh.md)
 
 设存在强正则图 $\operatorname{srg}(99,14,1,2)$。称三角形为线，称诱导的 $3\times3$ 车图为网格。记全图网格数为 $g$，过点 $p$ 和含线 $T$ 的网格数分别为 $e_p,d_T$。若 $d_T=6$，称 $T$ 为红线。
 

@@ -1,6 +1,6 @@
 # 把 Conway 99 图的网格数上界降到 97
 
-[English](gap.md) · [正方形匹配和上界 98](squares.zh.md) · [复算程序](gap/) · [十张点图的计数](gap/scores.txt)
+[English](gap.md) · [全图上界 96](linebudget.zh.md) · [正方形匹配和上界 98](squares.zh.md) · [复算程序](gap/) · [十张点图的计数](gap/scores.txt)
 
 **定理。** 如果强正则图 $\operatorname{srg}(99,14,1,2)$ 存在，记其诱导 $3\times3$ 车图数为 $g$，则
 

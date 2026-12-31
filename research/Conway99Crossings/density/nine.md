@@ -1,6 +1,6 @@
 # At most 99 grids in a putative Conway 99 graph
 
-[中文](nine.zh.md) · [Global bound of 97](gap.md) · [Global bound of 98](squares.md) · [Basic equations](README.md) · [Eleven grids](eleven.md) · [Red lines](../red_cube.md) · [Counts](nine/all75.txt) · [Enumeration](nine/nine.cpp) · [Independent block checker](nine/finish.cpp) · [Audit](nine/audit.py)
+[中文](nine.zh.md) · [Global bound of 96](linebudget.md) · [Global bound of 97](gap.md) · [Global bound of 98](squares.md) · [Basic equations](README.md) · [Eleven grids](eleven.md) · [Red lines](../red_cube.md) · [Counts](nine/all75.txt) · [Enumeration](nine/nine.cpp) · [Independent block checker](nine/finish.cpp) · [Audit](nine/audit.py)
 
 Let a line be a triangle and a grid an induced $3\times3$ rook graph in an $\operatorname{srg}(99,14,1,2)$. Write $g$ for the number of grids and $e_p,d_T$ for the numbers containing a vertex $p$ and a line $T$, respectively. A line is red if $d_T=6$.
 

@@ -1,6 +1,6 @@
 # Conway 99 图的每个点至多属于 11 个网格
 
-[English](README.md) · [全图上界 97](gap.zh.md) · [全图上界 98](squares.zh.md) · [逐点覆盖定理](cover.zh.md) · [恰有 11 个网格时的加强](eleven.zh.md) · [十个网格的情形](ten.zh.md) · [无红线过该点时至多九个网格](nine.zh.md) · [重复上限](opposite.zh.md) · [四线定理](../clique/README.zh.md) · [Python 枚举](layers.py) · [邻接检查](check.py) · [C++20 枚举](dense.cpp) · [矩阵筛选](blocks.hpp) · [三角形对计数](../README.zh.md)
+[English](README.md) · [全图上界 96](linebudget.zh.md) · [全图上界 97](gap.zh.md) · [全图上界 98](squares.zh.md) · [逐点覆盖定理](cover.zh.md) · [恰有 11 个网格时的加强](eleven.zh.md) · [十个网格的情形](ten.zh.md) · [无红线过该点时至多九个网格](nine.zh.md) · [重复上限](opposite.zh.md) · [四线定理](../clique/README.zh.md) · [Python 枚举](layers.py) · [邻接检查](check.py) · [C++20 枚举](dense.cpp) · [矩阵筛选](blocks.hpp) · [三角形对计数](../README.zh.md)
 
 **定理。** 若强正则图 $\operatorname{srg}(99,14,1,2)$ 存在，记 $e_p$ 为包含点 $p$ 的诱导 $3\times3$ 车图数。则对每个点都有
 

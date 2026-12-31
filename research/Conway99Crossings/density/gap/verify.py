@@ -87,7 +87,7 @@ def gram_matrices(graph):
 
 
 class Base:
-    def __init__(self, adj, i):
+    def __init__(self, adj, i, *, price=None, bonus=None):
         self.i = i
         self.labels = [j for j in V if i != j and j not in adj[i]]
         self.pairs = list(combinations_with_replacement(self.labels, 2))
@@ -112,11 +112,15 @@ class Base:
             signatures.append(tuple(counts[e] for e in self.pairs))
         profiles = {bytes(map(int.__add__, a, b))
                     for a,b in combinations_with_replacement(signatures, 2)}
-        weights = [score(*e) for e in self.pairs]
+        # The line-budget proof reuses the pairing index with different
+        # per-pair weights and a loop-dependent allowance.
+        weights = [(price or score)(*e) for e in self.pairs]
         self.records = []
         for v in profiles:
             value = self.allowance + sum(k*w for k,w in zip(v, weights))
             loops = tuple(v[self.pairs.index((l,l))] if l in self.labels else 0 for l in V)
+            if bonus is not None:
+                value += bonus(loops) - self.allowance
             self.records.append((value, loops, v))
         self.records.sort()
         self.limit = self.records[-1][0]

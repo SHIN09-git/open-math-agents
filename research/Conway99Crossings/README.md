@@ -3,14 +3,16 @@
 **Result.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles with exactly two edges between them, and $g$ count induced $3\times3$ rook graphs. Then
 
 $$
-n\ge1326,\qquad g\le97.
+n\ge1326,\qquad g\le96.
 $$
 
 The first inequality implies at least **210,612 induced hexagons** and at most **944 induced triangular prisms**. The existence question remains open. No symmetry or prescribed subgraph is assumed.
 
 [中文说明](README.zh.md) · [Previous bound of 99 in Chinese (PDF)](output/pdf/conway-grid99-zh.pdf) · [Source and page guide](paper/nine/) · [Proof of 1,326 in Chinese (PDF)](output/pdf/conway-triads-zh.pdf) · [Source and page guide](paper/triads/) · [Earlier proof of 1,305 in Chinese (PDF)](output/pdf/conway-odd-zh.pdf) · [Source and page guide](paper/odd/) · [Previous bound of 104 in Chinese (PDF)](output/pdf/conway-grid104-zh.pdf) · [Source](paper/diagonals/) · [Previous proof of 105 in Chinese (PDF)](output/pdf/conway-grid105-zh.pdf) · [Source](paper/total/) · [Vertex bound in Chinese (PDF)](output/pdf/conway-grid-bounds-zh.pdf) · [Source](paper/grids/) · [Four-line theorem in Chinese (PDF)](output/pdf/conway-four-lines-zh.pdf) · [Source](paper/four/) · [Proof of 1,284](four.md) · [Four-line theorem and checks](clique/README.md) · [64 local cases](four/bound_shapes.txt) · [Python numerical check](four.py) · [C++20 numerical check](incidence/audit.cpp) · [Integer tables](four/)
 
-**[At most 97 grids.](density/gap.md)** With 98 grids, exactly nine points would lie in eight grids each and form a grid themselves. A score with nonnegative total gives at most 621 on these nine points and at most −630 on the other ninety. The [two checks](density/gap.md) agree on the counts and maxima for [122,359 matrices](density/gap/scores.txt).
+**[At most 96 grids.](density/linebudget.md)** Seven forbidden subgraphs and a charge computed on each line bound the local scores. At nine-grid points, two methods select the same [142 high scores](density/linebudget/high.txt) from 122,359 matrices. Seven admit complete corner tables. All 24,858 tables fail the adjacency equations. With at least 97 grids the nonnegative total would be at most −12,285. [Reproduction](density/linebudget.md#6-reproduction)
+
+**[Earlier bound of 97.](density/gap.md)** With 98 grids, exactly nine points would lie in eight grids each and form a grid themselves. A score with nonnegative total gives at most 621 on these nine points and at most −630 on the other ninety. The [two checks](density/gap.md) agree on the counts and maxima for [122,359 matrices](density/gap/scores.txt).
 
 **[Square matchings and the bound 98.](density/squares.md)** A vertex on nine grids and no red line lies on exactly one line in no grid. The [square matching search](density/squares/) excludes all 76 local graphs covering all seven labels. The [last partial graph](density/squares/last.txt) takes two trials at one corner to [check separately](density/squares/last.py). With 99 grids, counting along bridges forces at least 495 repetitions, while composing three matchings along a line allows at most 396.
 

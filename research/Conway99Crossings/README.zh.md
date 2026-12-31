@@ -1,10 +1,12 @@
 # Conway 99 图中两条边相连的三角形对
 
-如果存在强正则图 $\operatorname{srg}(99,14,1,2)$，那么至少有 **[1,326 对](triads.zh.md)**互不相交、恰好由两条边相连的三角形。这里按无序对计数。全图至多有 **[97 个网格](density/gap.zh.md)**，即诱导的 $3\times3$ 车图。由三角形对数可得，图里至少有 **210,612 个诱导六边形**，至多有 **944 个诱导三棱柱**。这些结论不要求图有对称性，也不要求事先存在某个棱柱。99 图是否存在仍未解决。
+如果存在强正则图 $\operatorname{srg}(99,14,1,2)$，那么至少有 **[1,326 对](triads.zh.md)**互不相交、恰好由两条边相连的三角形。这里按无序对计数。全图至多有 **[96 个网格](density/linebudget.zh.md)**，即诱导的 $3\times3$ 车图。由三角形对数可得，图里至少有 **210,612 个诱导六边形**，至多有 **944 个诱导三棱柱**。这些结论不要求图有对称性，也不要求事先存在某个棱柱。99 图是否存在仍未解决。
 
 [此前上界 99（10 页中文 PDF）](output/pdf/conway-grid99-zh.pdf) · [源文件和页码](paper/nine/) · [下界 1,326（14 页中文 PDF）](output/pdf/conway-triads-zh.pdf) · [源文件和页码](paper/triads/) · [此前下界 1,305（20 页中文 PDF）](output/pdf/conway-odd-zh.pdf) · [源文件和页码](paper/odd/) · [此前上界 104（中文 PDF）](output/pdf/conway-grid104-zh.pdf) · [源文件和页码](paper/diagonals/) · [此前上界 105（中文 PDF）](output/pdf/conway-grid105-zh.pdf) · [源文件和页码](paper/total/) · [单点上界 11（中文 PDF）](output/pdf/conway-grid-bounds-zh.pdf) · [源文件和页码](paper/grids/) · [四线限制（中文 PDF）](output/pdf/conway-four-lines-zh.pdf) · [源文件和页码](paper/four/) · [下界 1,284 的证明](four.zh.md) · [四线定理和复算方法](clique/README.zh.md) · [64 种局部赋值](four/bound_shapes.txt) · [Python 数值检查](four.py) · [C++20 数值检查](incidence/audit.cpp) · [整数表](four/) · [英文主文](README.md)
 
-**[全图至多有 97 个网格。](density/gap.zh.md)** 如果有 98 个网格，恰有九个点各在八个网格中，它们自身也构成一个网格。给点赋分使总和非负，九点至多得 621 分，其余九十点至多得 −630 分。两种方法逐图核对[122,359 张矩阵及最高分](density/gap/scores.txt)。[复算说明](density/gap.zh.md#6-两种复算方法)附完整命令。
+**[全图至多有 96 个网格。](density/linebudget.zh.md)** 先排除七种七边子图，再用同一条线上三点的配对限制分数。对九网格点，两种方法从 122,359 张矩阵中选出相同的 [142 组高分组合](density/linebudget/high.txt)。只有七组能组成完整角点表，合计 24,858 张，全都违反邻接方程。若有至少 97 个网格，总分须同时非负且至多为 −12,285。[复算方法](density/linebudget.zh.md#6-复算)
+
+**[此前上界 97。](density/gap.zh.md)** 如果有 98 个网格，恰有九个点各在八个网格中，它们自身也构成一个网格。给点赋分使总和非负，九点至多得 621 分，其余九十点至多得 −630 分。两种方法逐图核对[122,359 张矩阵及最高分](density/gap/scores.txt)。[复算说明](density/gap.zh.md#6-两种复算方法)附完整命令。
 
 **[正方形匹配和上界 98。](density/squares.zh.md)** 若过一点没有红线而恰有九个网格，则过该点恰有一条线不在任何网格中。[正方形匹配枚举](density/squares/)排除七条线都被覆盖的 76 种点图。[最后一张局部图](density/squares/last.txt)只需对一个角点试两次，可[单独复核](density/squares/last.py)。若全图有 99 个网格，沿连接边计数要求至少 495 次重复，沿线复合三个匹配却至多容许 396 次。
 

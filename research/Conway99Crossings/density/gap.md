@@ -1,6 +1,6 @@
 # At most 97 grids in a putative Conway graph
 
-[中文](gap.zh.md) · [Square matchings and the bound 98](squares.md) · [Code](gap/) · [Scores for ten local graphs](gap/scores.txt)
+[中文](gap.zh.md) · [Global bound of 96](linebudget.md) · [Square matchings and the bound 98](squares.md) · [Code](gap/) · [Scores for ten local graphs](gap/scores.txt)
 
 **Theorem.** If an $\operatorname{srg}(99,14,1,2)$ exists, its number $g$ of induced $3\times3$ rook graphs satisfies
 

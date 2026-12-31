@@ -186,6 +186,8 @@ private:
         return rows;
     }
 
+protected:
+    // The line-budget check also uses these blocks for prescribed first moments.
     void collect(int e) {
         auto rows = enumerate(e);
         Block block{};
@@ -222,6 +224,7 @@ private:
         walk(walk,0,0,Row{});
     }
 
+private:
     using Domains = std::array<std::vector<const Row*>,width>;
 
     // Choose a remaining row with fewest possibilities. Empty domains mark
