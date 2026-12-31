@@ -1,6 +1,6 @@
 # Matching the fibre data to the corner tables
 
-[中文](joint.zh.md) · [Index](README.md) · [Code and tables](joint/) · [Earlier bound of 1,326](triads.md)
+[中文](joint.zh.md) · [Index](README.md) · [Code and tables](joint/) · [Earlier bound of 1,326](triads.md) · [Bound of 1,338 in Chinese (PDF)](output/pdf/conway-joint1338-zh.pdf) · [Source and page guide](paper/joint/)
 
 **Theorem.** In an $\operatorname{srg}(99,14,1,2)$ let $n$ count unordered pairs of disjoint triangles joined by exactly two edges. Then
 
@@ -261,6 +261,21 @@ A [direct check](joint/flat.py) shows that all 513 tables have four zero rows in
 | $X_{24}$ | $06$ | $X_{35}$ | $(1,0,0,-1)$ | 485 |
 
 There are 461 violations of both conditions, 28 of the first alone and 24 of the second alone, covering all 513 tables. In the example, for the first test the nine other groups give one constant $+1$ from $X_{05}$, one constant $-1$ from $X_{25}$ and seven zeros. This would force four zeros on $X_{46}$, contrary to the displayed values. Run `python3 -B joint/flat.py` for the stored example. The full script also verifies the three counts on the regenerated tables.
+
+### Reversing the last two tests
+
+We can also apply the lemma to every complete table before testing any individual neighbour equations. Try every grid group with four zero rows and every nongrid column. Reject a table if exactly one of the ten disjoint groups is nonconstant in that column. Here all coordinates are available, including the two used above.
+
+| Matrix | Complete | Rejected by lemma | Test individually | Left |
+| ---: | ---: | ---: | ---: | ---: |
+| 4 | 122 | 114 | 8 | 0 |
+| 13 | 187 | 187 | 0 | 0 |
+| 15 | 10,050 | 10,050 | 0 | 0 |
+| 16 | 10,050 | 10,050 | 0 | 0 |
+| 22 | 94,619 | 93,514 | 1,105 | 0 |
+| Total | 115,028 | 113,915 | 1,113 | 0 |
+
+A [second individual test](joint/grid_first.py) uses tuples of integers directly. For each corner, enumerate the allowed subsets of each group with the required cardinality, excluding the corner itself and vertices with zero reverse demand. Split the groups in two and list all attainable vector sums on each side. Look for one sum from each side adding to $-4Y_x$. Each of the 1,113 tables has at least one corner for which this is impossible. Both orders use the same generation of complete tables. This last check needs no four-by-four blocks, edge propagation or packed vectors.
 
 Thus (1) holds everywhere, proving the theorem. $\square$
 

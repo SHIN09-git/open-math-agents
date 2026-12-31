@@ -1,0 +1,382 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,unicode-math,array,booktabs,graphicx,xcolor}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=17pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{192E42}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{rust}{HTML}{A43D18}
+\definecolor{quiet}{HTML}{4B5F72}
+\definecolor{rulegray}{HTML}{BBCBCF}
+\definecolor{mist}{HTML}{EAF5F2}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Conway 99 图中至少有 1,338 对三角形},
+  pdfsubject={从配偶匹配到角点的双向邻接条件},
+  pdfauthor={计算机辅助证明补充稿},pdfdisplaydoctitle=true}
+\newcommand{\baseurl}[1]{https://github.com/SHIN09-git/open-math-agents/#1/898d3de68dc57a11d09ec30f51f0722485f8044d/research/Conway99Crossings}
+\newcommand{\src}[2]{\href{\baseurl{blob}/#1}{#2}}
+\makeatletter
+\let\tabinput\@@input
+\def\ps@note{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\color{quiet}%
+    \textbf{\color{sea}CONWAY 99}\quad\textbar\quad 三角形对与角点表\hfil \rightmark}%
+    \vskip5pt{\color{rulegray}\hrule height .5pt}}}
+  \def\@oddfoot{\hbox to\textwidth{\sffamily\small\color{quiet}%
+    计算机辅助证明补充稿\quad\textbar\quad 2027 年 1 月 1 日\hfil
+    \textbf{\color{sea}\thepage}\, / 12}}
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\raggedbottom
+\linespread{1.32}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.06}
+\newcommand{\opening}[2]{\markright{#2}\pdfbookmark[1]{#2}{page#1}}
+\newcommand{\sheet}[3]{\clearpage\opening{#1}{#2}%
+  {\sffamily\bfseries\LARGE\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{8pt}{\large\sffamily\bfseries\color{sea}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\textbf{\sffamily\color{sea}#1}}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\newcommand{\capline}[1]{\par{\small\color{quiet}#1\par}}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}%
+  \noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+
+\newcommand{\file}[2]{\src{joint/#1}{#2}}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\opening{1}{问题与结论}
+{\sffamily\bfseries\fontsize{22}{28}\selectfont\color{ink}Conway 99 图中至少有 1,338 对三角形\par}
+{\sffamily\large\color{quiet}限定两三角形不相交，且恰有两条边连接它们\par}
+\medskip
+
+假设一张图有 99 个点，每点有 14 个邻点。相邻两点恰有一个公共邻点，不相邻的不同两点恰有两个。这就是参数为 $(99,14,1,2)$ 的强正则图。
+
+称三角形为\key{线}。如果两条线不相交，且一共只有两条边连接它们，就把这对线计入 $n$。交换两条线的次序只计一次。两条连接边必定没有公共端点，否则三角形的一条边会有两个公共邻点。
+\fig{pair}
+\capline{左图的两条线各有一个点没有接到连接边，称为尖点，图中为 $p,q$。右图是产生最后 513 张表的点图。标号代表过同一点的七条线。两个标号相连表示两线共网格。}
+
+\band{\key{定理}\quad 若这样的图存在，则 $n\ge1338$。图里至少有 210,624 个诱导六边形，至多有 940 个诱导三棱柱。证明不要求图有任何对称性。}
+
+\sub{为什么得单独检查一条边}
+前一份\src{triads.zh.md}{三线计数}得到了 $n\ge1326$。要再提高下界，需要找出一些看起来满足局部计数、实际上无法同时实现的情形。这里从一条线的三个匹配出发，记录各角点在这条基线下的两个邻点落在哪些组，再拿其他线的记录来核对。
+
+经过单点检查还剩 513 张表，每个角点单独都能选到合适的邻点。第 10 页给出其中一例。一个角点的 22 种选法都要求有同一条边，另一端的 116 种选法却都不允许它。第 11 页给出另一种证明。只看表里的两列，就能一次排除全部 513 张表。
+
+\capline{结论以图存在为前提。本文不判定存在性，也不说明下界可以取到。}
+
+\sheet{2}{局部数据}{一条线、三个纤维和一张点图}
+称诱导的 $3\times3$ 车图为\key{网格}。它有三行、三列，同行或同列的两点相邻。记线 $i$ 所在的网格数为 $d_i$。有 $d_i=6$ 的线时，\src{red_cube.zh.md}{已有计数}给出 $n\ge1350$。度五不可能。以下只考虑各 $d_i\le4$ 的情形。
+
+\sub{在基线的三个点处观察邻点}
+固定线 $i$，三个点各有十二个线外邻点，组成三个纤维 $A,B,C$。每个纤维中有六对相邻的点，称为配偶。不同纤维之间的边构成完美匹配。去掉含基线的网格用去的配偶对，各纤维还剩 $6-d_i$ 对。
+
+沿 $AB,AC$ 的匹配传递点名。$B$ 到 $C$ 的匹配就是这些点名的一个置换 $\pi$。不动点给出横跨三个纤维的三角形。其余点称为非活跃点，每侧恰有 $a_i$ 个。
+\fig{fibres}
+\capline{以第 1 页右图的基线 5 为例。剩余标号是 0 和 2，三列中同号的点沿 $AB,AC$ 相配，省略了 $AC$ 的连线。图示一种局部匹配。$\pi$ 的像依次是 $2,3,1,0$，故 $a_5=4$。}
+
+\sub{改从一个点看七条线}
+过点 $p$ 的七条线标为 $0,\ldots,6$。共网格的标号相连，得点图 $D_p$。记其非边集为 $F$，边数为 $e_p$，不相交边对数为 $m_p$。对 $ij\in F$，记 $t_{ij}$ 为线 $j$ 除 $p$ 外的两点中相对基线 $i$ 非活跃的点数。于是
+\[
+ a_i=\sum_{j:ij\in F}t_{ij},\quad
+ \epsilon_{ij}=t_{ij}+t_{ji}-2\ge0,\quad
+ \Delta_p=\sum_{ij\in F}\epsilon_{ij}.
+\]
+\band{令 $A_p=\sum_{i\ni p}a_i$。每条非边贡献 $2+\epsilon_{ij}$，故 $A_p=42-2e_p+\Delta_p$。}
+
+\sheet{3}{已有计数}{把全图的计数写成逐点分数}
+记 $\ell_i(p)=\sum_{j:ij\in F}\epsilon_{ij}$。若匹配把一对配偶送到另一对配偶，就称它保留这对，否则称为拆开。去掉网格所用的配偶对后，令 $f_i$ 为三个匹配保留配偶对的总次数。由\src{excess.zh.md}{线的超额}及\src{triads.zh.md}{三线计数}，
+\[
+ E_i=\sum_{p\in i}\ell_i(p)=3a_i-2f_i,\qquad
+ P_p=\sum_{i\ni p}E_i,\qquad \sum_p P_p=6\sum_p\Delta_p.
+\]
+固定线 $i$ 上的一点，以它为本侧尖点的线对恰有 $a_i$ 个。每个线对有两个尖点，每条线有三个点。因此 $\sum_p A_p=2n=3\sum_i a_i$，特别有 $3\mid n$。
+
+\sub{哪些线对被网格交叉选中}
+点图中每一对不相交的边给出两个只交于 $p$ 的网格。按\src{double_hits.zh.md}{交叉选线规则}，每次交叉选出两个计入 $n$ 的线对。一对线 $T,U$ 被选中的次数 $c$ 至多为 $\min(r_T,r_U)$，其中 $r_i=\min(2,d_i)$。称 $r_T-c$ 为 $T$ 侧的损失。
+
+若 $d_i=2$ 且 $a_i>4$，称 $i$ 为指定线，记 $\chi_i=1$，其余取零。沿用前文的三个计数和三个修正项。
+\begin{center}\small
+\begin{tabular}{cl}
+\toprule
+符号 & 含义\\\midrule
+$S_p$ & 按两个度数门槛统计拆开的配偶对，详见下一页\\
+$J_p$ & 三条小线强制留下的未选线侧数，见\src{triads.zh.md}{三线计数第 2 节}\\
+$U_p$ & 过 $p$ 的度二线上的 $(a_i-4)_+$ 之和\\
+$Q_p$ & $t_{ij}=t_{ji}=2$ 且有至少两个公共邻点的非边数\\
+$W_p,Z_p$ & \src{fibers.zh.md}{三个纤维的修正}与\src{triads.zh.md}{同一网格内的修正}，全图总和各自非正\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+\begin{aligned}
+ K_p&=20P_p+S_p+2J_p+\tfrac{11}4W_p+8(\Delta_p-2Q_p)+Z_p,\\
+ B_p&=64m_p-16\sum_{i\ni p}r_i a_i+8U_p+30\Delta_p-316e_p+2413.
+\end{aligned}
+\]
+\band{原来的分数 $R_p=B_p+K_p$ 满足 $R_p\ge0$ 和 $\sum_p R_p\le316(n-1323)-9$。下一页提高 $S_p$，同时保留这个总和上界。}
+
+\sheet{4}{沿连接边计数}{一对标号相邻，少一次选取机会}
+固定连接边 $py$ 所在的基线 $i$。沿匹配把 $y$ 侧的一对配偶拉回 $p$ 侧。若得到不同标号 $j,k$，这对配偶与 $y$ 组成的线 $U$ 分别同 $T_j,T_k$ 构成计入 $n$ 的线对。由\src{density/squares.zh.md}{正方形计数第 4 节}，
+\[
+ c(T_j,U)\le\min\bigl(2,d_j-[jk\in D_p]\bigr).
+\]
+\fig{cycle}
+\capline{左图表示 $a,b$ 在 $y$ 侧互为配偶，它们的原像分别在标号 $j,k$ 上。灰线表示这两个标号共网格。右图把两侧配偶各缩成一个点，示意所得偶圈的一种情形。}
+
+\sub{每个方向怎样计分}
+对门槛 $h=0,1$，度数至多 $h$ 称为低，其余称为高。只看被拆开的配偶对。恰有一个低标号或恰有一个高标号时计四，两者都成立只计一次。若恰有一个低标号且没有指定线，再计 $3+h$。记单侧原分数为 $s_h$。
+
+若 $jk\in D_p$ 且 $d_j=h+1$，则 $c(T_j,U)\le h$。在 $j$ 端计四（指定线）或 $7+h$（其他线）。$k$ 端按同一规则，保留重数。合计为 $F_h$。令
+\[
+ s'_h=\max\{s_h,F_h-(7+h)\},\qquad S'_p=\sum_{y\sim p}\sum_{h=0}^1 s'_h(p,y).
+\]
+
+\sub{为什么没有重复扣减}
+跨类圈边按高端计四或 $7+h$。两端都高时，为符合新条件的每一端分别计分。两端都低则取零。这些赋值之和覆盖两侧原分数之和，也覆盖两侧 $F_h$ 之和。混用两种计分时，原分数至多 $7+h$，正好抵掉新项扣去的数。
+
+在 $T$ 侧，每个 $c\le h<r_T$ 的门槛预留 $8-4\chi_T$。每笔费用只用本端对应门槛的份额。$J_p$ 只标记 $c=0$ 的正度非指定线侧，零门槛至多用了七，仍余一。因此原总和上界对新分数 $R'_p=R_p+S'_p-S_p$ 仍成立。
+
+\sheet{5}{沿线求和}{在三个点之间分配分数}
+\sub{哪些纤维需要扣分}
+若两个纤维间的匹配把一对配偶送到另一对，就说两对之间有一个连接。两个点都非活跃的一对称为双非活跃对。
+
+原来 $W_p$ 中一条 $(d_i,a_i)=(2,4)$ 线能得正分，要求恰有一对双非活跃点有两个连接，且没有其他双非活跃对只带一个连接。余下两个非活跃点若互为配偶，就没有连接，故 $E_i=8$。若分属两个混合对，则由\src{matching.zh.md}{四点匹配规则}知 $E_i\ge4$。
+
+因此 $E_i<4$ 时可把这条线在三点的贡献一起删去。按 $K_p$ 的单位，删掉一次负项相当于加回 22。其他线仍按原规则合计非正。下文把这一步和上一页的改动合在一起，记作 $K'_p$ 和 $R'_p=B_p+K'_p$。
+
+\sub{奇数和偶数分别能保证什么}
+给 $(0,3)$ 线权重 $w_i=18$，给 $(2,3)$ 线权重 $w_i=5$，其余为零。置
+\[
+ H_p=\sum_{i\ni p} w_i(1-3[\ell_i(p)>0]).
+\]
+有权重的线上 $E_i=3a_i-2f_i$ 为奇数，至少有一处 $\ell_i(p)>0$。这一处的 $-2w_i$ 已足以抵消另两处的得分。因此 $\sum_p H_p\le0$。
+
+只对 $(2,6)$ 线，规定 $E_i=0$ 时三处都记零分。若 $E_i>0$，按下表计分。过 $p$ 的所有这类线在 $p$ 处的得分之和记作 $T_p$。
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$\ell_i(p)$ & 0 & 1 & 至少 2\\\midrule
+该点得分 & $13$ & $-7$ & $-26$\\
+\bottomrule
+\end{tabular}
+\end{center}
+扣 26 足以抵消另两处的得分。若没有这样的点，正偶数 $E_i$ 只能等于二，合计为 $13-7-7=-1$。因此 $\sum_p T_p\le0$。
+
+\band{\key{逐点目标}\qquad $3(R'_p+H_p+T_p)\ge38(30-A_p)$.}
+假定目标成立，在 99 个点上求和，利用 $\sum_p A_p=2n$ 得
+\[
+ 3[316(n-1323)-9]\ge38(2970-2n),\qquad 1024(n-1335)\ge51.
+\]
+若 $n=1335$，上面第一式左侧为 11,349，右侧为 11,400。又因 $3\mid n$，所以 $n\ge1338$。剩下的任务就是验证逐点目标。
+
+\sheet{6}{缺额表}{从点图筛到 185 张缺额表}
+由\src{density/nine.zh.md}{逐点上界}和\src{density/squares.zh.md}{正方形匹配}，$e_p\le9$，九边图必有孤立点。按 $(d_i,a_i)$ 递增排列七个标号。要求 $0\le a_i\le2(6-d_i)$ 且 $a_i\ne1$，因为置换不可能只移动一个点名。点图不含四点团。
+
+\sub{先处理边少或非活跃点多的情形}
+一个单位的超额至多使一条有权重的线满足 $\ell_i(p)>0$。超额为一时，缺额 $(t_{ij},t_{ji})$ 是 $(1,2)$ 或 $(2,1)$。由\src{deficits.zh.md}{小非活跃集限制}，取二的一侧 $a_i\ge4$，权重为零。超额为二时，两端合计也至多两条。
+
+因此可以假定最大的至多 $\Delta_p$ 个权重都要扣分。设 $(2,6)$ 线有 $n_{26}$ 条。每条至多扣 26，每单位 $\ell_i$ 至多扣 13，又有 $\sum_i\ell_i=2\Delta_p$。所以
+\[
+ T_p\ge-26\min(n_{26},\Delta_p).
+\]
+若 $e_p\le6$ 或 $A_p\ge33$，\file{ranges.cpp}{范围检查}共考察 10,036,874 个赋值。先用 $R'_p\ge0$。其中 192,059 个还需用\src{triads.zh.md}{三线计数式 (7)}逐项估计，全部通过。
+
+\sub{其余情形逐个填入有方向的缺额}
+固定度数后列出点图。两个不相邻的度四点不能有共同非邻点。七、八边图还排除\src{density/linebudget.zh.md}{网格上界证明}中已证不可能的 26 种子图及其重标号。再用\src{triads.zh.md}{三线计数第 6 节}筛选，每个标号都要求 $\sum_j t_{ij}=a_i$。
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$e_p$ & 带标号图 & 送入枚举的赋值 & 完整缺额表 & 未决表 & 重标号后\\\midrule
+7 & 529 & 450 & 61,233 & 57 & 17\\
+8 & 336 & 7,189 & 718,616 & 262 & 117\\
+9 & 132 & 7,727 & 460,410 & 200 & 51\\
+\bottomrule
+\end{tabular}
+\end{center}
+对每张完整表精算 $H_p$。若 $\ell_i(p)=0$，只在已知 $E_i>0$ 时给 $(2,6)$ 线加 13，得下界 $\underline T_p$。只交换 $(d_i,a_i)$ 相同的标号，缺额方向一起换。
+\band{对\file{pending.txt}{余下的 185 张表}，令 $N=38(30-A_p)-3(B_p+H_p+\underline T_p)$。每张表只需证明 $3K'_p\ge N$，或证明它不可能出现。}
+
+\sheet{7}{角点与矩阵}{用一张矩阵记录组间的边数}
+在线 $i,j$ 上各取一个异于 $p$ 的端点。它们有两个公共邻点，一个是 $p$，另一个称为角点。四种选法给出一组 $X_{ij}$。全部 21 组恰好划分 $p$ 的 84 个非邻点，因为每个非邻点在 $p$ 的邻点中恰有两个邻点。
+
+记 $M$ 为原图邻接矩阵，$\mathbf J$ 为全一矩阵。对 $e=ij$，记 $h_e$ 为两条线与 $X_e$ 并集的示性向量。由\src{density/README.zh.md}{角点方程}，网格组有 $v_e=0$。其余列满足
+\[
+ v_e=(3I-M+\mathbf J/9)h_e,\quad
+ \Gamma_{ef}=h_e^\top v_f=\tfrac17v_e^\top v_f,\quad
+ \sum_{f\ni i}\Gamma_{ef}=0.
+\]
+\fig{gram}
+\capline{第 22 张矩阵，来自第 98 张缺额表。行列按点图非边的字典序排列。橙色标号 04 和 12 是第 10 页的两组。底色区分负数、零和正数。}
+
+\sub{怎样读矩阵中的数}
+不同组共用一个标号时，矩阵元等于组间边数的相反数。比如 $\Gamma_{05,25}=-4$ 表示两组间有四条边，正是第 2 页跨越两对标号的四条斜线。没有共同标号时，矩阵元等于四减去组间边数。
+
+在基线 $i$ 上，$B,C$ 两侧保留标号 $j$ 的次数之和为 $s_{ij}=2-t_{ji}$。记 $\pi$ 将这对中的点送到配偶的次数为 $\delta_{ij}$。由\src{density/gap.zh.md}{匹配规则}，组内边数满足
+\[
+ L_{ij}=s_{ij}+s_{ji}+\delta_{ij}\le2,\quad
+ \delta_{ij}(s_{ij}+s_{ji})=0,\quad
+ \Gamma_{ij,ij}=8-2L_{ij}.
+\]
+\band{例如 $\Gamma_{12,12}=6$，所以 $X_{12}$ 内恰有一条边。只有在两个方向的缺额都等于二时，才需试 $\delta_{ij}=0,1,2$。}
+
+\sheet{8}{恢复匹配}{从组间边数恢复每个点的邻点组号}
+\sub{先允许三张多重图分别成立}
+固定基线 $i$。把每对点名缩成标号 $j$。去掉标号内部的边后，$B$ 侧配偶、$C$ 侧配偶和跨侧匹配 $\pi$ 各给出一张无环多重图。三张图在 $j,k$ 间的重数之和，正好是 $-\Gamma_{ij,ik}$。
+\begin{center}\small
+\begin{tabular}{cll}
+\toprule
+来源 & 标号 $j$ 的度 & 原因\\\midrule
+$B,C$ 内的配偶 $b,c$ & 各为零或二，和为 $2t_{ji}$ & 保留或拆开整对\\
+$\pi$ 的跨标号边 & $2(t_{ij}-\delta_{ij})$ & 进入和离开的次数相等\\
+\bottomrule
+\end{tabular}
+\end{center}
+\file{grams.py}{矩阵程序}按度数枚举并相加去重。其余矩阵元用第 7 页的和为零方程消元。把七条基线分成两批，匹配方程两边的值。由柯西不等式，自由元只需试 $[-8,8]$ 内的整数。回代后检查整除性、行和与半正定性，全程用整数。
+
+\sub{再要求三张图用同一批点名}
+对每对中要移动的 $t_{ij}$ 个点名，\file{lines.py}{逐线程序}枚举无不动点置换，扣除 $\pi$ 的边，再用两个配偶匹配补足余数。每个纤维都要满足上一页的组内边限制。给每条线计 $20E_i$、两向得分及第 5 页的加回值，合计为 $u_i$。按 $E_i$ 保留最低值，再按 $P_p$ 合并。仅在 $P_p=0$ 时加入 $2J_p$。
+
+置 $m_i^*=\min u_i$，$C_p=\tfrac{11}4W_p+8(\Delta_p-2Q_p)+Z_p$。若 $3K'_p<N$，即使舍去非负的 $2J_p$，每条线也必须满足
+\[
+ u_i-m_i^*\le \left\lfloor (N-1)/3\right\rfloor-C_p-\sum_jm_j^* .
+\]
+对符合此式的每一种匹配，记录每个角点的两个邻点组号。例如 $B$ 侧的 $h$ 对应 $b(h),\pi(h)$。在 $C$ 侧则对应 $c(h),\pi^{-1}(h)$。
+
+\band{\key{例}\quad 对第 22 张矩阵的 $X_{12}$，两条基线各有如下记录。每行是四对组号，重复项不能删，两个多重集之间也不能预先逐列配对。
+\[
+\begin{array}{ccccc}
+\text{基线 1}&(01,14)&(01,16)&(12,16)&(12,16)\\
+\text{基线 2}&(02,12)&(02,12)&(02,25)&(23,25)
+\end{array}
+\]}
+
+\sheet{9}{两组向量方程}{从 74 张矩阵到 513 张角点表}
+对角点 $x\in X_e$，取行向量 $Y_x=(v_f(x))_{f\in F}$。中心 $p$ 和它的十四个邻点对应零向量。网格组所对应的列也全为零。每个坐标都能译回一个邻点数。
+\[
+ Y_x(f)=
+ \begin{cases}
+ 2-|N(x)\cap X_e|,& f=e,\\
+ 1-|e\cap f|-|N(x)\cap X_f|,& f\ne e .
+ \end{cases}
+\]
+由\src{density/README.zh.md}{角点方程}，每一组四行的和、各列间的内积、每个角点所有邻点的向量和，分别满足
+\[
+ \sum_{x\in X_e}Y_x=\Gamma_{e,*},\qquad
+ \sum_x Y_x^\top Y_x=7\Gamma,\qquad
+ \sum_{y\sim x}Y_y=-4Y_x .
+\]
+
+\sub{怎样保留所有可能的表}
+\key{逐行}\quad 每行都要满足七个和为零的方程。组间总边数限制单点到该组的边数。对一个非网格组，四个角点排成方阵，先放组内边，再试行向量的所有排列。每条基线下的两个邻点必须一个是同侧配偶，一个在对面。
+
+\key{逐组}\quad 用两行之和配对，列出满足组和的四行多重集。其中重复行也要保留。两条基线各自的四对邻点组号必须符合第 8 页的记录。对每列及两列之和、差的平方和，用其余组最小和最大可能值检查能否补足。每次取选项最少的组分支。
+
+\key{逐点}\quad 对完整表，按组给角点挑邻点，不许挑自己或反向要求为零的点。每个角点都能凑出 $-4Y_x$，才进入双向检查。
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$e_p$ & 缺额表 & 整数矩阵 & 半正定 & 查角点 & 完整表 & 单点通过 & 剩余\\\midrule
+\tabinput census.tex
+\midrule
+合计 & 185 & 31751 & 19281 & 74 & 115028 & 513 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{按各输入分别计数，不跨矩阵去重。前三列数据来自\file{pending.txt}{缺额表}与\file{matrix-counts.txt}{矩阵计数}。后三步来自\file{corner-counts.txt}{角点计数}。“剩余”指完成双向检查后。}
+
+\band{\file{corners.cpp}{第一种双向检查}给每两组列出行和、列和正确的 $4\times4$ 零一矩阵。两端读同一张矩阵及其转置。组内矩阵还须对称且对角为零。若某个选项在任一角点无法配合其他组满足向量和，就删去，反复检查。}
+
+\sheet{10}{单条边的矛盾}{角点 25 需要 14，角点 14 却不能选 25}
+只有五张矩阵能生成完整表。按组给每个角点单独挑选邻点后，全部 513 张表都来自第 22 张矩阵。下面从\file{example.txt}{一张具体的表}中取出两行。
+\fig{rows}
+\capline{按字典序排列全部 21 个组，组内按行向量排序，从零编号，相同行也各占一位。图上只显示第 7 页的 12 个非网格坐标。角点 25 属于 $X_{12}$，14 属于 $X_{04}$。}
+
+\sub{只检查一条边就出现矛盾}
+由第 9 页的公式先读出每组要选几个点。按组枚举邻点子集，排除自己与反向需求为零的点，再检查向量之和是否为 $-4Y_x$。两个端点的结果如下。
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+出发点 & 不含对方 & 含对方 & 可行选法总数\\\midrule
+25 & 0 & 22 & 22\\
+14 & 116 & 0 & 116\\
+\bottomrule
+\end{tabular}
+\end{center}
+\band{若这张表来自一张图，边 $\{14,25\}$ 就必须同时存在和不存在。矛盾。两个角点各自的方程都有解，但解不能拼成同一张无向图。}
+
+\sub{单条边的方法能排除其余表吗}
+\file{edges.py}{第二种检查}对每个角点求可行邻点集的交集和并集。交集内的点反向必选，并集外的点反向禁选。每一轮中所有角点都用同一批限制。第一轮有 446 张表像上例一样直接冲突。把结论传给另一端，余下 67 张表在第二轮都出现了无可选方案的角点。
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+矩阵编号 & 缺额表编号 & 完整表 & 单点通过 & 最后剩余\\\midrule
+\tabinput end.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{计算用 128 的幂把行向量编码成整数。十二个角点邻点的向量和再加本行的四倍，每个坐标均在 $[-64,32]$。从最低位逐次取模可知，编码为零等价于每个坐标为零。}
+
+\sheet{11}{两处读表检查}{只看两列就能排除最后 513 张表}
+设 $a$ 是点图的边，且 $X_a$ 的四个角点各自满足 $Y_x=0$。称它为零行网格组。一般的网格组只保证四行之和为零，所以要逐行检查。
+
+\band{\key{引理}\quad 固定零行网格组 $X_a$ 和一列 $f$。在与 $a$ 没有共同标号的十个组中，不可能恰有一组的四个数不全相同。}
+
+由第 9 页的公式，$X_a$ 的每个角点在组内有两个邻点，在其他与 $a$ 共用标号的组中没有邻点，在十个不交组中各有一个邻点。又因网格列 $v_a=0$，每个不交组的每一点在 $X_a$ 中也恰有一个邻点。每组都与 $X_a$ 一一配对。
+
+对 $X_a$ 的四个角点分别写 $\sum_{y\sim x}Y_y(f)=-4Y_x(f)=0$。组内邻点与 $p$ 的邻点都贡献零。若九组各自给出常数，余下一组也必须向四个角点给出同一个数。配对用遍了这组的四个点，故它的四个数也相同。
+
+\sub{以第 10 页的表为例}
+取 $a=13$ 和 $f=05$。下图每列是一组，列头是组号，下面是四个角点在坐标 05 上的数。各组都允许任意重排。
+\fig{balance}
+\capline{组 05 的一与组 25 的负一相消，其余七个常数组全给零。橙框内四个数必须全为零，但其中有一和负一，矛盾。}
+
+\file{flat.py}{直接读表}可知，513 张表中 $X_{13}$ 和 $X_{24}$ 的四行都为零。下面两项检查中，另外九组各自为常数，只需查指定组。
+\begin{center}\small
+\begin{tabular}{ccccc}
+\toprule
+零行网格组 & 坐标 & 指定组 & 例子中的四个数 & 违反引理的表数\\\midrule
+13 & 05 & 46 & $(1,0,-1,0)$ & 489\\
+24 & 06 & 35 & $(1,0,0,-1)$ & 485\\
+\bottomrule
+\end{tabular}
+\end{center}
+\band{仅违反第一项的有 28 张，仅违反第二项的有 24 张，两项都违反的有 461 张。合计 $28+24+461=513$，无须再枚举邻点集。}
+
+\sheet{12}{结论与复算}{如何复核这 51 分的差距}
+所有可能违反第 5 页逐点不等式的情形都已排除。代回总和，
+\[
+ 1024(n-1335)\ge51,\qquad 3\mid n,\qquad\boxed{n\ge1338}.
+\]
+由\src{four.zh.md}{六点子图恒等式}，诱导六边形数为 $209286+n\ge210624$，诱导三棱柱数为 $(4158-n)/3\le940$。若有度六线，第 2 页引用的较强下界直接给出这两个推论。
+
+\sub{复算新增的有限枚举}
+在仓库的 \code{research/Conway99Crossings} 目录运行以下命令。需要 Bash、Python 3.10 或更新版本、支持 C++20 的编译器和 \code{diff}。
+\band{\centering\large\code{bash joint/run.sh}\par}
+\file{run.sh}{复算脚本}把临时结果和随文整数表逐项比较。以下绿色文字均链接到相应文件。
+\begin{center}\small
+\begin{tabular}{@{}p{.31\linewidth}p{.62\linewidth}@{}}
+\toprule
+程序 & 核对内容\\\midrule
+\file{charges.py}{连接边和奇偶性}、\file{ranges.cpp}{范围} & 两侧损失和偶数超额的计分，核对\file{ranges.txt}{各边数下的赋值数}。\\
+\file{points.py}{逐点筛选} & 生成\file{pending.txt}{185 张缺额表}。每行先写 21 对标号的缺额，再写门槛及七个 $(d_i,a_i)$。\\
+\file{grams.py}{内积矩阵}、\file{lines.py}{配偶匹配} & 比较\file{matrix-counts.txt}{整数矩阵和半正定计数}，再比较\file{last.txt}{最后 74 项}的上三角与邻点组号。\\
+\file{corners.cpp}{角点枚举} & 比较\file{corner-counts.txt}{完整表、单点和双向计数}。保留单点通过的 513 张表供另一程序读取。\\
+\file{edges.py}{单边复查}、\file{total.py}{求和} & 重做两轮检查，确认第 10 页的例子在内，核对两个方向的选法数与最终差值。\\
+\file{flat.py}{两列检查} & 检查第 11 页两处矛盾。单独运行 \code{python3 -B joint/flat.py} 可核对随文例子。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{哪些结论另有复算步骤}
+前面的局部限制分别见\src{triads.zh.md}{三线计数}、\src{density/nine.zh.md}{逐点上界九}、\src{density/squares.zh.md}{正方形匹配}和\src{density/linebudget.zh.md}{网格上界第 4、6 节}。本次使用其中 26 种子图的排除结果，不需要把 $g\le96$ 代入求和。上面的命令不重跑这些先前的枚举。
+
+\band{\key{资料入口}\quad \src{joint.zh.md}{中文完整证明}\quad \src{joint.md}{英文完整证明}\quad \src{README.zh.md}{研究索引}\par
+\small 本文是计算机辅助证明的图解，未作形式化验证。结论以参数为 $(99,14,1,2)$ 的强正则图存在为前提。}
+\end{document}

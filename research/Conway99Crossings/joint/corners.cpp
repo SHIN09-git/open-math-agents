@@ -8,7 +8,7 @@
 
 namespace {
 using namespace grids;
-std::ofstream witness;
+std::ofstream witness, residual;
 int case_number;
 using Gram = std::array<Row,width>;
 using Values = std::array<int,width*width>;
@@ -197,6 +197,35 @@ class Search : public CornerRows {
         }
     }
 
+    void write_table(std::ofstream& out) const {
+        out << case_number << ' ';
+        for (const Block& block : current)
+            for (const Row& row : block)
+                for (int j = 0; j < size; ++j) out << char('4'+row[j]);
+        out << '\n';
+    }
+
+    // For each all-zero grid group, count nonconstant blocks in a column
+    // among the ten disjoint groups. Exactly one contradicts the matchings.
+    bool one_varying_group() const {
+        for (int a = 0; a < 21; ++a) if (pos[a] < 0) {
+            bool zero = true;
+            for (const Row& row : current[a]) if (row != Row{}) zero = false;
+            if (!zero) continue;
+            for (int j = 0; j < size; ++j) {
+                int varying = 0;
+                for (int b = 0; b < 21 && varying < 2; ++b) if (!overlap(a,b)) {
+                    for (int k = 1; k < 4; ++k) if (current[b][k][j] != current[b][0][j]) {
+                        ++varying;
+                        break;
+                    }
+                }
+                if (varying == 1) return true;
+            }
+        }
+        return false;
+    }
+
     bool search(Choices& domains) {
         ++counts.nodes;
         int next;
@@ -248,15 +277,10 @@ class Search : public CornerRows {
         }
         ++counts.complete;
         for (int i = 0; i < 21; ++i) current[i] = domains[i][0]->rows;
+        if (residual.is_open() && !one_varying_group()) write_table(residual);
         if (!Individual<true>(current,pos).feasible()) return false;
         ++counts.individual;
-        if (witness.is_open()) {
-            witness << case_number << ' ';
-            for (const Block& block : current)
-                for (const Row& row : block)
-                    for (int j = 0; j < size; ++j) witness << char('4'+row[j]);
-            witness << '\n';
-        }
+        if (witness.is_open()) write_table(witness);
         Neighbours blocks;
         return blocks.feasible(current,pos);
     }
@@ -294,8 +318,12 @@ public:
 } // namespace
 
 int main(int argc, char** argv) try {
-    require(argc == 1 || argc == 2,"optional output file for individual survivors");
-    if (argc == 2) {
+    require(argc >= 1 && argc <= 3,"optional outputs for individual and grid survivors");
+    if (argc == 3) {
+        residual.exceptions(std::ios::failbit | std::ios::badbit);
+        residual.open(argv[2]);
+    }
+    if (argc >= 2) {
         witness.exceptions(std::ios::failbit | std::ios::badbit);
         witness.open(argv[1]);
     }
@@ -314,6 +342,7 @@ int main(int argc, char** argv) try {
         ++total;
     }
     if (witness.is_open()) witness.close();
+    if (residual.is_open()) residual.close();
     require(total > 0 && std::cin.eof(),"missing data");
 } catch (const std::exception& ex) {
     std::cerr << ex.what() << '\n';
