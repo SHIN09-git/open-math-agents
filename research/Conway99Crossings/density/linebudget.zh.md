@@ -1,6 +1,6 @@
 # Conway 99 图至多有 96 个网格
 
-[English](linebudget.md) · [复算文件](linebudget/) · [此前上界 97](gap.zh.md) · [正方形匹配](squares.zh.md)
+[English](linebudget.md) · [9 页中文 PDF](../output/pdf/conway-grid96-zh.pdf) · [复算文件](linebudget/) · [此前上界 97](gap.zh.md) · [正方形匹配](squares.zh.md)
 
 **定理。** 若强正则图 $\operatorname{srg}(99,14,1,2)$ 存在，则其中诱导的 $3\times3$ 车图数 $g$ 满足
 

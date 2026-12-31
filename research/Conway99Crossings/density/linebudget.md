@@ -1,6 +1,6 @@
 # At most 96 grids in a Conway 99-graph
 
-[中文](linebudget.zh.md) · [Reproduction files](linebudget/) · [The bound 97](gap.md) · [Square matchings](squares.md)
+[中文](linebudget.zh.md) · [Nine-page Chinese PDF](../output/pdf/conway-grid96-zh.pdf) · [Reproduction files](linebudget/) · [The bound 97](gap.md) · [Square matchings](squares.md)
 
 **Theorem.** If an $\operatorname{srg}(99,14,1,2)$ exists, its number $g$ of induced $3\times3$ rook graphs satisfies
 

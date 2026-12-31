@@ -1,0 +1,290 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8,scheme=plain,fontset=fandol]{ctex}
+\usepackage{amsmath,unicode-math,array,booktabs,graphicx,xcolor}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm,headheight=17pt,headsep=13pt,footskip=30pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{192E42}
+\definecolor{sea}{HTML}{006B68}
+\definecolor{rust}{HTML}{A43D18}
+\definecolor{quiet}{HTML}{4B5F72}
+\definecolor{rulegray}{HTML}{BBCBCF}
+\definecolor{mist}{HTML}{EAF5F2}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Conway 99 图至多有 96 个网格},
+  pdfsubject={从线上的三组匹配到全图的整数不等式},
+  pdfauthor={计算机辅助证明补充稿},pdfdisplaydoctitle=true}
+\newcommand{\baseurl}[1]{https://github.com/SHIN09-git/open-math-agents/#1/8131af2b900c33b68881506dcd3c57dccb708fcf/research/Conway99Crossings}
+\newcommand{\src}[2]{\href{\baseurl{blob}/#1}{#2}}
+\makeatletter
+\let\tabinput\@@input
+\def\ps@note{%
+  \def\@oddhead{\vbox{\hbox to\textwidth{\sffamily\small\color{quiet}%
+    \textbf{\color{sea}CONWAY 99}\quad\textbar\quad 线上的配对与网格数\hfil \rightmark}%
+    \vskip5pt{\color{rulegray}\hrule height .5pt}}}
+  \def\@oddfoot{\hbox to\textwidth{\sffamily\small\color{quiet}%
+    计算机辅助证明补充稿\quad\textbar\quad 2027 年 1 月 1 日\hfil
+    \textbf{\color{sea}\thepage}\, / 9}}
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\raggedbottom
+\linespread{1.32}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.06}
+\newcommand{\opening}[2]{\markright{#2}\pdfbookmark[1]{#2}{page#1}}
+\newcommand{\sheet}[3]{\clearpage\opening{#1}{#2}%
+  {\sffamily\bfseries\LARGE\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\addvspace{8pt}{\large\sffamily\bfseries\color{sea}#1\par}\nopagebreak}
+\newcommand{\key}[1]{\textbf{\sffamily\color{sea}#1}}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\newcommand{\capline}[1]{\par{\small\color{quiet}#1\par}}
+\newcommand{\band}[1]{\par\begingroup\setlength{\fboxsep}{9pt}%
+  \noindent\colorbox{mist}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+
+\newcommand{\file}[2]{\src{density/linebudget/#1}{#2}}
+\newcommand{\code}[1]{\texttt{#1}}
+\begin{document}
+\opening{1}{问题与结论}
+{\sffamily\bfseries\fontsize{23}{30}\selectfont\color{ink}Conway 99 图至多有 96 个网格\par}
+{\sffamily\large\color{quiet}从每条线上的三组匹配到全图的整数不等式\par}
+\medskip
+
+假设一张图有 99 个点，每点恰有 14 个邻点。相邻两点恰有一个公共邻点，不相邻的不同两点恰有两个。它能包含多少个下图左侧这样的九点构型？
+
+称三角形为\key{线}。称诱导的 $3\times3$ 车图为\key{网格}，其中两点相邻当且仅当它们在同一行或同一列。记全图网格数为 $g$，过点 $p$ 的网格数为 $e_p$，包含线 $T$ 的网格数为 $d_T$。
+\fig{grid}
+\capline{左图的每一行、每一列都是一条线。右图给出一张点图 $D_p$。七个标号代表过 $p$ 的七条线，两线共网格就连边。图中有九条边，标号 6 是唯一的孤立点。}
+
+\band{\key{定理}\quad 若强正则图 $\operatorname{srg}(99,14,1,2)$ 存在，则 $g\le96$。证明不要求图有对称性。这个上界不判定图是否存在，也不说明 96 可以取到。}
+
+\sub{为什么不能把逐点上界直接相加}
+若有 $d_T=6$ 的线，已有\src{red_cube.zh.md}{上界 86}。由\src{README.zh.md}{三组配偶的限制}，度五不可能，故其余情形的线度至多为四。此时\src{density/nine.zh.md}{此前排除四张候选表的证明}给出 $e_p\le9$。每个网格计入九个点，直接相加只得 $9g\le99\cdot9$。
+
+本文改用一个有正有负的整数分数。过九个网格的点必须得负分。其余点至多能补回多少，取决于过该点的七条线如何组成网格。若 $g\ge97$，全图缺少的网格次数太少，补回的分数仍不够。
+
+\capline{第 2 页给出总分矛盾。第 3 至 5 页证明总分非负。第 6 至 8 页核对逐点上界。第 9 页用一张矩阵说明怎样读表和复算。青色文字中的资料链接指向固定版本。}
+
+\sheet{2}{总分矛盾}{哪些点能补回负分}
+以下假设没有属于六个网格的线。令 $A$ 为原图的邻接矩阵，$f_p=9-e_p$ 表示点 $p$ 距逐点上界还差多少。设 $t=99-g$。由网格与点的关联计数，
+\[
+  f_p\ge0,\qquad \sum_p f_p=9t .
+\]
+
+\sub{一个约束所有邻点的等式}
+每个网格内的点看见四个格内点。格外点至多看见一个，因为任意两个格内点的公共邻点名额已在网格内用完。九个格内点各有十条边通向外面，恰好分给九十个格外点。因此网格的示性向量 $x$ 满足 $Ax=3x+\mathbf1$。把所有网格的等式相加，再用 $A\mathbf1=14\mathbf1$，得到
+\[
+  Af=3f+t\mathbf1 .
+\]
+反设 $g\ge97$，于是 $0\le t\le2$。如果 $f_p\ge3$，每个邻点 $q$ 都有 $3f_q+t\ge f_p$，所以十四个邻点均有 $f_q\ge1$。总和至多 18，故 $f_p\le4$。若 $f_p=3$，又有 $(Af)_p\le11<14$。这样只剩四种可能。
+
+\sub{四个局部上限给出同一条直线}
+下表记 $C$ 为第 6 至 8 页算出的 $S_p$ 上界。最后一列非负，说明每一类点都满足同一个线性不等式。
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$e_p$ & $f_p$ & $C$ & $-119400+655335 f_p-2C$\\
+\midrule
+\tabinput caps.tex
+\bottomrule
+\end{tabular}
+\end{center}
+
+\band{\key{总分矛盾}\quad 一旦证明 $\sum_p S_p\ge0$，就会得到
+\[
+ 0\le 2\sum_p S_p\le -119400\cdot99+655335\cdot18=-24570 .
+\]
+因此，至少有 97 个网格的假设不成立。}
+
+\capline{常数的选择可直接核对。把 $f=0$ 和 $f=2$ 两行的上界各乘二，再连成直线，便得表中最后一列使用的系数。}
+
+\sheet{3}{交叉和连接边}{一次交叉为什么要计八次}
+固定 $p$。它的十四个邻点配成七对，每对和 $p$ 组成一条线。以这七条线作点，得到第 1 页的点图 $D_p$。相交两线至多确定一个网格，所以标号 $i$ 的度就是 $d_i=d_{T_i}$。点图中一对不交边给出两个只在 $p$ 相交的网格，称为一次交叉。这样的交叉数为
+\[
+  m_p=\binom{e_p}{2}-\sum_i\binom{d_i}{2}.
+\]
+\fig{bridges}
+\capline{左图用内外两个方形表示两组远角点。橙色边是完美匹配，青色对边在匹配下仍是对边。右图把其中两条相应的青色边各补成一条线。橙色的 $py,ab$ 是两条连接边，$q,r$ 是两侧的尖点。图中字母只在各自的示意图内使用。}
+
+\sub{从两个网格选出两对线}
+每个网格中，与交叉中心不相邻的四个点组成一个正方形。由格外点只见一个格内点，两个正方形之间的边是完美匹配。四点有三种分成两对的方式，每个正方形有两种沿对边的分法，故至少一种分法在匹配下保留。
+
+只选其中一种。每条选中边和它的像各自补成线，得到两对线。每对恰有两条连接边。记 $c(T,U)$ 为线对被选中的次数。中心只能是两个尖点的公共邻点，且中心与线对唯一确定这次交叉，故 $c\le2$。
+
+\sub{每条连接边按两个方向计数}
+沿每条连接边向两个方向各读一次这对线。第 4 页把同一条有向边上读出的两个数合成一项 $h$。每次交叉选出两对线，每对贡献两条连接边，每条边有两个方向。故所有 $h$ 的总和为 $8\sum_p m_p$。
+
+\capline{选线规则及两次选中必须在两侧都更换网格的论证，见\src{density/squares.zh.md}{正方形匹配第 4 节}。}
+
+\sheet{4}{单对计分}{匹配把一对配偶拆开时}
+沿有向边 $py$，把含这条边的线 $T_i$ 称为基线。基线上每个点有十二个线外邻点，称为一个纤维。纤维内有六对配偶，任意两个纤维之间的边是完美匹配。去掉含基线的网格所用的配偶对，$p$ 侧余下 $J_i$ 中每个标号各两份，其中 $J_i$ 是点图中与 $i$ 不相邻的其他标号。
+
+把 $y$ 侧剩下的一对配偶沿匹配拉回，记所得标号为 $j,k$，这对配偶与 $y$ 所成的线为 $U$。若 $j=k$，称为保留，取 $h=0$。否则由\src{density/squares.zh.md}{连接边引理}，
+\[
+ h=c(T_j,U)+c(T_k,U),\qquad
+ c(T_j,U)\le\min(r_j,d_U),\quad r_j=\min(2,d_j-[jk\in E(D_p)]) .
+\]
+对 $k$ 同理。每个点若有度零线，任选其中一条标记。用 $o$ 表示相应线是否被标记，用 $M_p$ 表示 $p$ 处有无标记。按 $d=d_i$ 取下表系数。
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$d$ & $u$ & $\mu$ & $B_*$ & $B_1$ & $B_0$\\
+\midrule
+\tabinput rates.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{$B$ 的三列依次用于标记线、度一线、未标记的度零线。度至少二的线取 $B=0$。}
+
+\sub{先相消，再补分}
+从 $6000h$ 起算。保留时加 $\mu(o_U-o_j)$，拆开时加 $2B(U)-B(T_j)-B(T_k)$。沿边反向，保留的两项互换。拆开的一条线给出一次 $2B$ 和两次 $-B$。因此全图合计不变。
+
+再减 $u\,o_U(o_j+o_k)$。对一条基线，令 $x$ 为三组匹配中两端均来自标记配偶对的边数，两个方向合计减去 $2ux$。第 5 页补回这笔分数。
+
+\band{固定 $j,k$，让 $U$ 取上表对应的四类线，把 $h$ 换成同类上界，取调整后分数的最大值，记为 $w_i(j,k)$。这样只会增加总分。展开式见\src{density/linebudget.zh.md}{完整证明的式 (3)}。}
+
+\sheet{5}{线上的三次补分}{三组匹配必须同时成立}
+对点图的非边 $ij$，从两条线上各选一个非 $p$ 端点。它们除 $p$ 外的公共邻点是一个角点。四种选择组成方阵 $X_{ij}$。保持 $i$ 端点的边数 $s_{ij}$，就是基线 $i$ 的两次匹配保留标号 $j$ 的次数。记对角边数为 $\delta_{ij}$，组内边数为 $L_{ij}$。由\src{density/README.zh.md}{方阵边限制}，
+\[
+ L_{ij}=s_{ij}+s_{ji}+\delta_{ij}\le2,\qquad (s_{ij}+s_{ji})\delta_{ij}=0 .
+\]
+对 $d_i\ge2$，令 $F_{ij}=100s_{ij}+10s_{ji}+\delta_{ij}$。把 $\sum_{j\in J_i}F_{ij}$ 乘一千，再加标记标号 $o$ 的 $F_{io}$，没有标记则加 999。所得整数记为 $q_i$。按 $(d_i,q_i)$ 查\file{fees.txt}{补分表}得 $\lambda_i$。度零基线补零，度一基线补 $8uM_p/3$。
+
+\fig{mates}
+\capline{图中基线的度为四，每个纤维余下两对配偶。三组匹配都连接相同编号。橙色为标记对。每两个橙色对交在编号 0，故 $x=3$。每对都有 $s_{ij}=0,s_{ji}=2,\delta_{ij}=0$，因此 $q_i=40020$。三点合计补 $3\cdot3467=10401$，比 $2ux=10398$ 多三分。}
+
+\sub{为什么每次都补得够}
+沿前两组匹配传递编号，剩下的匹配是置换 $\pi$。对每对配偶，检查两个像是否仍为配偶，得到 $s_{ij}$。被 $\pi$ 固定、送到配偶的点数分别是 $s_{ji},\delta_{ij}$。\file{fibres.cpp}{逐线枚举}对每个可能的标记选择检查三点补分之和至少为 $2ux$。下表按保持第一组配偶的置换去重。
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$d$ & 尝试数 & 通过方阵限制 & 计入标记选择 & 记录数 & 最小余量\\
+\midrule
+\tabinput fibres.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{度一的估计见\src{density/gap.zh.md}{上界 97 的式 (2)}。标记数不足三时至多两条边。三点全有标记时，两个匹配各给两条边会迫使第三个不给边，所以 $x\le4$。}
+
+\sheet{6}{七边和八边的点图}{先排除子图，再给各条线取上限}
+把从 $p$ 沿基线 $i$ 到 $y$ 读到的配对记作 $P_{iy}$。第 3 至 5 页已经证明，下面这个分数的全图总和非负。
+\[
+ S_p=-48000m_p+\sum_i\left(\lambda_i+
+    \sum_{y\in T_i\setminus\{p\}}\sum_{jk\in P_{iy}}w_i(j,k)\right).
+\]
+
+\fig{excluded}
+\capline{左图的七环已被排除。即使加上橙色虚线，仍含七环。右图有八条边，标号 2、5 的度均为四。下文按 \code{4536120502562325} 的顺序加入这些边。}
+
+\sub{右图怎样排除}
+按边表依次加入八个正方形。每次只须确定标号不交的方形之间的匹配。由公共邻点数和两个半正定二次型限制这些选择。设已放入的点集为 $Y$，其余角点 $x$ 各有若干个可能的 $N(x)\cap Y$。若还有不确定的角点，先选可能数最少的一个，逐个固定其选择，再检查 $Y$ 内各对点还需要多少公共邻点。每个分支都矛盾才算排除。
+
+右图的最后一步有 65,415,672 种拼接。经过各轮筛选，还剩 1,328 个分支。逐一递归后没有分支存活。七张七边图和十九张八边图的结果见\file{square-counts.txt}{逐图计数}。
+
+\sub{余下各图如何计分}
+把 $J_i$ 各取两份配对。每个方向按保留次数和标记对保留次数分组取最高分。合并两向，加上相容的最大补分。各线上界求和后减去 $48000m_p$。
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrrrr}
+\toprule
+边数 & 带标号图 & 同构类 & 直接排除 & 含禁图 & 度四引理 & 计分 & 上限\\
+\midrule
+\tabinput low.tex
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{先限最大度为四且不含四点团。含禁图一列只计直接排除后新增的图。最后再用\src{double_hits.zh.md}{两个度四标号的限制}。三类排除互不重复。}
+
+\sheet{7}{九个网格的一阶矩}{每条线不能各挑一套角点}
+若 $e_p=9$，由\src{density/squares.zh.md}{正方形匹配定理}，点图恰有一个孤立点，记为 6。只需考虑下表十种点图。它们都各有十二条非边。现在要让各基线的配对共用同一批角点边。
+
+\sub{用十二行整数记录组间边数}
+记非边集为 $F$，用 $E(X,Y)$ 表示两组之间的边数。对 $e,f\in F$ 令
+\[
+ \Gamma_{ef}=
+ \begin{cases}
+ 8-2L_{ij} & e=f=ij,\\
+ -E(X_e,X_f)&e\ne f,\ |e\cap f|=1,\\
+ 4-E(X_e,X_f)&e\cap f=\varnothing .
+ \end{cases}
+\]
+三种情形的取值分别在 $\{4,6,8\}$、$[-8,0]$、$[-12,4]$ 中。每个标号 $i$ 给出一个方程 $\sum_{f\ni i}\Gamma_{ef}=0$。理由是角点 $x\in X_e$ 在所有含标号 $i$ 的角点组中合计有两个或四个邻点，取决于 $i$ 是否属于 $e$。网格列恰好为零。
+
+\sub{固定矩阵，再计两向配对}
+把两个方向的配对画在 $J_i$ 上，标号 $j$ 有 $s_{ij}$ 个环。不同标号 $j,k$ 间的边数不超过 $-\Gamma_{ij,ik}$。每种环数向量只保留配对分数最高的一项。合并七条线时还要满足 $s_{ij}+s_{ji}\in\{0,L_{ij}\}$。这样就能读出对角边数、查表补分。
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+点图边表 & 符合范围和方程的矩阵 & 超过 $-59700$ 的组合\\
+\midrule
+\tabinput nine.tex
+\midrule
+合计 & 122359 & 142\\
+\bottomrule
+\end{tabular}
+\end{center}
+\capline{\file{nine.py}{第一套算法}先生成两个方向的配对再合并。\file{nine.cpp}{第二套算法}直接枚举四正则多重图。两种方法生成的 142 组数据逐项相同。}
+
+\sheet{8}{二阶矩和逐点检验}{高分的 142 组都违反必要条件}
+对非边 $f$，把两条线和四个角点合成的九点集记为 $H_f$。令 $J$ 为全一矩阵，$P=3I-A+J/9$，$v_f=P\mathbf1_{H_f}$。把角点 $x$ 处的十二个数 $v_f(x)$ 写成一行 $R_x$。中心和十四个端点都是零行。对 $x\in X_e$，
+\[
+ R_x(f)=\begin{cases}
+ 2-|N(x)\cap X_e| & f=e,\\
+ 1-|e\cap f|-|N(x)\cap X_f| & f\ne e .
+ \end{cases}
+\]
+\fig{corners}
+\capline{图中数字是四个角点在本组列上的值。只看着色的两条边。左图是一行一列，相交处为零。中图是两行，右图是两条对角边，均没有零。这条区别可由环数直接读出。}
+
+\sub{把逐行的要求合到一张表上}
+每行满足第 7 页同样的七个和为零的方程。每组四行之和是 $\Gamma$ 的相应行，网格组为零。用 $P^2=7P$ 和 $AP=-4P$ 得
+\[
+ \sum_x R_x^\top R_x=7\Gamma,\qquad
+ \sum_{y\sim x}R_y=-4R_x .
+\]
+按组列出四行多重集。第一个等式给出十二列及其两两和、差的平方和。逐组取上下界，凑不出目标就排除，否则逐个试完。成表后按各组的邻点数选择 $y$，逐点检查第二式。
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+点图边表 & 高分组合 & 可成表 & 完整表数 & 通过逐点检验\\
+\midrule
+\tabinput moment.tex
+\midrule
+合计 & 142 & 7 & 24858 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\band{\key{结论}\quad 过九个网格的点至多得 $-59700$ 分。代回第 2 页，假设 $g\ge97$ 时总分至多为 $-12285$，与总分非负矛盾。因此 $g\le96$。}
+
+\sheet{9}{读表与复算}{一张矩阵为什么有四种高分}
+打开\file{high.txt}{高分数据}，第一行的点图边表是 \code{010203041213142535}。按字典序列出它的十二条非边，得到
+\[
+ \input{missing.tex}.
+\]
+每行先写点图和得分，再写一个 24 位串。对每条非边 $ij$，依次写 $s_{ij}$ 与 $s_{ji}$。最后是 $\Gamma$ 上三角的 78 个数，含对角元。前四行的矩阵完全相同，环数串却不同。
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+环数串 & 放宽后的得分\\
+\midrule
+\tabinput loops.tex
+\bottomrule
+\end{tabular}
+\end{center}
+例如第 4 行，只有第 7、9 对数字为 \code{20}，说明 $s_{26}=s_{36}=2$。基线 2 和 3 的两次匹配都保留了标记对。前四行各产生 4,698 张完整表，合计 18,792 张。这里按组合分别计数，不跨组合去重。
+
+\sub{复算路径}
+在项目的 \href{\baseurl{tree}/density/linebudget}{\code{density/linebudget}} 目录下，使用 Bash、Python 3.10 以上和 C++20 编译器。两种方式都核对 783 条补分记录，独立生成两份高分数据，逐项比较，再检查所有完整表。
+
+\band{\code{bash run.sh quick}\quad 读入已存的正方形搜索记录。\\[4pt]
+\code{bash run.sh}\quad 从边表重跑 26 张图，并对二次型排除作额外核验。}
+
+\sub{结论的范围}
+本文给出计算机辅助证明。先前结果和本次新增计算的分界见\src{density/linebudget.zh.md}{中文证明}及\src{density/linebudget.md}{英文证明}。复算脚本核对有限枚举和整数不等式。交叉选线、特征向量恒等式等数学推导仍需结合正文阅读。
+
+\capline{文中资料固定在提交 \href{https://github.com/SHIN09-git/open-math-agents/commit/8131af2b900c33b68881506dcd3c57dccb708fcf}{\code{8131af2}}。构建这份短文时，表格由已存记录生成。重建文档与重跑完整证明是两个不同的步骤。}
+\end{document}
