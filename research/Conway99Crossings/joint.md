@@ -56,14 +56,14 @@ $$
 
 On a line of positive weight $E_i$ is odd, so at least one of its points has positive $\ell_i(p)$. Hence $\sum_p H_p\le0$. For $(2,6)$ lines use
 
-$
+$$
 \tau_i(p)=\begin{cases}
 0&E_i=0,\\
 13&E_i>0,\ \ell_i(p)=0,\\
 -7&\ell_i(p)=1,\\
 -26&\ell_i(p)\ge2.
 \end{cases}
-$
+$$
 
 Now $E_i$ is even. If one incidence has $\ell_i(p)\ge2$, its deduction of 26 covers the other two. Otherwise positive $E_i$ requires exactly two ones and the total is at most $13-7-7=-1$. Hence $\sum_p T_p\le0$. The point inequality to verify is
 
@@ -117,14 +117,14 @@ $$
 
 For $e_p\le6$ or $A_p\ge33$ use the [range check](joint/ranges.cpp). Enumerate the 21-bit masks with at most nine edges, maximum degree four, no four-clique and an isolate if there are nine edges. For each distinct sorted degree sequence take $0\le a_i\le2(6-d_i)$ excluding one, sorted within equal degrees and with $\Delta_p\ge0$. For $H_p$ assign the at most $\Delta_p$ affected lines to the largest weights first. Try $R'_p\ge0$. When this does not suffice use [inequality (7) of the three-line argument](triads.md) with the [line bounds](excess.md) $C_i$ and the count $n_{24}$ of $(2,4)$ lines,
 
-$
+$$
 \begin{aligned}
 K'_p\ge{}&20\max(\sum_i C_i,2\Delta_p)
  -22\min(n_{24},\Delta_p)-2z_0\\
  &+(4+3[U_p=0])\sum_{h=0,1}
  \left(2\max_{d_i\le h}a_i-\sum_{d_i\le h}a_i\right)_+ .
 \end{aligned}
-$
+$$
 
 Use zero for an empty maximum. Bound the number of negative grid terms by $z_0$, the smaller of $e_p$ and the number of label pairs with $d_i+d_j=e_p+1$. Of the [10,036,874 assignments](joint/ranges.txt), 192,059 need this second test. All satisfy (1).
 
